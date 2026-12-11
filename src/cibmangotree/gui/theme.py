@@ -116,6 +116,9 @@ class GuiProps(BaseModel):
     flat_round_dense: str = Field(
         default="flat round dense", description="Ngrams dialog close icon button"
     )
+    slider_vertical: str = Field(
+        default="vertical reverse", description="Time coordination zoom slider"
+    )
     outline_dense: str = Field(
         default="outline dense", description="Ngrams secondary actions"
     )
@@ -291,6 +294,10 @@ COL_GAP_3 = "gap-3"
 COL_LOADING = f"{WIDTH_FULL} {ITEMS_CENTER} {JUSTIFY_CENTER}"  # base_dashboard loading
 COL_PLACEHOLDER = f"{ITEMS_CENTER} {JUSTIFY_CENTER}"
 COL_DASHBOARD = f"w-3/4 p-4 {ROW_GAP_4}"  # hashtags/ngrams main column
+COL_EXPLORE_CHART_TOOLS = (
+    f"absolute top-2 right-2 z-10 {ITEMS_CENTER} ga-1"  # zoom/tool overlpay
+)
+HEIGHT_EXPLORE_ZOOM_SLIDER = "h-40"  # Time cord height
 BLOCK_PT_12 = f"pt-12 {WIDTH_FULL} {ITEMS_CENTER}"  # analysis_config_and_run
 BLOCK_PT_6 = f"pt-6 {WIDTH_FULL} {ITEMS_CENTER}"
 BLOCK_PT_12_CENTER = f"pt-12 flex {JUSTIFY_CENTER} {WIDTH_FULL}"  # analyzer_step

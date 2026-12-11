@@ -295,7 +295,7 @@ COL_LOADING = f"{WIDTH_FULL} {ITEMS_CENTER} {JUSTIFY_CENTER}"  # base_dashboard 
 COL_PLACEHOLDER = f"{ITEMS_CENTER} {JUSTIFY_CENTER}"
 COL_DASHBOARD = f"w-3/4 p-4 {ROW_GAP_4}"  # hashtags/ngrams main column
 COL_EXPLORE_CHART_TOOLS = (
-    f"absolute top-2 right-2 z-10 {ITEMS_CENTER} ga-1"  # zoom/tool overlpay
+    f"absolute top-2 right-2 z-10 {ITEMS_CENTER} gap-1"  # zoom/tool overlpay
 )
 HEIGHT_EXPLORE_ZOOM_SLIDER = "h-40"  # Time cord height
 BLOCK_PT_12 = f"pt-12 {WIDTH_FULL} {ITEMS_CENTER}"  # analysis_config_and_run

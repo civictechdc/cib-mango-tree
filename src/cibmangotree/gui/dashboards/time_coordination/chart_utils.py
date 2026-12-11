@@ -26,8 +26,12 @@ EDGE_COLOR_LEGEND = (
 
 ALL_EDGE_GROUPS = frozenset(key for key, _color, _label in EDGE_COLOR_LEGEND)
 
+# Zoom Slider for Time Coordination Visual
 ZOOM_MIN = 0.25
 ZOOM_MAX = 8.0
+ZOOM_SLIDER_MIN = math.log2(ZOOM_MIN)
+ZOOM_SLIDER_MAX = math.log2(ZOOM_MAX)
+ZOOM_SLIDER_STEP = 0.25
 
 ECHART_GRAPH_DEFAULTS = {
     "type": "graph",
@@ -134,6 +138,20 @@ def network_hover_clear_labels_js(chart_id: int) -> str:
 """
 
 
+def network_roam_zoom_js(chart_id: int) -> str:
+    """Emit the chart's absolute zoom after a wheel/pinch zoom."""
+    return f"""
+(evt) => {{
+    if (!evt || evt.zoom == null) return;
+    const c = getElement({chart_id}).chart;
+    if (!c) return;
+    const series = (c.getOption().series || [])[0];
+    if (!series || series.zoom == null) return;
+    emit(series.zoom);
+}}
+"""
+
+
 def resolve_node_ref(ref, nodes: list | None = None) -> str | None:
     """Map an ECharts node id/index to a username string."""
     if ref is None:
@@ -236,3 +254,13 @@ def plot_subgraph_echart(G: nx.Graph):
         )
     series = [dict(ECHART_GRAPH_DEFAULTS, data=data, links=links)]
     return series
+
+
+def slider_to_zoom(value: float) -> float:
+    """Slider position (log2) -> ECharts zoom factor set to scaleLimit"""
+    return min(max(2.0 ** float(value), ZOOM_MIN), ZOOM_MAX)
+
+
+def zoom_to_slider(zoom: float) -> float:
+    """ECharts zoom factor -> slider position (log2)"""
+    return round(math.log2(min(max(float(zoom), ZOOM_MIN), ZOOM_MAX)), 2)

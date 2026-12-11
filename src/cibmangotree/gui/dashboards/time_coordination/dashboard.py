@@ -30,8 +30,10 @@ from cibmangotree.gui.routes import gui_routes
 from cibmangotree.gui.session import GuiSession
 from cibmangotree.gui.theme import (
     CARD_EXPLORE_CHART,
+    COL_EXPLORE_CHART_TOOLS,
     COL_GAP_2,
     COL_GAP_3,
+    HEIGHT_EXPLORE_ZOOM_SLIDER,
     ROW_CENTERED_GAP,
     ROW_EXPLORE,
     ROW_LEGEND,
@@ -53,11 +55,17 @@ from .chart_utils import (
     ALL_EDGE_GROUPS,
     EDGE_COLOR_LEGEND,
     NETWORK_CLICK_JS,
+    ZOOM_SLIDER_MAX,
+    ZOOM_SLIDER_MIN,
+    ZOOM_SLIDER_STEP,
     apply_edge_group_visibility,
     network_hover_clear_labels_js,
     network_hover_show_labels_js,
+    network_roam_zoom_js,
     plot_subgraph_echart,
+    slider_to_zoom,
     users_from_edge_payload,
+    zoom_to_slider,
 )
 
 
@@ -76,6 +84,7 @@ class TimeCoordinationDashboardPage(BaseDashboardPage):
         self._selected = {"user0": None, "user1": None}
         self._group_checks: dict = {}
         self._method_id = "time_overlap"
+        self._zoom_slider = None
 
     def render_content(self) -> None:
         edges_path = self.get_primary_output_parquet_path(OUTPUT_EDGES)
@@ -216,6 +225,24 @@ class TimeCoordinationDashboardPage(BaseDashboardPage):
                     .classes(WIDTH_FULL)
                     .style(STYLE_EXPLORE_CHART)
                 )
+                with ui.column().classes(COL_EXPLORE_CHART_TOOLS):
+                    ui.icon("zoom_in")
+                    self._zoom_slider = (
+                        ui.slider(
+                            min=ZOOM_SLIDER_MIN,
+                            max=ZOOM_SLIDER_MAX,
+                            step=ZOOM_SLIDER_STEP,
+                            value=0,
+                        )
+                        .props(gui_props.slider_vertical)
+                        .classes(HEIGHT_EXPLORE_ZOOM_SLIDER)
+                        .on(
+                            "update:model-value",
+                            lambda e: self._on_zoom_slider(float(e.args)),
+                            throttle=0.05,
+                        )
+                    )
+                    ui.icon("zoom_out")
             # NiceGUI ECharts events are namespaced as chart:* (not bare "click").
             self._chart.on(
                 "chart:click",
@@ -230,6 +257,13 @@ class TimeCoordinationDashboardPage(BaseDashboardPage):
                 "chart:globalout",
                 js_handler=network_hover_clear_labels_js(self._chart.id),
             )
+            self._chart.on(
+                "chart:graphroam",
+                self._on_graph_roam,
+                js_handler=network_roam_zoom_js(self._chart.id),
+                throttle=0.1,
+            )
+
             ui.timer(0.05, lambda: self._chart.run_chart_method("resize"), once=True)
             ui.timer(0.25, lambda: self._chart.run_chart_method("resize"), once=True)
 
@@ -237,6 +271,22 @@ class TimeCoordinationDashboardPage(BaseDashboardPage):
         if self._cut_graph is None:
             return None
         return list(self._cut_graph.nodes())
+
+    def _on_zoom_slider(self, value: float) -> None:
+        """Slider -> chart"""
+        if self._chart is None:
+            return
+        self._chart.run_chart_method(
+            "setOption", {"series": [{"zoom": slider_to_zoom(value)}]}
+        )
+
+    def _on_graph_roam(self, e: GenericEventArguments) -> None:
+        """Chart (pinch/wheel) -> keep slider up to date"""
+        zoom = e.args[0] if isinstance(e.args, list) and e.args else e.args
+        if not isinstance(zoom, (int, float)) or zoom <= 0:
+            return
+        if self._zoom_slider is not None:
+            self._zoom_slider.set_value(zoom_to_slider(zoom))
 
     def _sync_edge_select_value(self, user0: str, user1: str) -> None:
         options = self._edge_select.options or {}

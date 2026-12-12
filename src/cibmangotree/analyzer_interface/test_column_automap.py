@@ -1,11 +1,15 @@
 """Unit tests for analyzer input column auto-mapping."""
 
+import pytest
+
 from cibmangotree.analyzer_interface.column_automap import (
     UserInputColumn,
     check_name_hint,
     column_automap,
 )
 from cibmangotree.analyzer_interface.interface import InputColumn
+
+pytestmark = pytest.mark.unit
 
 
 def test_check_name_hint_requires_every_word() -> None:

@@ -1,10 +1,13 @@
 """Behavior tests for gui.components.new_project_dialog.NewProjectDialog."""
 
+import pytest
 from nicegui import ui
 from nicegui.testing import User
 
 from cibmangotree.gui.components.new_project_dialog import NewProjectDialog
 from cibmangotree.gui.session import GuiSession
+
+pytestmark = pytest.mark.unit
 
 
 async def test_new_project_dialog_valid_name_sets_session(

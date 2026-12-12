@@ -2,6 +2,7 @@
 
 from unittest.mock import MagicMock
 
+import pytest
 from nicegui import ui
 from nicegui.testing import User
 
@@ -16,6 +17,8 @@ from cibmangotree.gui.context import GUIContext
 from cibmangotree.gui.pages.analysis_workflow.params_step import ParamsConfigStep
 from cibmangotree.gui.session import GuiSession
 from cibmangotree.gui.tests.e2e.helpers import seed_project
+
+pytestmark = pytest.mark.unit
 
 
 def _window_count_text(user: User) -> str:

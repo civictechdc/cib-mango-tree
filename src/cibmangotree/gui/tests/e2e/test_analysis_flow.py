@@ -5,6 +5,7 @@ missing choices are rejected. Home records whether the leave dialog appears
 for each analysis session state.
 """
 
+import pytest
 from nicegui import ui
 from nicegui.testing import User
 
@@ -21,6 +22,8 @@ from cibmangotree.gui.tests.e2e.helpers import (
     open_app,
     seed_project,
 )
+
+pytestmark = pytest.mark.integration
 
 
 async def test_configure_without_a_project_returns_home(

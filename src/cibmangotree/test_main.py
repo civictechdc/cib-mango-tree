@@ -5,6 +5,8 @@ import pytest
 
 from cibmangotree import __main__
 
+pytestmark = pytest.mark.unit
+
 
 @pytest.mark.skipif(sys.platform != "win32", reason="Windows-specific startup path")
 def test_noop_entry_point_outside_repository(monkeypatch, tmp_path):

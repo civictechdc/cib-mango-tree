@@ -32,6 +32,8 @@ from .ngrams_base.main import (
 )
 from .test_data import test_data_dir
 
+pytestmark = pytest.mark.integration
+
 TEST_CSV_FILENAME = "ngrams_test_input.csv"
 TEST_STRING = "Mango tree is an open source project."
 

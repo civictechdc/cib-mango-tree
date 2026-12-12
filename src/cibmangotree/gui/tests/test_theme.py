@@ -1,11 +1,15 @@
 """Behavior tests for gui.theme brand constants."""
 
+import pytest
+
 from cibmangotree.gui.theme import (
     gui_colors,
     gui_constants,
     gui_props,
     gui_urls,
 )
+
+pytestmark = pytest.mark.unit
 
 
 def test_gui_colors_defaults_match_brand_constants() -> None:

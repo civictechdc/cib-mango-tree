@@ -4,6 +4,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 import polars as pl
+import pytest
 
 from cibmangotree.analyzer_interface.params import TimeBinningValue
 from cibmangotree.gui.dashboards.hashtags.window_preview import (
@@ -11,6 +12,8 @@ from cibmangotree.gui.dashboards.hashtags.window_preview import (
     plot_activity_echart,
     window_edges,
 )
+
+pytestmark = pytest.mark.unit
 
 
 def test_activity_bins_cover_every_timestamp_once() -> None:

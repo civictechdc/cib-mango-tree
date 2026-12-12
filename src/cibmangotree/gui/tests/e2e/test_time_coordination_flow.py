@@ -4,6 +4,7 @@ Covers select → params labels → dashboard empty/populated Explore UI.
 Full run-worker timing is left to analyzer unit/contract tests.
 """
 
+import pytest
 from nicegui import ui
 from nicegui.testing import User
 
@@ -23,6 +24,8 @@ from cibmangotree.gui.tests.e2e.helpers import (
     seed_time_coordination_outputs,
     seed_time_coordination_project,
 )
+
+pytestmark = pytest.mark.integration
 
 
 async def test_time_coordination_appears_in_analyzer_list(

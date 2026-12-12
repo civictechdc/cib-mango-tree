@@ -5,11 +5,14 @@ Create, cancel, and the disabled open/delete buttons are Python click handlers.
 
 from pathlib import Path
 
+import pytest
 from nicegui import ui
 from nicegui.testing import User
 
 from cibmangotree.app import App
 from cibmangotree.gui.tests.e2e.helpers import click_button, open_app, seed_project
+
+pytestmark = pytest.mark.integration
 
 
 async def test_start_page_shows_project_actions(user: User, ui_app: App) -> None:

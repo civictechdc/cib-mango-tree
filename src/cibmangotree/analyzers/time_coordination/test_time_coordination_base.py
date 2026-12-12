@@ -3,6 +3,7 @@
 import os
 
 import polars as pl
+import pytest
 
 from cibmangotree.preprocessing.series_semantic import identifier
 from cibmangotree.testing import CsvTestData
@@ -22,6 +23,8 @@ from .time_coordination_base.interface import (
     PARAM_WIN_SIZE,
 )
 from .time_coordination_base.main import main
+
+pytestmark = pytest.mark.integration
 
 
 def test_time_coordination_primary_writes_posts_and_edges(tmp_path):

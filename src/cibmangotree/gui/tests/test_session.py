@@ -4,8 +4,12 @@ from io import BytesIO
 from pathlib import Path
 from unittest.mock import MagicMock
 
+import pytest
+
 from cibmangotree.gui.context import GUIContext
 from cibmangotree.gui.session import GuiSession
+
+pytestmark = pytest.mark.unit
 
 
 def test_reset_project_workflow_clears_project_import_fields(

@@ -10,6 +10,8 @@ import pytest
 from cibmangotree.analyzer_interface.interface import AnalyzerOutput, OutputColumn
 from cibmangotree.storage import Storage
 
+pytestmark = pytest.mark.integration
+
 
 @pytest.fixture
 def storage(tmp_path: Path) -> Storage:

@@ -23,6 +23,8 @@ from cibmangotree.gui.theme import (
     gui_props,
 )
 
+pytestmark = pytest.mark.unit
+
 
 def test_pilot_files_contain_no_hardcoded_styles() -> None:
     findings = [

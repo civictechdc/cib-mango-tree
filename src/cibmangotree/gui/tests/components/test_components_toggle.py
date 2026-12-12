@@ -1,9 +1,12 @@
 """Behavior tests for gui.components.toggle.ToggleButtonGroup."""
 
+import pytest
 from nicegui import ui
 from nicegui.testing import User
 
 from cibmangotree.gui.components.toggle import ToggleButtonGroup
+
+pytestmark = pytest.mark.unit
 
 
 async def test_toggle_group_renders_buttons(user: User) -> None:

@@ -1,3 +1,5 @@
+import pytest
+
 from cibmangotree.analyzer_interface import (
     AnalyzerInput,
     AnalyzerInterface,
@@ -5,6 +7,8 @@ from cibmangotree.analyzer_interface import (
     IntegerParam,
     backfill_param_values,
 )
+
+pytestmark = pytest.mark.unit
 
 
 def _spec_with_int_param(*, backfill_value: int = 5) -> AnalyzerInterface:

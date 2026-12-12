@@ -1,5 +1,6 @@
 """Behavior tests for gui.pages.analysis_workflow.analyzer_step.AnalyzerSelectionStep."""
 
+import pytest
 from nicegui import ui
 from nicegui.testing import User
 
@@ -7,6 +8,8 @@ from cibmangotree.gui.pages.analysis_workflow.analyzer_step import (
     AnalyzerSelectionStep,
 )
 from cibmangotree.gui.session import GuiSession
+
+pytestmark = pytest.mark.unit
 
 
 async def test_analyzer_selection_empty_suite_message(

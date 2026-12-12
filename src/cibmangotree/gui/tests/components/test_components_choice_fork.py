@@ -1,9 +1,12 @@
 """Behavior tests for gui.components.choice_fork."""
 
+import pytest
 from nicegui import ui
 from nicegui.testing import User
 
 from cibmangotree.gui.components.choice_fork import two_button_choice_fork_content
+
+pytestmark = pytest.mark.unit
 
 
 async def test_two_button_choice_fork_renders_prompt(user: User) -> None:

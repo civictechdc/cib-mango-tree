@@ -7,6 +7,7 @@ leave dialog appears for each import session state.
 
 from io import BytesIO
 
+import pytest
 from nicegui.testing import User
 
 from cibmangotree.app import App
@@ -18,6 +19,8 @@ from cibmangotree.gui.tests.e2e.helpers import (
     open_app,
     seed_project,
 )
+
+pytestmark = pytest.mark.integration
 
 
 async def test_import_page_prompts_for_a_file(user: User, ui_app: App) -> None:

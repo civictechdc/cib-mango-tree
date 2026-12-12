@@ -1,10 +1,13 @@
 """Behavior tests for gui.dashboards.base_dashboard.BaseDashboardPage."""
 
+import pytest
 from nicegui import ui
 from nicegui.testing import User
 
 from cibmangotree.gui.dashboards.base_dashboard import BaseDashboardPage
 from cibmangotree.gui.session import GuiSession
+
+pytestmark = pytest.mark.unit
 
 
 class _StubDashboard(BaseDashboardPage):

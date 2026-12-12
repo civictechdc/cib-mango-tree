@@ -1,11 +1,15 @@
 import os
 
+import pytest
+
 from cibmangotree.preprocessing.series_semantic import identifier
 from cibmangotree.testing import CsvConfig, CsvTestData, test_primary_analyzer
 
 from .example_base.interface import interface
 from .example_base.main import main
 from .test_data import test_data_dir
+
+pytestmark = pytest.mark.integration
 
 
 # This example shows you how to test a primary analyzer.

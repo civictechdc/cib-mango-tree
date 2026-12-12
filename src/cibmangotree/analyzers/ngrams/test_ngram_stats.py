@@ -17,6 +17,8 @@ from .ngrams_stats.interface import OUTPUT_NGRAM_FULL, OUTPUT_NGRAM_STATS, inter
 from .ngrams_stats.main import _compute_ngram_statistics, main
 from .test_data import test_data_dir
 
+pytestmark = pytest.mark.unit
+
 
 # Fixtures for unit testing
 @pytest.fixture

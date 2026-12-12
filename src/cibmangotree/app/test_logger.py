@@ -13,6 +13,8 @@ import pytest
 
 from cibmangotree.app.logger import get_logger, setup_logging
 
+pytestmark = pytest.mark.unit
+
 
 def _close_logging_handlers():
     """Close and remove all root logger handlers to release file locks on Windows."""

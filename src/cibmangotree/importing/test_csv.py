@@ -1,6 +1,10 @@
 from pathlib import Path
 
+import pytest
+
 from .csv import CSVImporter
+
+pytestmark = pytest.mark.unit
 
 
 class TestCSVImporter:

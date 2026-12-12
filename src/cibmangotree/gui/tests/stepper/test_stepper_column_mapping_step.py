@@ -2,6 +2,7 @@
 
 from unittest.mock import MagicMock
 
+import pytest
 from nicegui import ui
 from nicegui.testing import User
 
@@ -10,6 +11,8 @@ from cibmangotree.gui.pages.analysis_workflow.column_mapping_step import (
     ColumnMappingStep,
 )
 from cibmangotree.gui.session import GuiSession
+
+pytestmark = pytest.mark.unit
 
 _UNMATCHED_WARNING = "No column matched this type. Choose one manually."
 

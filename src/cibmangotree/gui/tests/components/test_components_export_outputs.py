@@ -6,11 +6,15 @@ import queue
 from pathlib import Path
 from unittest.mock import MagicMock
 
+import pytest
+
 from cibmangotree.gui.components.export_outputs import (
     ExportProgressMessage,
     _count_chunks,
     _export_worker,
 )
+
+pytestmark = pytest.mark.unit
 
 
 def test_count_chunks_for_single_and_globbed_paths(tmp_path: Path) -> None:

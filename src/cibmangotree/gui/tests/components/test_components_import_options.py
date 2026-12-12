@@ -2,11 +2,14 @@
 
 from io import BytesIO
 
+import pytest
 from nicegui import ui
 from nicegui.testing import User
 
 from cibmangotree.gui.components.import_options import ImportOptionsDialog
 from cibmangotree.importing.csv import CsvImportSession
+
+pytestmark = pytest.mark.unit
 
 
 async def test_import_options_dialog_builds_csv_controls(user: User) -> None:

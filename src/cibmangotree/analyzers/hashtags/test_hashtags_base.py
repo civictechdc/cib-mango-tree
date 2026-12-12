@@ -2,6 +2,7 @@ import math
 import os
 
 import polars as pl
+import pytest
 
 from cibmangotree.analyzer_interface.params import TimeBinningValue
 from cibmangotree.preprocessing.series_semantic import (
@@ -24,6 +25,8 @@ from .hashtags_base.interface import (
 )
 from .hashtags_base.main import gini, hashtag_analysis, main
 from .test_data import test_data_dir
+
+pytestmark = pytest.mark.integration
 
 HASHTAGS = [
     "sunset",

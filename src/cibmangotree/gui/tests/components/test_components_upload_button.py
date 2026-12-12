@@ -2,10 +2,13 @@
 
 from unittest.mock import AsyncMock
 
+import pytest
 from nicegui import ui
 from nicegui.testing import User
 
 from cibmangotree.gui.components.upload.upload_button import UploadButton
+
+pytestmark = pytest.mark.unit
 
 
 async def test_upload_button_shows_label(user: User) -> None:

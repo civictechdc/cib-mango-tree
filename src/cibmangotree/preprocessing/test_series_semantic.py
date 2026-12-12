@@ -1,6 +1,7 @@
 from datetime import datetime
 
 import polars as pl
+import pytest
 
 from cibmangotree.preprocessing.series_semantic import (
     date_string,
@@ -13,6 +14,8 @@ from cibmangotree.preprocessing.series_semantic import (
     text_catch_all,
     time_string,
 )
+
+pytestmark = pytest.mark.unit
 
 
 # Individual Semantic Pattern Tests

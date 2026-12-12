@@ -3,7 +3,11 @@
 from datetime import datetime, timedelta
 from unittest.mock import MagicMock
 
+import pytest
+
 from cibmangotree.gui.components.analysis_utils import analysis_label, present_timestamp
+
+pytestmark = pytest.mark.unit
 
 
 def test_present_timestamp_just_now() -> None:

@@ -4,6 +4,7 @@ from datetime import datetime
 from unittest.mock import MagicMock
 
 import polars as pl
+import pytest
 
 from cibmangotree.analyzers.hashtags.hashtags_base.interface import (
     OUTPUT_COL_GINI,
@@ -12,6 +13,8 @@ from cibmangotree.analyzers.hashtags.hashtags_base.interface import (
 )
 from cibmangotree.gui.dashboards.hashtags.dashboard import HashtagsDashboardPage
 from cibmangotree.gui.dashboards.hashtags.plots import plot_gini_echart
+
+pytestmark = pytest.mark.unit
 
 
 def test_plot_gini_raw_ts_preserves_seconds() -> None:

@@ -2,6 +2,8 @@
 
 from types import SimpleNamespace
 
+import pytest
+
 from cibmangotree.gui.dashboards import get_dashboard
 from cibmangotree.gui.dashboards.base_dashboard import BaseDashboardPage
 from cibmangotree.gui.dashboards.time_coordination import (
@@ -14,6 +16,8 @@ from cibmangotree.gui.dashboards.time_coordination.chart_utils import (
 )
 from cibmangotree.gui.dashboards.time_coordination.compare import format_post_body
 from cibmangotree.gui.routes import gui_routes
+
+pytestmark = pytest.mark.unit
 
 
 def test_time_coordination_dashboard_extends_base_dashboard() -> None:

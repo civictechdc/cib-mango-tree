@@ -10,6 +10,8 @@ from xlsxwriter import Workbook
 
 from cibmangotree.importing.excel import ExcelImporter
 
+pytestmark = pytest.mark.unit
+
 
 @pytest.fixture
 def importer() -> ExcelImporter:

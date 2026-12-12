@@ -13,6 +13,8 @@ from cibmangotree.analyzers.time_coordination.graph_utils import (
 )
 from cibmangotree.analyzers.time_coordination.time_coordination_base import analysis
 
+pytestmark = pytest.mark.unit
+
 
 class _Progress:
     def __init__(self):

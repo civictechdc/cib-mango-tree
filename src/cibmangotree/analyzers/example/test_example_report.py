@@ -1,10 +1,14 @@
 import os
 
+import pytest
+
 from cibmangotree.testing import CsvTestData, test_secondary_analyzer
 
 from .example_report.interface import interface
 from .example_report.main import main
 from .test_data import test_data_dir
+
+pytestmark = pytest.mark.integration
 
 
 # This example shows you how to test a secondary analyzer.

@@ -7,6 +7,8 @@ from cibmangotree.app.storage_migration import (
     storage_directory_migration,
 )
 
+pytestmark = pytest.mark.integration
+
 
 def make_app_dir(path: Path) -> Path:
     """Create a folder that looks like real app data."""

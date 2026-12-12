@@ -1,6 +1,10 @@
 """Behavior tests for gui.routes."""
 
+import pytest
+
 from cibmangotree.gui.routes import GuiRoutes, gui_routes
+
+pytestmark = pytest.mark.unit
 
 
 def test_gui_routes_default_paths() -> None:

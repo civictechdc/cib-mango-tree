@@ -26,6 +26,12 @@ EDGE_COLOR_LEGEND = (
 
 ALL_EDGE_GROUPS = frozenset(key for key, _color, _label in EDGE_COLOR_LEGEND)
 
+
+# Grab / Magnify Toggle
+TOOL_MAGNIFY = "magnify"
+TOOL_GRAB = "grab"
+TOOL_OPTIONS = {TOOL_MAGNIFY: "Magnify", TOOL_GRAB: "Grab"}
+
 # Zoom Slider for Time Coordination Visual
 ZOOM_MIN = 0.25
 ZOOM_MAX = 8.0

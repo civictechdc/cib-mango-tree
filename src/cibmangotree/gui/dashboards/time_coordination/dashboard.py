@@ -55,6 +55,9 @@ from .chart_utils import (
     ALL_EDGE_GROUPS,
     EDGE_COLOR_LEGEND,
     NETWORK_CLICK_JS,
+    ROAM_BY_TOOL,
+    TOOL_MAGNIFY,
+    TOOL_OPTIONS,
     ZOOM_SLIDER_MAX,
     ZOOM_SLIDER_MIN,
     ZOOM_SLIDER_STEP,
@@ -65,6 +68,7 @@ from .chart_utils import (
     plot_subgraph_echart,
     slider_to_zoom,
     users_from_edge_payload,
+    with_roam,
     zoom_to_slider,
 )
 
@@ -85,6 +89,7 @@ class TimeCoordinationDashboardPage(BaseDashboardPage):
         self._group_checks: dict = {}
         self._method_id = "time_overlap"
         self._zoom_slider = None
+        self._tool = TOOL_MAGNIFY
 
     def render_content(self) -> None:
         edges_path = self.get_primary_output_parquet_path(OUTPUT_EDGES)
@@ -196,7 +201,7 @@ class TimeCoordinationDashboardPage(BaseDashboardPage):
         if self._graph is None:
             return
         self._cut_graph = cut_graph_by_weight(self._graph, num_top)
-        series = plot_subgraph_echart(self._cut_graph)
+        series = plot_subgraph_echart(self._cut_graph, roam=ROAM_BY_TOOL[self._tool])
         self._full_series = series
         options = {f"{u}\t{v}": f"{u}  ↔  {v}" for u, v in self._cut_graph.edges()}
         self._edge_select.set_options(options)
@@ -226,6 +231,11 @@ class TimeCoordinationDashboardPage(BaseDashboardPage):
                     .style(STYLE_EXPLORE_CHART)
                 )
                 with ui.column().classes(COL_EXPLORE_CHART_TOOLS):
+                    ui.toggle(
+                        TOOL_OPTIONS,
+                        value=self._tool,
+                        on_change=lambda e: self._on_tool_change(e.value),
+                    ).props(gui_props.dense)
                     ui.icon("zoom_in")
                     self._zoom_slider = (
                         ui.slider(
@@ -279,6 +289,18 @@ class TimeCoordinationDashboardPage(BaseDashboardPage):
         self._chart.run_chart_method(
             "setOption", {"series": [{"zoom": slider_to_zoom(value)}]}
         )
+
+    def _on_tool_change(self, tool) -> None:
+        if tool not in ROAM_BY_TOOL:
+            return
+        self._tool = tool
+        roam = ROAM_BY_TOOL[tool]
+        if self._full_series is not None:
+            self._full_series = with_roam(self._full_series, roam)
+        if self._chart is not None:
+            self._chart.options["series"] = with_roam(
+                self._chart.options.get("series"), roam
+            )
 
     def _on_graph_roam(self, e: GenericEventArguments) -> None:
         """Chart (pinch/wheel) -> keep slider up to date"""

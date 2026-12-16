@@ -31,6 +31,7 @@ ALL_EDGE_GROUPS = frozenset(key for key, _color, _label in EDGE_COLOR_LEGEND)
 TOOL_MAGNIFY = "magnify"
 TOOL_GRAB = "grab"
 TOOL_OPTIONS = {TOOL_MAGNIFY: "Magnify", TOOL_GRAB: "Grab"}
+ROAM_BY_TOOL = {TOOL_MAGNIFY: "scale", TOOL_GRAB: True}
 
 # Zoom Slider for Time Coordination Visual
 ZOOM_MIN = 0.25
@@ -240,7 +241,7 @@ def apply_edge_group_visibility(
     return out
 
 
-def plot_subgraph_echart(G: nx.Graph):
+def plot_subgraph_echart(G: nx.Graph, roam="scale"):
     nodes = list(G.nodes())
     data = [{"name": node, "id": node} for node in nodes]
     links = []
@@ -258,7 +259,7 @@ def plot_subgraph_echart(G: nx.Graph):
                 "lineStyle": {"color": edge_color_for_link(G, u, v)},
             }
         )
-    series = [dict(ECHART_GRAPH_DEFAULTS, data=data, links=links)]
+    series = [dict(ECHART_GRAPH_DEFAULTS, data=data, links=links, roam=roam)]
     return series
 
 
@@ -270,3 +271,8 @@ def slider_to_zoom(value: float) -> float:
 def zoom_to_slider(zoom: float) -> float:
     """ECharts zoom factor -> slider position (log2)"""
     return round(math.log2(min(max(float(zoom), ZOOM_MIN), ZOOM_MAX)), 2)
+
+
+def with_roam(series: list, roam) -> list:
+    """Returns a series copy with the given ECharts roam mode."""
+    return [{**s, "roam": roam} for s in series or []]

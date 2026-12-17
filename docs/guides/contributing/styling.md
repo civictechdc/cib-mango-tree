@@ -3,16 +3,18 @@
 For page structure, `GuiPage`, routes, and adding screens, see
 [GUI development](./gui-development.md).
 
-**[`ux/ui/tokens.css`](https://github.com/civictechdc/cib-mango-tree/blob/main/ux/ui/tokens.css)
-is the authoritative source of truth for GUI style.** Colors, type, spacing,
-radius, shadow, surfaces, and the Quasar rules in that file are defined there.
-The app does not load the file. `src/cibmangotree/gui/theme.py` mirrors those
-values as the constants pages import. When the two disagree, `tokens.css` wins.
-Change a style in `tokens.css` first, then update `theme.py` to match.
+**GUI style comes from the Figma library mapped in
+[`ux/figma.md`](../../../ux/figma.md).**
+`src/cibmangotree/gui/theme.py` holds the constants pages import. The app does
+not load files under `ux/`. When Figma and `theme.py` disagree, Figma wins.
+Update `theme.py` to match the map only through the MCP server named
+**`figma`** (`https://mcp.figma.com/mcp`). If `figma` is not connected, that
+sync cannot see the current hexes. How it runs is in
+[Figma color sync](./figma-colors.md).
 
 Pages, components, and dashboards must not invent class strings, CSS snippets,
 Quasar `.props()` literals, or brand hexes locally. Define (or reuse) a named
-constant in `theme.py` that matches `tokens.css`, then import and apply it.
+constant in `theme.py`, then import and apply it.
 
 No: hard-code class/style/props at the call site.
 
@@ -30,8 +32,9 @@ ui.button("Save", color="primary").classes(WIDTH_FULL_MB_4)
 ui.label("Hint").style(STYLE_CENTERED)
 ```
 
-If the value you need is missing, **add it to `ux/ui/tokens.css` first**, then
-add a matching constant in `theme.py`, then use it.
+If the value you need is missing, **add the Figma variable to the map in
+[`ux/figma.md`](../../../ux/figma.md)**, then add a matching constant in
+`theme.py`, then use it.
 
 Do not “just this once” inline a Tailwind class, Quasar prop, or hex in a GUI
 module.
@@ -78,7 +81,7 @@ components do not inline them.
 | ----------------------------------------- | ------------------------ | ------------------------------------------------- |
 | Widget chrome / Quasar props              | Theme `gui_props`        | `.props(gui_props.flat)`, `.props(gui_props.outline)`     |
 | Quasar `color=` on buttons/icons/notifies | Slot name strings        | `color="primary"`, `color="negative"`, `color="cancel"` |
-| Charts / raw CSS hex                      | `tokens.css`, via `gui_colors` | `gui_colors.brand_progress`, `gui_colors.chart_highlight` |
+| Charts / raw CSS hex                      | `theme.py` `gui_colors`      | `gui_colors.brand_progress`, `gui_colors.chart_highlight` |
 | Heading/body typography roles             | Quasar classes via theme | `TEXT_HEADING` → `text-h6`                        |
 | Layout, spacing, sizing, borders, shadows | Tailwind via theme       | `CARD_CONTENT`, `ROW_ACTIONS`                     |
 | Font size and weight                      | Tailwind via theme       | `TEXT_SM`, `TEXT_BOLD`, `TEXT_WEIGHT_MEDIUM`      |
@@ -89,19 +92,20 @@ colors.
 
 ## Shared constants
 
-Style values come from
-[`ux/ui/tokens.css`](https://github.com/civictechdc/cib-mango-tree/blob/main/ux/ui/tokens.css).
+Style values come from the Figma library mapped in
+[`ux/figma.md`](../../../ux/figma.md).
 `theme.py` is where GUI modules import them:
 
-- Prefer an existing constant that already matches a token.
-- If none fits, **add the value to `tokens.css` first**, then add a role-based
-  constant in `theme.py`, then import it.
+- Prefer an existing constant that already matches the map.
+- If none fits, **add a row to [`ux/figma.md`](../../../ux/figma.md)**, then add
+  a role-based constant in `theme.py`, then import it.
 - Do not leave class strings, CSS snippets, Quasar `.props()` string literals,
   or brand hex literals in GUI modules.
 - Unique layouts still get a theme constant; uniqueness is not a reason for a
   local literal.
 
-Hex palette values in `GuiColors` (`gui_colors`) match `tokens.css`.
+Hex palette values in `GuiColors` (`gui_colors`) match the Figma map in
+[`ux/figma.md`](../../../ux/figma.md).
 `_setup_colors` registers them onto Quasar slots (see **Quasar color slots**
 above).
 

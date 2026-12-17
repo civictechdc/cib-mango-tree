@@ -1,7 +1,7 @@
 """GUI style constants for NiceGUI: brand colors, Quasar roles/props, Tailwind classes, CSS.
 
-Values follow ``ux/ui/tokens.css``, the authoritative source of truth for GUI style.
-This module is what GUI code imports. It does not load the token file.
+Values follow the Figma library mapped in ``ux/figma.md``.
+This module is what GUI code imports. It does not load that file.
 
 IMPORT CONSTANTS FROM HERE; DO NOT HARD-CODE STYLE STRINGS IN GUI MODULES.
 
@@ -14,7 +14,7 @@ from pydantic import BaseModel, ConfigDict, Field
 class GuiColors(BaseModel):
     """Brand, status, and chart colors.
 
-    Hex values match ``ux/ui/tokens.css``, the source of truth for GUI style.
+    Hex values match the Figma library mapped in ``ux/figma.md``.
     ``GuiPage._setup_colors`` maps these hexes onto Quasar named slots via
     ``ui.colors(...)``.
 
@@ -24,8 +24,8 @@ class GuiColors(BaseModel):
 
     model_config = ConfigDict(frozen=True)
 
-    brand_primary: str = Field(default="#2a4a23", description="Brand primary")
-    brand_secondary: str = Field(default="#4e823b", description="Brand secondary")
+    brand_primary: str = Field(default="#4e823b", description="Brand primary")
+    brand_secondary: str = Field(default="#2a4a23", description="Brand secondary")
     brand_accent: str = Field(default="#f7ba2d", description="Brand accent")
     brand_dark: str = Field(default="#2a4a23", description="Brand dark")
     brand_cancel: str = Field(default="#424242", description="Brand cancel")
@@ -33,18 +33,43 @@ class GuiColors(BaseModel):
     status_positive: str = Field(default="#4e823b", description="Status positive")
     status_negative: str = Field(default="#bc3a11", description="Status negative")
     status_warning: str = Field(default="#f7ba2d", description="Status warning")
-    status_info: str = Field(default="#9fb8e0", description="Status info")
+    status_info: str = Field(default="#aac3ec", description="Status info")
     grey: str = Field(
         default="#9e9e9e", description="Toggle inactive (group mode); Quasar $grey"
     )
     red: str = Field(
         default="#f44336", description="Toggle inactive (standalone mode); Quasar $red"
     )
-    chart_color_1: str = Field(default="#325caa", description="Chart color 1")
-    chart_color_2: str = Field(default="#b8bec8", description="Chart color 2")
-    chart_color_3: str = Field(default="#b0c860", description="Chart color 3")
+    chart_color_1: str = Field(default="#4e823b", description="Chart color 1")
+    chart_color_2: str = Field(default="#325caa", description="Chart color 2")
+    chart_color_3: str = Field(default="#ca6c38", description="Chart color 3")
     chart_color_4: str = Field(default="#d42483", description="Chart color 4")
-    chart_color_5: str = Field(default="#ca6c38", description="Chart color 5")
+    chart_color_5: str = Field(default="#829a35", description="Chart color 5")
+    chart_color_6: str = Field(default="#9c917c", description="Chart color 6")
+    chart_color_7: str = Field(default="#2a4a23", description="Chart color 7")
+    chart_axis: str = Field(default="#666157", description="Chart axis")
+    color_text_default: str = Field(default="#272521", description="Text default")
+    color_text_heading: str = Field(default="#2a4a23", description="Text heading")
+    text_secondary: str = Field(default="#666157", description="Text secondary")
+    color_text_on_dark: str = Field(default="#ffffff", description="Text on dark")
+    color_surface_screen_fill: str = Field(
+        default="#fffbf5", description="Surface screen fill"
+    )
+    color_surface_card: str = Field(default="#ffffff", description="Surface card")
+    color_surface_sidebar: str = Field(default="#f5f7fc", description="Surface sidebar")
+    color_off_white: str = Field(default="#fffbf5", description="Off white")
+    color_white: str = Field(default="#ffffff", description="White")
+    color_outline_default: str = Field(default="#d9d2c3", description="Outline default")
+    outline_strong: str = Field(default="#bdb6a8", description="Outline strong")
+    outline_input: str = Field(default="#666157", description="Outline input")
+    color_gray_light: str = Field(default="#f4f0e7", description="Gray light")
+    color_surface_tint_2: str = Field(default="#d4dff3", description="Surface tint 2")
+    color_surface_tint_4: str = Field(default="#f2f4c9", description="Surface tint 4")
+    color_tint_medium_blue: str = Field(
+        default="#aac3ec", description="Tint medium blue"
+    )
+    neutral_tan: str = Field(default="#d9d2c3", description="Neutral tan")
+    surface_footer: str = Field(default="#4e823b", description="Surface footer")
     chart_highlight: str = Field(default="#d62728", description="Chart highlight")
     chart_line: str = Field(default="black", description="Chart line")
     chart_border: str = Field(default="white", description="Chart border")

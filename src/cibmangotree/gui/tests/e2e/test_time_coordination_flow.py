@@ -33,8 +33,8 @@ async def test_time_coordination_appears_in_analyzer_list(
     session.current_project = project
     await user.open("/configure_analysis")
 
-    await user.should_see("Time Coordination", retries=20)
-    await user.should_see("Hashtag analysis", retries=20)
+    await user.should_see("Time Coordination Test", retries=20)
+    await user.should_see("Hashtag Test", retries=20)
 
 
 async def test_selecting_time_coordination_stores_the_choice(
@@ -45,11 +45,11 @@ async def test_selecting_time_coordination_stores_the_choice(
     session.current_project = project
     await user.open("/configure_analysis")
 
-    click_button(user, "Time Coordination")
-    await user.should_see("Methods", retries=20)
-    await user.should_see("Sliding Window", retries=20)
-    await user.should_see("Action Driven Overlapping Window (ADO)", retries=20)
-    await user.should_see("Time Overlap", retries=20)
+    click_button(user, "Time Coordination Test")
+    await user.should_see("Users whose posting times overlap", retries=20)
+    await user.should_see(
+        "Sliding window, action-driven windows, and time overlap", retries=20
+    )
     click_button(user, "Next")
 
     assert session.selected_analyzer is not None
@@ -75,7 +75,7 @@ async def test_time_coordination_params_step_shows_method_controls(
         step.render()
 
     await user.open("/params-step-time-coordination")
-    await user.should_see("Configure Time Coordination Parameters", retries=20)
+    await user.should_see("Set Up Time Coordination Test", retries=20)
     await user.should_see("Method")
     await user.should_see("Time Overlap")
     await user.should_see("Window size (steps)")
@@ -113,15 +113,16 @@ async def test_time_coordination_dashboard_explore_ui_with_outputs(
     session.selected_analyzer_name = time_coordination.name
     await user.open("/dashboard")
 
-    await user.should_see("Explore network", retries=20)
-    await user.should_see("Users Selected: —")
-    await user.should_see("Select a pair of users")
-    await user.should_see("Compare users")
-    await user.should_see("1:1 pair")
-    await user.should_see("Filter by group size.")
+    await user.should_see("ANALYSIS RESULTS", retries=20)
+    await user.should_see("Users with Similarly Timed Posts")
+    await user.should_see("No pair selected yet")
+    await user.should_see("Choose a pair")
+    await user.should_see("Next")
+    await user.should_see("1:1")
+    await user.should_see("Display top linked pairs")
+    await user.should_see("Group size")
     assert user.find(kind=ui.echart).elements
     assert user.find(kind=ui.slider).elements
-    assert user.find(kind=ui.checkbox).elements
 
 
 async def test_time_coordination_dashboard_list_selection_enables_compare(
@@ -136,14 +137,13 @@ async def test_time_coordination_dashboard_list_selection_enables_compare(
     session.selected_analyzer_name = time_coordination.name
     await user.open("/dashboard")
 
-    await user.should_see("Select a pair of users", retries=20)
+    await user.should_see("Choose a pair", retries=20)
     edge_select = next(iter(user.find(kind=ui.select).elements))
     with user:
         edge_select.set_value("alice\tbob")
 
-    await user.should_see("Users Selected: alice and bob", retries=20)
-    user.find("Compare users").click()
-    await user.should_see("Time Coordination: Compare users", retries=20)
+    await user.should_see("alice and bob", retries=20)
+    user.find("Next").click()
     await user.should_see("alice  ↔  bob", retries=20)
     await user.should_see("hello", retries=20)
     await user.should_see("alice: 2 overlapping", retries=20)
@@ -165,7 +165,7 @@ async def test_post_analysis_opens_time_coordination_dashboard(
     session.selected_analyzer_name = time_coordination.name
     await user.open("/post_analysis")
 
-    await user.should_see("Open results dashboard", retries=20)
-    user.find("Open results dashboard").click()
-    await user.should_see("Explore network", retries=20)
+    await user.should_see("Open Results Dashboard", retries=20)
+    user.find("Open Results Dashboard").click()
+    await user.should_see("ANALYSIS RESULTS", retries=20)
     await user.should_not_see("Dashboard coming soon")

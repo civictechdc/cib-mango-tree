@@ -7,17 +7,21 @@ from cibmangotree.gui.components import NewProjectDialog
 from cibmangotree.gui.routes import gui_routes
 from cibmangotree.gui.session import GuiSession
 from cibmangotree.gui.theme import (
-    COL_FULL,
+    COL_WELCOME,
+    COL_WELCOME_COPY,
     HEAD_HTML_STICKY_TABLE,
     ROW_ACTIONS,
-    ROW_CENTERED,
-    ROW_TOOLBAR_END,
-    SIZE_LOGO,
+    ROW_WELCOME_ACTIONS,
+    ROW_WELCOME_HEAD,
     SPACING_MB_4,
-    STYLE_CENTERED,
-    STYLE_CONTENT_AUTO_PAD_2,
+    STYLE_LOGO_MARK,
+    STYLE_WELCOME_CREATE,
+    STYLE_WELCOME_DELETE,
+    STYLE_WELCOME_LOGO_ROW,
+    STYLE_WELCOME_PAGE,
+    STYLE_WELCOME_SUB,
+    STYLE_WELCOME_TITLE,
     TABLE_PROJECTS,
-    TEXT_HEADING_MUTED,
     TEXT_NEGATIVE_MB_6,
     gui_props,
 )
@@ -39,7 +43,7 @@ _COLUMNS = [
     },
     {
         "name": "date_created",
-        "label": "Date Created",
+        "label": "Created",
         "field": "date_created",
         "align": "left",
         "sortable": True,
@@ -47,7 +51,7 @@ _COLUMNS = [
     },
     {
         "name": "date_modified",
-        "label": "Date Last Modified",
+        "label": "Last modified",
         "field": "date_modified",
         "align": "left",
         "sortable": True,
@@ -74,48 +78,44 @@ class StartPage(GuiPage):
         )
 
         self._table: ui.table | None = None
-        self._open_button: ui.button | None = None
         self._delete_button: ui.button | None = None
 
     def render_content(self) -> None:
         ui.add_head_html(HEAD_HTML_STICKY_TABLE)
 
-        with self.centered_content(style=STYLE_CONTENT_AUTO_PAD_2):
-            ui.html(self._load_svg_icon("cibmt_logo"), sanitize=False).classes(
-                SIZE_LOGO
-            )
+        with self.centered_content(style=STYLE_WELCOME_PAGE, classes=COL_WELCOME):
+            with ui.row().style(STYLE_WELCOME_LOGO_ROW):
+                ui.html(self._load_svg_icon("welcome_mark"), sanitize=False).style(
+                    STYLE_LOGO_MARK
+                )
 
-            with ui.column().classes(COL_FULL) as container:
-                container.style(STYLE_CENTERED)
-
-                with ui.row().classes(ROW_CENTERED):
-                    ui.label("Projects").classes(TEXT_HEADING_MUTED)
-                    ui.space()
-                    ui.button(
-                        "Create New",
-                        on_click=self._handle_create_new,
-                        icon="add",
-                        color="primary",
-                    )
-
-                self._build_table()
-
-                with ui.row().classes(ROW_TOOLBAR_END):
+            with ui.row().classes(ROW_WELCOME_HEAD):
+                with ui.column().classes(COL_WELCOME_COPY):
+                    ui.label("Your Projects").style(STYLE_WELCOME_TITLE)
+                    ui.label(
+                        "Get started by creating a new project or by selecting a previous project"
+                    ).style(STYLE_WELCOME_SUB)
+                with ui.row().classes(ROW_WELCOME_ACTIONS):
                     self._delete_button = ui.button(
                         "Delete",
                         on_click=self._handle_delete_project,
                         icon="delete",
-                        color="negative",
+                        color=None,
                     )
+                    self._delete_button.style(STYLE_WELCOME_DELETE)
+                    self._delete_button.props(gui_props.no_caps)
+                    self._delete_button.props(gui_props.unelevated)
                     self._delete_button.props(gui_props.disable)
-
-                    self._open_button = ui.button(
-                        "Open Project",
-                        on_click=self._handle_open_project,
-                        icon="folder_open",
-                        color="primary",
+                    ui.button(
+                        "Create New",
+                        on_click=self._handle_create_new,
+                        icon="add",
+                        color="accent",
+                    ).props(gui_props.no_caps).props(gui_props.unelevated).style(
+                        STYLE_WELCOME_CREATE
                     )
-                    self._open_button.props(gui_props.disable)
+
+            self._build_table()
 
     def _build_table(self) -> None:
         rows = self._build_rows()
@@ -131,6 +131,7 @@ class StartPage(GuiPage):
         )
 
         self._table.on("selection", self._on_selection_change)
+        self._table.on("rowClick", self._on_row_click)
 
     def _build_rows(self) -> list[dict]:
         projects = self.session.app.list_projects()
@@ -154,7 +155,7 @@ class StartPage(GuiPage):
     @staticmethod
     def _format_timestamp(ts: float | None) -> str:
         if ts is not None:
-            return datetime.fromtimestamp(ts).strftime("%Y-%m-%d %H:%M")
+            return datetime.fromtimestamp(ts).strftime("%b %d, %Y").replace(" 0", " ")
         return "Unknown"
 
     def _refresh_table(self) -> None:
@@ -163,19 +164,20 @@ class StartPage(GuiPage):
         self._table.update()
         self._update_button_states()
 
+    def _on_row_click(self, event) -> None:
+        row = event.args[1]
+        self._open_project_by_id(row["project_id"])
+
     def _on_selection_change(self, event) -> None:
         self._update_button_states()
 
     def _update_button_states(self) -> None:
         assert self._table is not None
-        assert self._open_button is not None
         assert self._delete_button is not None
         has_selection = bool(self._table.selected)
         if has_selection:
-            self._open_button.props(remove=gui_props.disable)
             self._delete_button.props(remove=gui_props.disable)
         else:
-            self._open_button.props(gui_props.disable)
             self._delete_button.props(gui_props.disable)
 
     async def _handle_create_new(self) -> None:
@@ -183,14 +185,6 @@ class StartPage(GuiPage):
         result = await dialog
         if result:
             self.navigate_to(gui_routes.import_dataset)
-
-    async def _handle_open_project(self) -> None:
-        assert self._table is not None
-        if not self._table.selected:
-            return
-        selected = self._table.selected[0]
-        project_id = selected["project_id"]
-        self._open_project_by_id(project_id)
 
     def _open_project_by_id(self, project_id: str) -> None:
         projects = self.session.app.list_projects()

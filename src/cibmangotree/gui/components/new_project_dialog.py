@@ -2,11 +2,13 @@ from nicegui import ui
 
 from cibmangotree.gui.session import GuiSession
 from cibmangotree.gui.theme import (
-    CARD_DIALOG_MD,
-    ROW_ACTIONS_MT_4,
-    TEXT_SECTION_HEADING,
+    ROW_WELCOME_ACTIONS,
+    STYLE_ACCENT_BUTTON,
+    STYLE_DIALOG_LABEL,
+    STYLE_DIALOG_TITLE,
+    STYLE_NEW_PROJECT_CARD,
+    STYLE_TEXT_BUTTON,
     WIDTH_FULL,
-    gui_props,
 )
 
 
@@ -24,29 +26,23 @@ class NewProjectDialog(ui.dialog):
 
         self.session = session
 
-        with self, ui.card().classes(CARD_DIALOG_MD):
-            ui.label("Create New Project").classes(TEXT_SECTION_HEADING)
+        with self, ui.card().style(STYLE_NEW_PROJECT_CARD):
+            ui.label("Create New Project").style(STYLE_DIALOG_TITLE)
+            ui.label("Project Name").style(STYLE_DIALOG_LABEL)
 
             self.name_input = ui.input(
-                label="Project Name",
                 placeholder="e.g. Twitter-2018-dataset",
                 validation={
                     "Name is required": lambda value: bool(value and value.strip()),
                 },
             ).classes(WIDTH_FULL)
 
-            with ui.row().classes(ROW_ACTIONS_MT_4):
-                ui.button(
-                    "Cancel",
-                    on_click=self._handle_cancel,
-                    color="cancel",
-                ).props(gui_props.outline)
-
-                ui.button(
-                    "Next",
-                    on_click=self._handle_next,
-                    icon="arrow_forward",
-                    color="primary",
+            with ui.row().classes(ROW_WELCOME_ACTIONS):
+                ui.button("Cancel", on_click=self._handle_cancel, color=None).style(
+                    STYLE_TEXT_BUTTON
+                )
+                ui.button("Next", on_click=self._handle_next, color="accent").style(
+                    STYLE_ACCENT_BUTTON
                 )
 
     def _handle_cancel(self) -> None:

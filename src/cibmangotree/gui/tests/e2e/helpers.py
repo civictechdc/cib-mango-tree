@@ -127,11 +127,14 @@ def attach_csv(session: GuiSession) -> None:
 
 
 def click_icon(user: User, icon: str) -> None:
-    button = next(
+    label = {"home": "Home"}.get(icon, icon)
+    matches = [
         element
         for element in user.find(kind=ui.button).elements
         if element.props.get("icon") == icon
-    )
+        or any(getattr(child, "text", None) == label for child in element.descendants())
+    ]
+    button = min(matches, key=lambda element: element.id)
     UserInteraction(user, {button}, None).click()
 
 

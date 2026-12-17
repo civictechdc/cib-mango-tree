@@ -10,7 +10,9 @@ from cibmangotree.gui.session import GuiSession
 from cibmangotree.gui.theme import (
     ROW_GAP_4,
     SPACING_MB_6,
-    STYLE_PROMPT,
+    STYLE_ACCENT_BUTTON,
+    STYLE_FORK_PROMPT,
+    gui_props,
 )
 from cibmangotree.gui.utils import open_directory_explorer
 
@@ -62,24 +64,26 @@ class PostAnalysisPage(GuiPage):
 
         with self.centered_content():
             ui.label("What would you like to do next?").classes(SPACING_MB_6).style(
-                STYLE_PROMPT
+                STYLE_FORK_PROMPT
             )
 
             with ui.row().classes(ROW_GAP_4):
                 ui.button(
-                    "Open results dashboard",
+                    "Open Results Dashboard",
                     on_click=lambda: self.navigate_to(gui_routes.dashboard),
-                    color="primary",
-                )
+                    color="secondary",
+                ).props(gui_props.outline).style(STYLE_ACCENT_BUTTON)
 
                 ui.button(
-                    "Export raw output files",
+                    "Export Raw Output Files",
                     on_click=_open_export,
-                    color="primary",
-                ).set_enabled(has_outputs)
+                    color="secondary",
+                ).props(gui_props.outline).style(STYLE_ACCENT_BUTTON).set_enabled(
+                    has_outputs
+                )
 
                 ui.button(
-                    "Open results folder",
+                    "Open Results Folder",
                     on_click=_open_results_folder,
-                    color="primary",
-                )
+                    color="secondary",
+                ).props(gui_props.outline).style(STYLE_ACCENT_BUTTON)

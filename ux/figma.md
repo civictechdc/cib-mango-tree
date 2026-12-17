@@ -45,8 +45,11 @@ Which Figma variable goes with which field in `src/cibmangotree/gui/theme.py`.
 | `var(--color-tint-medium-blue)` | `color_tint_medium_blue` |
 | `neutral/tan` | `neutral_tan` |
 | `surface/footer` | `surface_footer` |
+| `surface-neutral` | `surface_neutral` |
 
 `brand_cancel`, `brand_progress`, `status_warning`, and the plot colors (`chart_highlight`, `chart_line`, `chart_border`, `chart_shadow`, and the tab10 palette) have no Figma variable yet.
+
+Frame **01 Welcome** uses two fills that are not color variables: Delete button `#ebe7e0` (`color_button_muted`) and the selected project row `#d8e5f5` (`color_row_selected`). Frame **11a Manage Analyses** and the **05 Map Columns** table use `#fefefe` (`color_dialog_surface`).
 
 ## Screens
 

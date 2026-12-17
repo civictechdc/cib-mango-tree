@@ -4,7 +4,10 @@
 
     This task reads live color variables only through the MCP server named
     **`figma`** (`https://mcp.figma.com/mcp`). Connect that server before you
-    run this. If `figma` is not connected, stop. Do not guess hexes.
+    run this. Sign in as **cibmt_designer1** (`cibmangotree@gmail.com`), on the
+    **Full** seat of the **CIB-MangoTree** Professional team. A View seat allows
+    20 reads a month and will stop this task. If `figma` is not connected, stop.
+    Do not guess hexes.
 
 This task copies color roles from the Figma library into the app's theme. It does not restyle screens.
 
@@ -31,7 +34,7 @@ Fields that `GuiPage._setup_colors()` registers (`brand_primary`, `brand_seconda
 ## What you need
 
 - This repo open in Cursor.
-- The MCP server named **`figma`** (`https://mcp.figma.com/mcp`) connected. See the warning at the top of this page. Without `figma`, this task cannot see the current hexes.
+- The MCP server named **`figma`** (`https://mcp.figma.com/mcp`) connected as **cibmt_designer1** (`cibmangotree@gmail.com`), on the **Full** seat of the **CIB-MangoTree** Professional team. See the warning at the top of this page. Without `figma`, this task cannot see the current hexes. A View seat allows 20 reads a month and will stop this task.
 - Access to the Figma file linked in `ux/figma.md`.
 - The skill file `.cursor/skills/figma-colors/SKILL.md` on your machine. That file is gitignored. A fresh clone does not include it.
 

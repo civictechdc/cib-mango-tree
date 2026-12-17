@@ -12,6 +12,12 @@ Update `theme.py` to match the map only through the MCP server named
 sync cannot see the current hexes. How it runs is in
 [Figma color sync](./figma-colors.md).
 
+!!! warning "Project Figma account"
+
+    Sign in as **cibmt_designer1** (`cibmangotree@gmail.com`), on the **Full**
+    seat of the **CIB-MangoTree** Professional team. A View seat allows 20
+    reads a month and will stop the sync.
+
 Pages, components, and dashboards must not invent class strings, CSS snippets,
 Quasar `.props()` literals, or brand hexes locally. Define (or reuse) a named
 constant in `theme.py`, then import and apply it.
@@ -49,8 +55,14 @@ Quasar’s default slots with our `gui_colors` hexes (and to register custom
 names like `cancel` / `brand-progress`). After that:
 
 ```python
-ui.button("Save", color="primary")  # looks up the slot → brand paint + light text
+ui.button("Save", color="primary")  # slot → brand paint; primary and secondary use light text
 ```
+
+Filled `accent` and `warning` buttons, and warning toasts, use `color_text_default`.
+Quasar paints those labels white with `!important` in a layer that beats a normal
+style. The override is `CSS_ACCENT_BUTTON_LABEL` in `@layer theme`, loaded by
+`ui.add_css` in `GuiPage._apply_page_chrome`. Keep both. `primary` and
+`secondary` keep light text.
 
 **Footgun:** passing a hex (or `gui_colors.brand_primary`) to `color=` sets the
 background only. Quasar does not treat that as a named slot, so labels/icons

@@ -16,10 +16,10 @@ EDGE_GROUP_11_20 = "g11_20"
 
 # (group_key, color, label) — keys used for visibility toggles.
 EDGE_COLOR_LEGEND = (
-    (EDGE_GROUP_PAIR, gui_colors.chart_color_2, "1:1 pair"),
-    (EDGE_GROUP_2_5, gui_colors.chart_color_3, "Group of 2–5"),
-    (EDGE_GROUP_6_10, gui_colors.chart_color_4, "Group of 6–10"),
-    (EDGE_GROUP_11_20, gui_colors.chart_color_5, "Group of 11–20"),
+    (EDGE_GROUP_PAIR, gui_colors.chart_color_6, "1:1"),
+    (EDGE_GROUP_2_5, gui_colors.chart_color_5, "2–5"),
+    (EDGE_GROUP_6_10, gui_colors.chart_color_3, "6–10"),
+    (EDGE_GROUP_11_20, gui_colors.chart_color_4, "11–20"),
 )
 
 ALL_EDGE_GROUPS = frozenset(key for key, _color, _label in EDGE_COLOR_LEGEND)
@@ -42,6 +42,7 @@ ECHART_GRAPH_DEFAULTS = {
         "repulsion": 140,
         "edgeLength": [60, 160],
     },
+    "itemStyle": {"color": gui_colors.chart_color_2},
     "animationDurationUpdate": 0,
     # Dim unrelated nodes/edges on hover; labels are toggled by NETWORK_HOVER_*_JS.
     "emphasis": {

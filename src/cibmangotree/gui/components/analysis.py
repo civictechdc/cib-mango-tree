@@ -9,13 +9,28 @@ from cibmangotree.analyzer_interface import (
     ParamValue,
     TimeBinningValue,
 )
+from cibmangotree.analyzers.ngrams.ngrams_base.interface import (
+    PARAM_MAX_N,
+    PARAM_MIN_N,
+)
 from cibmangotree.gui.theme import (
     CARD_PARAM,
+    CSS_PHRASE_SELECT,
     ICON_INFO,
+    PHRASE_SELECT,
     ROW_CENTERED,
     ROW_CENTERED_GAP,
     ROW_GAP_MT,
     ROW_WRAP_CENTER,
+    STYLE_DIALOG_TITLE,
+    STYLE_PHRASE_BODY,
+    STYLE_PHRASE_CAPTION,
+    STYLE_PHRASE_CARD,
+    STYLE_PHRASE_END,
+    STYLE_PHRASE_RANGE,
+    STYLE_PHRASE_SCALE,
+    STYLE_PHRASE_SELECT,
+    STYLE_PHRASE_SLIDER,
     TEXT_BOLD,
     TEXT_MUTED,
     TEXT_TOOLTIP_BODY,
@@ -23,6 +38,7 @@ from cibmangotree.gui.theme import (
     WIDTH_FULL_MT_2,
     WIDTH_TOOLTIP,
     WIDTH_UNIT_SELECT,
+    gui_props,
 )
 
 
@@ -53,6 +69,7 @@ class AnalysisParamsCard:
         self.default_values = default_values
         self._on_change = on_change
         self.param_widgets: dict[str, tuple] = {}
+        self._syncing = False
 
         # Build the card UI
         self._build_card()
@@ -66,9 +83,119 @@ class AnalysisParamsCard:
                 )
             return
 
+        phrase_ids = {PARAM_MIN_N, PARAM_MAX_N}
+        by_id = {param.id: param for param in self.params}
+        remaining = self.params
+        if phrase_ids <= by_id.keys():
+            self._build_phrase_length(by_id[PARAM_MIN_N], by_id[PARAM_MAX_N])
+            remaining = [param for param in self.params if param.id not in phrase_ids]
+
+        if not remaining:
+            return
+
         with ui.row().classes(ROW_WRAP_CENTER):
-            for param in self.params:
+            for param in remaining:
                 self._build_param_card(param)
+
+    def _build_phrase_length(
+        self, minimum: AnalyzerParam, maximum: AnalyzerParam
+    ) -> None:
+        """One range for the shortest and longest repeated phrase."""
+        min_type = minimum.type
+        max_type = maximum.type
+        if not isinstance(min_type, IntegerParam) or not isinstance(
+            max_type, IntegerParam
+        ):
+            self._build_param_card(minimum)
+            self._build_param_card(maximum)
+            return
+
+        low = min_type.min
+        high = max_type.max
+        min_value = self.default_values.get(minimum.id, minimum.default)
+        max_value = self.default_values.get(maximum.id, maximum.default)
+        if not isinstance(min_value, int):
+            min_value = low
+        if not isinstance(max_value, int):
+            max_value = high
+
+        options = {
+            amount: "1 word" if amount == 1 else f"{amount} words"
+            for amount in range(low, high + 1)
+        }
+
+        ui.add_css(CSS_PHRASE_SELECT)
+        with ui.card().style(STYLE_PHRASE_CARD):
+            ui.label("Phrase length").style(STYLE_DIALOG_TITLE)
+            ui.label(
+                "Choose how many words long a repeated phrase can be. "
+                "Shorter phrases find more matches. "
+                "Longer phrases find more exact copying."
+            ).style(STYLE_PHRASE_BODY)
+            with ui.row().style(STYLE_PHRASE_RANGE):
+                with ui.column().style(STYLE_PHRASE_END):
+                    ui.label("Min").style(STYLE_PHRASE_CAPTION)
+                    min_select = (
+                        ui.select(
+                            options,
+                            value=min_value,
+                            on_change=self._phrase_from_selects,
+                        )
+                        .props(gui_props.phrase_select)
+                        .classes(PHRASE_SELECT)
+                        .style(STYLE_PHRASE_SELECT)
+                    )
+                with ui.column().style(STYLE_PHRASE_SLIDER):
+                    self._phrase_range = ui.range(
+                        min=low,
+                        max=high,
+                        step=1,
+                        value={"min": min_value, "max": max_value},
+                        on_change=self._phrase_from_range,
+                    )
+                    with ui.row().style(STYLE_PHRASE_SCALE):
+                        ui.label(str(low)).style(STYLE_PHRASE_CAPTION)
+                        ui.label(str(high)).style(STYLE_PHRASE_CAPTION)
+                with ui.column().style(STYLE_PHRASE_END):
+                    ui.label("Max").style(STYLE_PHRASE_CAPTION)
+                    max_select = (
+                        ui.select(
+                            options,
+                            value=max_value,
+                            on_change=self._phrase_from_selects,
+                        )
+                        .props(gui_props.phrase_select)
+                        .classes(PHRASE_SELECT)
+                        .style(STYLE_PHRASE_SELECT)
+                    )
+
+        self._phrase_min_select = min_select
+        self._phrase_max_select = max_select
+        self.param_widgets[minimum.id] = ("integer", min_select)
+        self.param_widgets[maximum.id] = ("integer", max_select)
+
+    def _phrase_from_range(self, _event=None) -> None:
+        if self._syncing or self._phrase_range.value is None:
+            return
+        self._syncing = True
+        self._phrase_min_select.value = int(self._phrase_range.value["min"])
+        self._phrase_max_select.value = int(self._phrase_range.value["max"])
+        self._syncing = False
+
+    def _phrase_from_selects(self, _event=None) -> None:
+        if self._syncing:
+            return
+        low = int(self._phrase_min_select.value)
+        high = int(self._phrase_max_select.value)
+        if low > high:
+            high = low
+            self._phrase_max_select.value = high
+        current = self._phrase_range.value or {}
+        if int(current.get("min", -1)) == low and int(current.get("max", -1)) == high:
+            return
+        self._syncing = True
+        self._phrase_range.value = {"min": low, "max": high}
+        self._syncing = False
 
     def _build_param_card(self, param: AnalyzerParam):
         """Build an individual card for a single parameter."""

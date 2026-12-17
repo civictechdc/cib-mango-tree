@@ -94,6 +94,6 @@ async def test_ngram_params_have_no_activity_chart(user: User, ui_app: App) -> N
         step.render()
 
     await user.open("/params-step-ngrams")
-    await user.should_see("Minimum N-gram Length")
+    await user.should_see("Phrase length")
     await user.should_not_see("Post activity")
     await user.should_not_see(kind=ui.echart)

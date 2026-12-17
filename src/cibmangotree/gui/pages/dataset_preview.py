@@ -11,12 +11,14 @@ from cibmangotree.gui.session import GuiSession
 from cibmangotree.gui.theme import (
     COL_CONTENT_START,
     COL_FULL_GAP_2,
-    ROW_FULL_CENTER_GAP_2,
+    CSS_PREVIEW_GRID,
+    PREVIEW_GRID_TABLE,
+    ROW_END,
+    STYLE_ACCENT_BUTTON,
     STYLE_CONTENT_WIDE_PAD_1,
-    TEXT_LG,
+    STYLE_DIALOG_TITLE,
+    STYLE_PREVIEW_BODY,
     TEXT_SM,
-    WIDTH_FULL_H_64,
-    WIDTH_FULL_WRAP,
     gui_props,
 )
 from cibmangotree.importing.csv import CSVImporter
@@ -166,6 +168,7 @@ class PreviewDatasetPage(GuiPage):
                     print(f"Project creation error:\n{format_exc()}")
 
             # Main content area - centered
+            ui.add_css(CSS_PREVIEW_GRID)
             with self.centered_content(
                 style=STYLE_CONTENT_WIDE_PAD_1, classes=COL_CONTENT_START
             ):
@@ -174,21 +177,24 @@ class PreviewDatasetPage(GuiPage):
                 with data_preview_container:
                     self._make_preview_grid(import_preview)
 
-                # Bottom Actions
-                with ui.row().classes(ROW_FULL_CENTER_GAP_2):
+                with ui.row().classes(ROW_END):
                     ui.button(
-                        "There's something wrong",
-                        icon="close",
-                        color="negative",
+                        "There's Something Wrong",
+                        color="dark",
                         on_click=open_import_options,
-                    ).props(gui_props.no_caps)
+                    ).props(gui_props.no_caps).props(gui_props.outline).props(
+                        gui_props.unelevated
+                    ).style(
+                        STYLE_ACCENT_BUTTON
+                    )
 
                     ui.button(
-                        "Looks good, let's proceed",
-                        icon="upload",
-                        color="primary",
+                        "Proceed",
+                        color="accent",
                         on_click=import_data_create_project,
-                    ).props(gui_props.no_caps)
+                    ).props(gui_props.no_caps).props(gui_props.unelevated).style(
+                        STYLE_ACCENT_BUTTON
+                    )
 
         except Exception as e:
             self.notify_error(f"Error loading preview: {str(e)}")
@@ -203,18 +209,16 @@ class PreviewDatasetPage(GuiPage):
         Args:
             data_frame: Polars DataFrame containing preview data
         """
+        ui.label("Data Preview (first 5 rows)").style(STYLE_DIALOG_TITLE)
         ui.label(
             "The table below shows the first five rows of your imported dataset. "
-            "To enable proper analysis, please check the table below to ensure "
-            "that it matches your original dataset. Your column headers should "
-            "appear in the first row."
-        ).classes(WIDTH_FULL_WRAP)
-
-        ui.label("Data Preview (first 5 rows)").classes(TEXT_LG)
+            "Please review to ensure that it matches your original dataset. "
+            "Your column headers should appear in the first row."
+        ).style(STYLE_PREVIEW_BODY)
 
         ui.label(f"No. detected columns: {len(data_frame.columns)}").classes(TEXT_SM)
 
         # Display data grid
         ui.aggrid.from_polars(
             data_frame, theme="quartz", auto_size_columns=False
-        ).classes(WIDTH_FULL_H_64)
+        ).classes(PREVIEW_GRID_TABLE)

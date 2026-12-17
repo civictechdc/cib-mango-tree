@@ -30,10 +30,10 @@ from cibmangotree.gui.theme import (
     ROW_CENTERED_GAP,
     STYLE_CENTERED,
     STYLE_CHART_HEIGHT,
+    STYLE_STEP_TITLE,
     TEXT_FIELD_LABEL,
     TEXT_MUTED,
     TEXT_NEGATIVE,
-    TEXT_STEP_TITLE,
     TEXT_TOOLTIP_BODY,
     WIDTH_TOOLTIP,
 )
@@ -127,7 +127,7 @@ class ParamsConfigStep:
             self._param_values = param_values
 
         with ui.column().classes(COL_STEP_BODY).style(STYLE_CENTERED):
-            ui.label(f"Configure {analyzer.name} Parameters").classes(TEXT_STEP_TITLE)
+            ui.label(f"Set Up {analyzer.name}").style(STYLE_STEP_TITLE)
 
             self.params_card = AnalysisParamsCard(
                 params=analyzer.params,

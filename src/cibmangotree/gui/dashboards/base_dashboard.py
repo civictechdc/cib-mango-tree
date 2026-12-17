@@ -22,7 +22,12 @@ from cibmangotree.gui.theme import (
     STYLE_BLOCK,
     STYLE_HEIGHT_500,
     STYLE_HIDDEN,
-    TEXT_MUTED_MT_4,
+    STYLE_LOADING_BOARD,
+    STYLE_LOADING_CHART,
+    STYLE_LOADING_MESSAGE,
+    STYLE_LOADING_RAIL,
+    STYLE_LOADING_SHELL,
+    STYLE_LOADING_TITLE,
     TEXT_NEGATIVE,
     TEXT_NEGATIVE_MT_4,
     WIDTH_FULL,
@@ -103,7 +108,10 @@ class BaseDashboardPage(GuiPage, abc.ABC):
             return None
 
     def _create_loading_container(
-        self, height_style: str = STYLE_HEIGHT_500
+        self,
+        height_style: str = STYLE_HEIGHT_500,
+        *,
+        title: str | None = None,
     ) -> tuple[ui.column, ui.column]:
         """
         Create a loading spinner container and a (hidden) content container.
@@ -114,10 +122,19 @@ class BaseDashboardPage(GuiPage, abc.ABC):
         Returns:
             (loading_container, content_container)
         """
-        loading_container = ui.column().classes(COL_LOADING).style(height_style)
+        shell_style = STYLE_LOADING_BOARD if title else height_style
+        loading_container = ui.column().classes(COL_LOADING).style(shell_style)
         with loading_container:
-            ui.spinner("pie", size="xl")
-            ui.label("Loading dashboard...").classes(TEXT_MUTED_MT_4)
+            if title:
+                ui.label(title).style(STYLE_LOADING_TITLE)
+                with ui.row().style(STYLE_LOADING_SHELL):
+                    with ui.column().style(STYLE_LOADING_CHART):
+                        ui.spinner("pie", size="xl")
+                        ui.label("Loading dashboard...").style(STYLE_LOADING_MESSAGE)
+                    ui.element("div").style(STYLE_LOADING_RAIL)
+            else:
+                ui.spinner("pie", size="xl")
+                ui.label("Loading dashboard...").style(STYLE_LOADING_MESSAGE)
 
         content_container = (
             ui.column().classes(WIDTH_FULL).style(height_style).style(STYLE_HIDDEN)

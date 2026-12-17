@@ -14,12 +14,16 @@ interface = AnalyzerInterface(
     # We don't really use this yet, but specify something for now.
     version="0.1.0",
     # The name of the analyzer as shown on the UI.
-    name="Example Analyzer",
+    name="Example Test",
     # These descriptions are shown to the user in the UI at some point during the
     # analysis selection process.
-    short_description="Example Analyzer (Character Count)",
+    short_description="Counts the characters in each message",
     long_description="""
-This is an example analyzer that counts the number of characters in each message.
+COUNTS
+- Number of characters in each message
+
+LANGUAGES
+- Uses the message text
   """,
     input=AnalyzerInput(
         columns=[

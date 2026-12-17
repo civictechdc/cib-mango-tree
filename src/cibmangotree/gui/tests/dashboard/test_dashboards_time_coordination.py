@@ -53,7 +53,10 @@ def test_chart_click_handler_selects_pair(gui_session_with_project) -> None:
     page = TimeCoordinationDashboardPage(session=gui_session_with_project)
     page._cut_graph = SimpleNamespace(nodes=lambda: ["alice", "bob"])
     page._selected = {"user0": None, "user1": None}
-    page._selection_label = SimpleNamespace(set_text=lambda _t: None)
+    page._selection_label = SimpleNamespace(
+        set_text=lambda _t: None,
+        style=lambda _s: None,
+    )
     page._inspect_button = SimpleNamespace(
         enable=lambda: setattr(page, "_enabled", True)
     )

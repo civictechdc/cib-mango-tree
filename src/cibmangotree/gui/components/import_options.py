@@ -15,13 +15,15 @@ from cibmangotree.gui.theme import (
     ICON_INFO,
     ROW_ACTIONS_MT_3,
     ROW_CENTERED_GAP,
-    ROW_LAYOUT,
+    STYLE_ACCENT_BUTTON,
+    STYLE_DIALOG_TITLE,
     STYLE_IMPORT_DIALOG,
-    STYLE_LABEL_MIN_WIDTH,
+    STYLE_IMPORT_LABEL,
+    STYLE_IMPORT_LEAD,
+    STYLE_IMPORT_ROW,
+    STYLE_SEGMENT,
+    STYLE_TEXT_BUTTON,
     TEXT_BASE,
-    TEXT_DIALOG_LEAD,
-    TEXT_DIALOG_TITLE,
-    TEXT_FIELD_LABEL,
     TEXT_MUTED_SM_MB_2,
     TEXT_MUTED_SM_MT_2,
     TEXT_TOOLTIP_BODY,
@@ -67,12 +69,12 @@ class ImportOptionsDialog(ui.dialog):
             self,
             ui.card().classes(CARD_DIALOG_PADDED).style(STYLE_IMPORT_DIALOG),
         ):
-            ui.label("Fix Import Settings").classes(TEXT_DIALOG_TITLE)
+            ui.label("Fix Import Settings").style(STYLE_DIALOG_TITLE)
 
             ui.label(
-                "Sometimes the default settings don't suit your dataset. "
+                "Sometimes the default settings don't match your dataset. "
                 "Adjust the settings below to import your data correctly."
-            ).classes(TEXT_DIALOG_LEAD)
+            ).style(STYLE_IMPORT_LEAD)
 
             if isinstance(import_session, CsvImportSession):
                 self._build_csv_controls()
@@ -81,24 +83,23 @@ class ImportOptionsDialog(ui.dialog):
 
             # Action buttons
             with ui.row().classes(ROW_ACTIONS_MT_3):
-                ui.button("Cancel", on_click=self.close, color="cancel").props(
-                    gui_props.outline
+                ui.button("Cancel", on_click=self.close, color=None).style(
+                    STYLE_TEXT_BUTTON
                 )
                 ui.button(
                     "Retry Import",
-                    icon="refresh",
                     on_click=self._handle_retry,
-                    color="primary",
-                )
+                    color="accent",
+                ).style(STYLE_ACCENT_BUTTON)
 
     def _build_csv_controls(self):
         """Build CSV-specific configuration controls."""
         session = self.import_session
 
         # Row 1: Column Separator
-        with ui.row().classes(ROW_LAYOUT):
-            with ui.row().classes(ROW_CENTERED_GAP).style(STYLE_LABEL_MIN_WIDTH):
-                ui.label("Column separator:").classes(TEXT_FIELD_LABEL)
+        with ui.row().style(STYLE_IMPORT_ROW):
+            with ui.row().classes(ROW_CENTERED_GAP):
+                ui.label("Column separator:").style(STYLE_IMPORT_LABEL)
                 with ui.icon("info").classes(ICON_INFO):
                     with (
                         ui.tooltip()
@@ -110,20 +111,24 @@ class ImportOptionsDialog(ui.dialog):
                             "tabs (empty space). Open your data file in a text editor to "
                             "visually determine what symbols are separating your columns."
                         ).classes(TEXT_TOOLTIP_BODY)
-            self.separator_toggle = ui.toggle(
-                {
-                    ",": "Comma (,)",
-                    ";": "Semicolon (;)",
-                    "|": "Pipe (|)",
-                    "\t": "Tab",
-                },
-                value=session.separator,
+            self.separator_toggle = (
+                ui.toggle(
+                    {
+                        ",": "Comma",
+                        ";": "Semicolon",
+                        "|": "Pipe",
+                        "\t": "Tab",
+                    },
+                    value=session.separator,
+                )
+                .props(gui_props.segmented)
+                .style(STYLE_SEGMENT)
             )
 
         # Row 2: Quote Character
-        with ui.row().classes(ROW_LAYOUT):
-            with ui.row().classes(ROW_CENTERED_GAP).style(STYLE_LABEL_MIN_WIDTH):
-                ui.label("Quote character:").classes(TEXT_FIELD_LABEL)
+        with ui.row().style(STYLE_IMPORT_ROW):
+            with ui.row().classes(ROW_CENTERED_GAP):
+                ui.label("Quote character:").style(STYLE_IMPORT_LABEL)
                 with ui.icon("info").classes(ICON_INFO):
                     with (
                         ui.tooltip()
@@ -137,18 +142,22 @@ class ImportOptionsDialog(ui.dialog):
                             'is a double quote ("), but your dataset might use a single '
                             "quote (')."
                         ).classes(TEXT_TOOLTIP_BODY)
-            self.quote_toggle = ui.toggle(
-                {
-                    '"': 'Double quote (")',
-                    "'": "Single quote (')",
-                },
-                value=session.quote_char,
+            self.quote_toggle = (
+                ui.toggle(
+                    {
+                        '"': "Double Quote",
+                        "'": "Single Quote",
+                    },
+                    value=session.quote_char,
+                )
+                .props(gui_props.segmented)
+                .style(STYLE_SEGMENT)
             )
 
         # Row 3: Has Header
-        with ui.row().classes(ROW_LAYOUT):
-            with ui.row().classes(ROW_CENTERED_GAP).style(STYLE_LABEL_MIN_WIDTH):
-                ui.label("Has header:").classes(TEXT_FIELD_LABEL)
+        with ui.row().style(STYLE_IMPORT_ROW):
+            with ui.row().classes(ROW_CENTERED_GAP):
+                ui.label("Has header:").style(STYLE_IMPORT_LABEL)
                 with ui.icon("info").classes(ICON_INFO):
                     with (
                         ui.tooltip()
@@ -160,15 +169,19 @@ class ImportOptionsDialog(ui.dialog):
                             "dataset, which does not contain data in individual columns. "
                             'If your dataset has this, click "yes" here, and vice versa.'
                         ).classes(TEXT_TOOLTIP_BODY)
-            self.header_toggle = ui.toggle(
-                {True: "Yes", False: "No"},
-                value=session.has_header,
+            self.header_toggle = (
+                ui.toggle(
+                    {True: "Yes", False: "No"},
+                    value=session.has_header,
+                )
+                .props(gui_props.segmented)
+                .style(STYLE_SEGMENT)
             )
 
         # Row 4: Skip Rows
-        with ui.row().classes(ROW_LAYOUT):
-            with ui.row().classes(ROW_CENTERED_GAP).style(STYLE_LABEL_MIN_WIDTH):
-                ui.label("Skip rows:").classes(TEXT_FIELD_LABEL)
+        with ui.row().style(STYLE_IMPORT_ROW):
+            with ui.row().classes(ROW_CENTERED_GAP):
+                ui.label("Skip rows:").style(STYLE_IMPORT_LABEL)
                 with ui.icon("info").classes(ICON_INFO):
                     with (
                         ui.tooltip()

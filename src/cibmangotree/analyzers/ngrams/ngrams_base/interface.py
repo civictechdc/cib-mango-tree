@@ -27,19 +27,16 @@ PARAM_MAX_N = "max_n"
 interface = AnalyzerInterface(
     id="ngrams",
     version="0.2.0",
-    name="N-gram Analysis",
-    short_description="Extracts n-grams from text data with multilingual support",
+    name="Copypasta Test",
+    short_description="Looks for repeated phrases across posts",
     long_description="""
-The n-gram analysis extracts n-grams (sequences of n words) from the text data
-in the input and counts the occurrences of unique n-grams across posts, linking
-the message author to the n-gram frequency.
+COUNTS
+- How many accounts posted it
+- Number of times each phrase appears
 
-This analyzer uses Unicode-aware tokenization with support for multilingual content,
-including proper handling of different scripts (Latin, CJK, Arabic) and social media
-entities (hashtags, mentions, URLs).
-
-The result can be used to see if certain word sequences are more common in
-the collection of social media posts, and whether certain authors use these sequences more often.
+LANGUAGES
+- Latin, CJK and Arabic scripts
+- Hashtags, mentions and URLs
   """,
     input=AnalyzerInput(
         columns=[

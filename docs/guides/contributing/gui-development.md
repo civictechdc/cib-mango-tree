@@ -23,7 +23,9 @@ app opens as a native window; in GitHub Codespaces it serves in the browser
   Subclasses only implement `render_content()`.
 - **Session:** a shared `GuiSession` (Pydantic) holds project, import, and
   analysis state for the running UI.
-- **Theme:** presentation values live in `theme.py`. Follow [Styling](./styling.md).
+- **Theme:** GUI style comes from the Figma library mapped in
+  [`ux/figma.md`](../../../ux/figma.md).
+  `theme.py` holds the constants the app imports. Follow [Styling](./styling.md).
 
 !!! warning "Common footguns"
 
@@ -61,8 +63,9 @@ app opens as a native window; in GitHub Codespaces it serves in the browser
 
 **Where does this code go?** New screen → `pages/`. Reusable widget →
 `components/`. Analyzer results UI → `dashboards/` (see
-[NiceGUI dashboards](./analyzers.md#nicegui-dashboards)). Presentation values →
-`theme.py` / [Styling](./styling.md).
+[NiceGUI dashboards](./analyzers.md#nicegui-dashboards)). Style values →
+the Figma library mapped in [`ux/figma.md`](../../../ux/figma.md),
+applied through `theme.py`. See [Styling](./styling.md).
 
 ```text
 src/cibmangotree/gui/
@@ -87,7 +90,7 @@ src/cibmangotree/gui/
 ```
 
 - **Root modules:** `GuiPage` shell, `register_pages` / `ui.run`, session,
-  routes, theme SSOT, and `GUIContext`.
+  routes, theme constants (from the Figma map in `ux/figma.md`), and `GUIContext`.
 - **`pages/`:** route-level `GuiPage` subclasses. Stepper UI for configure/run
   lives under `pages/analysis_workflow/`.
 - **`components/`:** reusable NiceGUI pieces; custom Vue (Vite) lives under
@@ -113,7 +116,9 @@ sample below is a minimal sketch only.
 2. Subclass `GuiPage` under `pages/` and implement `render_content()`.
 3. Register `@ui.page(...)` in `register_pages()` (`main_workflow.py`) using the
    shared `gui_session`.
-4. Put classes, props, and colors in `theme.py` (see [Styling](./styling.md));
+4. Take colors, type, and spacing from the Figma library mapped in
+   [`ux/figma.md`](../../../ux/figma.md). Put the matching
+   classes, props, and colors in `theme.py` (see [Styling](./styling.md));
    respect the `gui-styles` pre-commit hook.
 5. Optional: add a test under `gui/tests/` (see [Testing](#testing)).
 

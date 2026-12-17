@@ -20,25 +20,19 @@ from cibmangotree.gui.routes import gui_routes
 from cibmangotree.gui.session import GuiSession
 from cibmangotree.gui.theme import (
     COL_CONTENT_CENTER,
-    FLEX_CENTER,
-    FLEX_CENTER_GAP_2,
-    FLEX_CENTER_GAP_3,
-    LINK_BRAND,
-    LINK_ICON,
-    LOGO_BADGE,
+    CSS_ACCENT_BUTTON_LABEL,
     ROW_CENTERED,
-    ROW_HEADER,
-    SIZE_ICON_SM,
+    ROW_FOOTER_END,
+    ROW_FOOTER_START,
     STYLE_CONTENT_DEFAULT,
-    STYLE_SPACE_BETWEEN,
-    SVG_FILL_FULL,
-    TEXT_FOOTER,
-    TEXT_HEADING,
+    STYLE_FOOTER,
+    STYLE_FOOTER_BAR,
+    STYLE_FOOTER_CREDIT,
+    STYLE_FOOTER_ICON,
+    STYLE_PAGE_CHROME,
     gui_colors,
     gui_props,
-    gui_urls,
 )
-from cibmangotree.meta.get_version import get_version
 
 
 class GuiPage(BaseModel, abc.ABC):
@@ -47,7 +41,7 @@ class GuiPage(BaseModel, abc.ABC):
 
     Provides common page structure and lifecycle using the Template Method
     pattern. Subclasses implement `render_content()` for page-specific UI
-    while inheriting consistent header/footer rendering.
+    while inheriting the shared footer.
 
     Exit lifecycle:
     - `on_exit()`: Override to perform cleanup when leaving the page
@@ -57,7 +51,7 @@ class GuiPage(BaseModel, abc.ABC):
     Attributes:
         session: Session state container with app context
         route: URL route for this page (e.g., "/", "/projects")
-        title: Page title shown in header
+        title: Page title kept for the page. It is not drawn on the screen.
         show_back_button: Whether to show back navigation button
         back_route: Route to navigate when back button clicked
         back_icon: Icon for back button (default: "arrow_back")
@@ -121,19 +115,26 @@ class GuiPage(BaseModel, abc.ABC):
         Main rendering method implementing template pattern.
 
         Call this method from the NiceGUI @ui.page decorator to render
-        the complete page with header, content, and footer.
+        the complete page with content and footer.
 
         Lifecycle:
         1. Setup colors
-        2. Render header
+        2. Paint the page background
         3. Render content (abstract - implemented by subclasses)
         4. Render footer
         """
         self._setup_colors()
-        self._render_header()
+        self._apply_page_chrome()
         self.render_content()
         if self.show_footer:
             self._render_footer()
+
+    def _apply_page_chrome(self) -> None:
+        """Paint the page background from the Figma screen-fill color."""
+        ui.add_css(CSS_ACCENT_BUTTON_LABEL)
+        ui.query("body").style(STYLE_PAGE_CHROME)
+        ui.query(".q-layout").style(STYLE_PAGE_CHROME)
+        ui.query(".nicegui-content").style(STYLE_PAGE_CHROME)
 
     @abc.abstractmethod
     def render_content(self) -> None:
@@ -174,42 +175,6 @@ class GuiPage(BaseModel, abc.ABC):
             cancel=gui_colors.brand_cancel,
             brand_progress=gui_colors.brand_progress,
         )
-
-    def _render_header(self) -> None:
-        """
-        Render standardized header with 3-column layout.
-
-        Layout:
-        - Left: Back button (if show_back_button=True)
-        - Center: Page title
-        - Right: Home button (if not on home page)
-        """
-        with ui.header(elevated=True):
-            with ui.row().classes(ROW_HEADER):
-                # Left: Back button or spacer
-                with ui.element("div").classes(FLEX_CENTER):
-                    if self.show_back_button and self.back_route:
-                        # Build button parameters conditionally
-                        btn_kwargs = {
-                            "icon": self.back_icon,
-                            "color": "accent",
-                            "on_click": self._handle_back_click,
-                        }
-                        if self.back_text:
-                            btn_kwargs["text"] = self.back_text
-                        ui.button(**btn_kwargs).props(gui_props.flat)
-
-                # Center: Title
-                ui.label(self.title).classes(TEXT_HEADING)
-
-                # Right: Home button (if not on home page)
-                with ui.element("div").classes(FLEX_CENTER):
-                    if self.show_back_button:  # Not on home if back button shown
-                        ui.button(
-                            icon="home",
-                            color="accent",
-                            on_click=self._handle_home_click,
-                        ).props(gui_props.flat)
 
     async def _handle_back_click(self) -> None:
         """Handle back button click with optional exit confirmation."""
@@ -263,53 +228,38 @@ class GuiPage(BaseModel, abc.ABC):
 
     def _render_footer(self) -> None:
         """
-        Render standardized footer with 3-column layout.
+        Render the shared footer from the Figma Footer symbol.
 
-        Layout:
-        - Left: License information
-        - Center: Project attribution
-        - Right: External links (GitHub, Instagram)
+        Left: home, then back. Center: project credit. Right: empty.
         """
-        with ui.footer(elevated=True):
-            with ui.row().classes(ROW_CENTERED).style(STYLE_SPACE_BETWEEN):
-                # Left: License
-                with ui.element("div").classes(FLEX_CENTER):
-                    version = get_version()
-                    version_str = f"{version}" if version else "dev"
-                    ui.label("MIT License · " + version_str).classes(TEXT_FOOTER)
+        with ui.footer(elevated=False).style(STYLE_FOOTER):
+            with ui.row().classes(ROW_CENTERED).style(STYLE_FOOTER_BAR):
+                with ui.element("div").classes(ROW_FOOTER_START):
+                    if self.show_back_button:
+                        self._render_footer_icon(
+                            "footer_home",
+                            self._handle_home_click,
+                            "Home",
+                        )
+                        if self.back_route:
+                            back_label = self.back_text or "Back"
+                            self._render_footer_icon(
+                                "footer_back",
+                                self._handle_back_click,
+                                back_label,
+                            )
+                ui.label("A Civic Tech DC Project").style(STYLE_FOOTER_CREDIT)
+                ui.element("div").classes(ROW_FOOTER_END)
 
-                # Center: Project attribution
-                with ui.element("div").classes(FLEX_CENTER_GAP_2):
-                    with ui.link(target=gui_urls.website_url, new_tab=True).classes(
-                        LINK_BRAND
-                    ):
-                        with ui.element("div").classes(LOGO_BADGE):
-                            ui.html(
-                                self._load_svg_icon("cibmt_logo"), sanitize=False
-                            ).classes(SIZE_ICON_SM)
-                        ui.tooltip("Visit cibmangotree.org")
-                    ui.label("A Civic Tech DC Project").classes(TEXT_FOOTER)
-
-                # Right: External links
-                self._render_footer_links()
-
-    def _render_footer_links(self) -> None:
-        """Render social media links in footer."""
-        with ui.element("div").classes(FLEX_CENTER_GAP_3):
-            # GitHub button
-            with ui.link(target=gui_urls.github_url, new_tab=True).classes(LINK_ICON):
-                ui.html(self._load_svg_icon("github"), sanitize=False).classes(
-                    SVG_FILL_FULL
-                )
-                ui.tooltip("Visit our GitHub")
-
-            with ui.link(target=gui_urls.instagram_url, new_tab=True).classes(
-                LINK_ICON
-            ):
-                ui.html(self._load_svg_icon("instagram"), sanitize=False).classes(
-                    SVG_FILL_FULL
-                )
-                ui.tooltip("Follow us on Instagram")
+    def _render_footer_icon(self, icon_name: str, on_click, label: str) -> None:
+        """Render one 32px footer icon button."""
+        with (
+            ui.button(color="secondary", on_click=on_click)
+            .props(gui_props.footer_icon)
+            .style(STYLE_FOOTER_ICON)
+        ):
+            ui.html(self._load_svg_icon(icon_name), sanitize=False)
+            ui.tooltip(label)
 
     # Navigation helpers
     def navigate_to(self, route: str) -> None:

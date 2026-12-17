@@ -15,15 +15,18 @@ from cibmangotree.gui.theme import (
     BLOCK_PT_6,
     BLOCK_PT_12,
     COL_CONTENT_START,
+    STYLE_ACCENT_BUTTON,
     STYLE_CONTENT_WIDE_PAD_2,
+    STYLE_STEP_NAV,
+    STYLE_TEXT_BUTTON,
     WIDTH_FULL,
     gui_props,
 )
 
 STEP_NAMES = {
-    "Select Analyzer": "analyzer",
+    "Select Test": "analyzer",
     "Map Columns": "columns",
-    "Configure Parameters": "params",
+    "Set Up Test": "params",
     "Run Analysis": "run",
 }
 
@@ -98,58 +101,58 @@ class AnalysisConfigAndRunPage(GuiPage):
 
     def _render_analyzer_step(self) -> None:
         """Render Step 1: Analyzer Selection."""
-        with ui.step("Select Analyzer", icon="science"):
+        with ui.step("Select Test"):
             with ui.element().classes(BLOCK_PT_12):
                 self.steps["analyzer"] = AnalyzerSelectionStep(self.session)
                 self.steps["analyzer"].render()
 
-            with ui.stepper_navigation():
+            with ui.stepper_navigation().style(STYLE_STEP_NAV):
+                ui.button("Back", on_click=self._handle_back_click, color=None).style(
+                    STYLE_TEXT_BUTTON
+                )
                 ui.button(
                     "Next",
-                    icon="arrow_forward",
-                    color="primary",
+                    color="accent",
                     on_click=self._on_next_analyzer,
-                )
+                ).style(STYLE_ACCENT_BUTTON)
 
     def _render_column_mapping_step(self) -> None:
         """Render Step 2: Column Mapping."""
-        with ui.step("Map Columns", icon="pivot_table_chart"):
+        with ui.step("Map Columns"):
             with ui.element().classes(BLOCK_PT_6):
                 self.steps["columns"] = ColumnMappingStep(self.session)
                 self.steps["columns"].render()
 
-            with ui.stepper_navigation():
+            with ui.stepper_navigation().style(STYLE_STEP_NAV):
+                ui.button("Back", on_click=self.stepper.previous, color=None).style(
+                    STYLE_TEXT_BUTTON
+                )
                 ui.button(
                     "Next",
-                    icon="arrow_forward",
-                    color="primary",
+                    color="accent",
                     on_click=self._on_next_columns,
-                )
-                ui.button("Back", on_click=self.stepper.previous, color="cancel").props(
-                    gui_props.flat
-                )
+                ).style(STYLE_ACCENT_BUTTON)
 
     def _render_params_step(self) -> None:
         """Render Step 3: Parameter Configuration."""
-        with ui.step("Configure Parameters", icon="tune"):
+        with ui.step("Set Up Test"):
             with ui.element().classes(BLOCK_PT_6):
                 self.steps["params"] = ParamsConfigStep(self.session)
                 self.steps["params"].render()
 
-            with ui.stepper_navigation():
+            with ui.stepper_navigation().style(STYLE_STEP_NAV):
+                ui.button("Back", on_click=self.stepper.previous, color=None).style(
+                    STYLE_TEXT_BUTTON
+                )
                 ui.button(
                     "Next",
-                    icon="arrow_forward",
-                    color="primary",
+                    color="accent",
                     on_click=self._on_next_params,
-                )
-                ui.button("Back", on_click=self.stepper.previous, color="cancel").props(
-                    gui_props.flat
-                )
+                ).style(STYLE_ACCENT_BUTTON)
 
     def _render_run_step(self) -> None:
         """Render Step 4: Run Analysis."""
-        with ui.step("Run Analysis", icon="play_arrow"):
+        with ui.step("Run Analysis"):
             with ui.element().classes(BLOCK_PT_6):
                 self.steps["run"] = RunAnalysisStep(
                     session=self.session,
@@ -157,10 +160,21 @@ class AnalysisConfigAndRunPage(GuiPage):
                 )
                 self.steps["run"].render()
 
-            with ui.stepper_navigation():
-                ui.button("Back", on_click=self.stepper.previous, color="cancel").props(
-                    gui_props.flat
+            with ui.stepper_navigation().style(STYLE_STEP_NAV):
+                ui.button("Back", on_click=self.stepper.previous, color=None).style(
+                    STYLE_TEXT_BUTTON
                 )
+                ui.button(
+                    "Run Test",
+                    color="accent",
+                    on_click=self._on_next_run,
+                ).style(STYLE_ACCENT_BUTTON)
+
+    async def _on_next_run(self) -> None:
+        """Start the analysis from the summary step."""
+        step = self.steps.get("run")
+        if step:
+            await step._start_analysis()
 
     def _on_next_analyzer(self) -> None:
         """Handle Next from analyzer selection step."""

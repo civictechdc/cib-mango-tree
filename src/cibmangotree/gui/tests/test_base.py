@@ -23,7 +23,7 @@ class _StubPage(GuiPage):
         ui.label("stub-body")
 
 
-async def test_gui_page_render_invokes_colors_header_content_footer(
+async def test_gui_page_render_invokes_colors_content_footer(
     user: User, gui_session: GuiSession
 ) -> None:
     @ui.page("/stub-base")
@@ -32,4 +32,5 @@ async def test_gui_page_render_invokes_colors_header_content_footer(
 
     await user.open("/stub-base")
     await user.should_see("stub-body")
-    await user.should_see("CIB Mango Tree")
+    await user.should_see("A Civic Tech DC Project")
+    await user.should_not_see("CIB Mango Tree")

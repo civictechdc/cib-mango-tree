@@ -1,4 +1,7 @@
-"""GUI styling authority: brand colors, Quasar roles/props, Tailwind classes, CSS.
+"""GUI style constants for NiceGUI: brand colors, Quasar roles/props, Tailwind classes, CSS.
+
+Values follow the Figma library mapped in ``ux/figma.md``. The figma-colors skill updates ``GuiColors`` hexes only. Every other constant in this file is written by hand.
+This module is what GUI code imports. It does not load that file.
 
 IMPORT CONSTANTS FROM HERE; DO NOT HARD-CODE STYLE STRINGS IN GUI MODULES.
 
@@ -9,10 +12,11 @@ from pydantic import BaseModel, ConfigDict, Field
 
 
 class GuiColors(BaseModel):
-    """Mango Tree brand/status/chart colors (hex Single Source Of Truth).
+    """Brand, status, and chart colors.
 
-    Set color values in this class. ``GuiPage._setup_colors`` maps these hexes
-    onto Quasar named slots via ``ui.colors(...)``.
+    Hex values match the Figma library mapped in ``ux/figma.md``.
+    ``GuiPage._setup_colors`` maps these hexes onto Quasar named slots via
+    ``ui.colors(...)``.
 
     Quasar widgets take slot names on ``color=`` (e.g. ``"primary"``);
     charts/CSS use ``gui_colors.*`` hexes directly.
@@ -20,8 +24,8 @@ class GuiColors(BaseModel):
 
     model_config = ConfigDict(frozen=True)
 
-    brand_primary: str = Field(default="#2a4a23", description="Brand primary")
-    brand_secondary: str = Field(default="#4e823b", description="Brand secondary")
+    brand_primary: str = Field(default="#4e823b", description="Brand primary")
+    brand_secondary: str = Field(default="#2a4a23", description="Brand secondary")
     brand_accent: str = Field(default="#f7ba2d", description="Brand accent")
     brand_dark: str = Field(default="#2a4a23", description="Brand dark")
     brand_cancel: str = Field(default="#424242", description="Brand cancel")
@@ -29,18 +33,58 @@ class GuiColors(BaseModel):
     status_positive: str = Field(default="#4e823b", description="Status positive")
     status_negative: str = Field(default="#bc3a11", description="Status negative")
     status_warning: str = Field(default="#f7ba2d", description="Status warning")
-    status_info: str = Field(default="#9fb8e0", description="Status info")
+    status_info: str = Field(default="#aac3ec", description="Status info")
     grey: str = Field(
         default="#9e9e9e", description="Toggle inactive (group mode); Quasar $grey"
     )
     red: str = Field(
         default="#f44336", description="Toggle inactive (standalone mode); Quasar $red"
     )
-    chart_color_1: str = Field(default="#325caa", description="Chart color 1")
-    chart_color_2: str = Field(default="#b8bec8", description="Chart color 2")
-    chart_color_3: str = Field(default="#b0c860", description="Chart color 3")
+    chart_color_1: str = Field(default="#4e823b", description="Chart color 1")
+    chart_color_2: str = Field(default="#325caa", description="Chart color 2")
+    chart_color_3: str = Field(default="#ca6c38", description="Chart color 3")
     chart_color_4: str = Field(default="#d42483", description="Chart color 4")
-    chart_color_5: str = Field(default="#ca6c38", description="Chart color 5")
+    chart_color_5: str = Field(default="#829a35", description="Chart color 5")
+    chart_color_6: str = Field(default="#9c917c", description="Chart color 6")
+    chart_color_7: str = Field(default="#2a4a23", description="Chart color 7")
+    chart_axis: str = Field(default="#666157", description="Chart axis")
+    color_text_default: str = Field(default="#272521", description="Text default")
+    color_text_heading: str = Field(default="#2a4a23", description="Text heading")
+    text_secondary: str = Field(default="#666157", description="Text secondary")
+    color_text_on_dark: str = Field(default="#ffffff", description="Text on dark")
+    color_surface_screen_fill: str = Field(
+        default="#fffbf5", description="Surface screen fill"
+    )
+    color_surface_card: str = Field(default="#ffffff", description="Surface card")
+    color_surface_sidebar: str = Field(default="#f5f7fc", description="Surface sidebar")
+    color_off_white: str = Field(default="#fffbf5", description="Off white")
+    color_white: str = Field(default="#ffffff", description="White")
+    color_outline_default: str = Field(default="#d9d2c3", description="Outline default")
+    outline_strong: str = Field(default="#bdb6a8", description="Outline strong")
+    outline_input: str = Field(default="#666157", description="Outline input")
+    color_gray_light: str = Field(default="#f4f0e7", description="Gray light")
+    color_surface_tint_2: str = Field(default="#d4dff3", description="Surface tint 2")
+    color_surface_tint_4: str = Field(default="#f2f4c9", description="Surface tint 4")
+    color_tint_medium_blue: str = Field(
+        default="#aac3ec", description="Tint medium blue"
+    )
+    neutral_tan: str = Field(default="#d9d2c3", description="Neutral tan")
+    surface_footer: str = Field(default="#4e823b", description="Surface footer")
+    surface_neutral: str = Field(
+        default="#efedeb", description="Map Columns table header"
+    )
+    color_dialog_surface: str = Field(
+        default="#fefefe",
+        description="Manage Analyses card and Map Columns table fill",
+    )
+    color_button_muted: str = Field(
+        default="#ebe7e0",
+        description="Welcome Delete button fill on 01 Welcome",
+    )
+    color_row_selected: str = Field(
+        default="#d8e5f5",
+        description="Selected project row on 01 Welcome",
+    )
     chart_highlight: str = Field(default="#d62728", description="Chart highlight")
     chart_line: str = Field(default="black", description="Chart line")
     chart_border: str = Field(default="white", description="Chart border")
@@ -109,8 +153,20 @@ class GuiProps(BaseModel):
     unelevated: str = Field(
         default="unelevated", description="Time-coordination dashboard chrome"
     )
+    footer_icon: str = Field(
+        default="unelevated",
+        description="Footer home and back icon buttons",
+    )
     no_caps: str = Field(
         default="no-caps", description="Dataset preview action buttons"
+    )
+    segmented: str = Field(
+        default="no-caps unelevated color=info",
+        description="Fix Import Settings segmented options",
+    )
+    analyzer_title: str = Field(
+        default="flat no-caps align=left",
+        description="Select Test card title button",
     )
     dense: str = Field(default="dense", description="Time-coordination controls")
     flat_round_dense: str = Field(
@@ -127,6 +183,16 @@ class GuiProps(BaseModel):
     )
     use_chips: str = Field(
         default="use-chips", description="Column mapping step selects"
+    )
+    map_select: str = Field(
+        default="outlined dense", description="Map Columns column menus"
+    )
+    phrase_select: str = Field(
+        default="outlined dense", description="Phrase length min and max menus"
+    )
+    phrase_search: str = Field(
+        default="outlined dense",
+        description="Phrases dashboard keyword filter",
     )
     instant_feedback: str = Field(
         default="instant-feedback", description="Export progress bar"
@@ -174,6 +240,7 @@ SPACING_MB_6 = "mb-6"
 ITEMS_CENTER = "items-center"
 JUSTIFY_CENTER = "justify-center"
 ROW_CENTERED = f"w-full {ITEMS_CENTER}"
+ROW_END = f"w-full {ITEMS_CENTER} justify-end gap-4"
 WIDTH_FULL = "w-full"
 
 # Cards — analysis workflow, dialogs, progress UI
@@ -214,12 +281,50 @@ COL_FULL = "w-full"
 WIDTH_FULL_MT_2 = f"{WIDTH_FULL} mt-2"
 WIDTH_FULL_MB_4 = f"{WIDTH_FULL} {SPACING_MB_4}"
 WIDTH_FULL_H_64 = f"{WIDTH_FULL} h-64"  # preview/previous/dataset grids
+PREVIEW_GRID_TABLE = f"{WIDTH_FULL_H_64} preview-grid"
 WIDTH_FULL_H_96 = f"{WIDTH_FULL} h-96"  # manage_analyses grid
 WIDTH_TOOLTIP = "w-64"
 WIDTH_UNIT_SELECT = "w-32"  # analysis time-binning unit
 WIDTH_AMOUNT = "w-24"  # analysis time-binning amount
 WIDTH_SKIP_ROWS = "w-48"  # import_options skip-rows input
 SIZE_LOGO = f"size-24 {SPACING_MB_4}"  # start page hero logo
+COL_WELCOME = "w-full items-start gap-2"
+COL_WELCOME_COPY = "items-start"
+ROW_WELCOME_HEAD = "w-full items-center justify-between"
+ROW_WELCOME_ACTIONS = "items-center gap-2"
+STYLE_WELCOME_LOGO_ROW = "width: 100%; height: 56px; align-items: flex-start;"
+STYLE_LOGO_MARK = "width: 44px; height: 37px; display: block;"
+STYLE_BRAND_LOCKUP = (
+    "width: 100%; align-items: center; gap: 7px; height: 56px; padding-left: 29px;"
+)
+STYLE_LOGO_LOCKUP = "width: 38px; height: 32px; display: block;"
+STYLE_BRAND_NAME = (
+    f"font-size: 16px; font-weight: 600; line-height: 24px; "
+    f"color: {gui_colors.color_text_heading};"
+)
+STYLE_WELCOME_PAGE = (
+    "height: auto; width: 100%; max-width: 1020px; margin: 0 auto; "
+    "padding: 24px 30px 0;"
+)
+STYLE_WELCOME_TITLE = (
+    f"font-size: 22px; font-weight: 600; line-height: 28px; "
+    f"color: {gui_colors.color_text_heading};"
+)
+STYLE_WELCOME_SUB = (
+    f"font-size: 14px; font-weight: 500; line-height: 24px; "
+    f"color: {gui_colors.text_secondary};"
+)
+STYLE_WELCOME_DELETE = (
+    f"background-color: {gui_colors.color_button_muted}; "
+    f"color: {gui_colors.color_text_default}; "
+    "height: 32px; min-height: 32px; padding: 0 12px; border-radius: 4px; "
+    "font-size: 14px; font-weight: 500; line-height: 20px;"
+)
+STYLE_WELCOME_CREATE = (
+    f"height: 32px; min-height: 32px; padding: 0 12px; border-radius: 4px; "
+    f"color: {gui_colors.color_text_default}; "
+    "font-size: 14px; font-weight: 500; line-height: 20px;"
+)
 TABLE_PROJECTS = (
     "w-full my-sticky-table"  # start page; pairs with HEAD_HTML_STICKY_TABLE
 )
@@ -264,10 +369,12 @@ FLEX_CENTER = f"flex {ITEMS_CENTER}"  # base.py header/footer clusters
 FLEX_CENTER_GAP_2 = f"{FLEX_CENTER} {ROW_GAP_2}"
 FLEX_CENTER_GAP_3 = f"{FLEX_CENTER} gap-3"
 ROW_HEADER = f"{WIDTH_FULL} {ITEMS_CENTER} justify-between"  # base.py header
+ROW_HEADER_TITLE = f"{WIDTH_FULL} {ITEMS_CENTER} {JUSTIFY_CENTER}"
 ROW_GAP_4 = "gap-4"  # choice_fork / analysis_post / analyzer_previous
+ROW_FOOTER_START = f"{FLEX_CENTER} {ROW_GAP_4} flex-1"
+ROW_FOOTER_END = f"{FLEX_CENTER} {ROW_GAP_4} flex-1 justify-end"
 ROW_GAP_4_END = f"{ROW_GAP_4} justify-end"  # ngrams confirm dialog
 ROW_FULL_CENTER = f"{WIDTH_FULL} {JUSTIFY_CENTER}"  # hashtags/ngrams dashboard shells
-ROW_FULL_CENTER_GAP_2 = f"{ROW_FULL_CENTER} {ROW_GAP_2}"  # dataset_preview
 ROW_FULL_GAP_4 = f"{WIDTH_FULL} {ROW_GAP_4}"
 ROW_FULL_ITEMS_GAP_4 = f"{WIDTH_FULL} {ITEMS_CENTER} {ROW_GAP_4}"
 ROW_SPACED = f"{WIDTH_FULL} justify-between {ITEMS_CENTER}"
@@ -331,7 +438,255 @@ STYLE_PROGRESS_DIALOG = "width: 600px; max-width: 90vw; padding: 2rem;"  # run_s
 STYLE_CHART_HEIGHT = "height: 320px"  # params_step window preview
 STYLE_STATUS_ACCENT = f"color: {gui_colors.brand_progress}"  # run_step status text
 STYLE_PROMPT = "font-size: 1.05rem"  # choice_fork / analysis_post prompts
-STYLE_SPACE_BETWEEN = "justify-content: space-between"  # base footer
+STYLE_FORK_PROMPT = (
+    f"font-size: 20px; font-weight: 600; line-height: 28px; text-align: center; "
+    f"color: {gui_colors.color_text_default};"
+)
+STYLE_STEP_TITLE = (
+    f"font-size: 16px; font-weight: 600; line-height: 24px; text-align: center; "
+    f"color: {gui_colors.color_text_default};"
+)
+STYLE_DIALOG_TITLE = (
+    f"font-size: 16px; font-weight: 600; line-height: 24px; "
+    f"color: {gui_colors.color_text_default};"
+)
+STYLE_PREVIEW_BODY = (
+    f"font-size: 12px; font-weight: 400; line-height: 18px; "
+    f"color: {gui_colors.text_secondary};"
+)
+STYLE_DIALOG_LABEL = (
+    f"font-size: 14px; font-weight: 500; line-height: 24px; "
+    f"color: {gui_colors.color_text_heading};"
+)
+STYLE_TEXT_BUTTON = (
+    f"color: {gui_colors.color_text_heading}; background: transparent; "
+    "height: 32px; min-height: 32px; padding: 0 12px; box-shadow: none;"
+)
+STYLE_ACCENT_BUTTON = (
+    f"height: 32px; min-height: 32px; padding: 0 12px; border-radius: 4px; "
+    f"color: {gui_colors.color_text_default};"
+)
+STYLE_STEP_NAV = (
+    "gap: 16px; justify-content: flex-end; width: 100%; " "padding: 0 16px 16px;"
+)
+COL_ANALYZER_COPY = "flex-1 gap-1"
+STYLE_ANALYZER_ROW = (
+    "display: flex; gap: 24px; justify-content: center; align-items: stretch; "
+    "width: 100%; flex-wrap: wrap;"
+)
+STYLE_ANALYZER_CARD = (
+    f"width: 380px; max-width: 100%; border: 1px solid {gui_colors.color_outline_default}; "
+    f"border-radius: 8px; background-color: {gui_colors.color_surface_card}; "
+    "overflow: hidden; text-align: left; cursor: pointer;"
+)
+STYLE_ANALYZER_CARD_ON = (
+    f"width: 380px; max-width: 100%; border: 2px solid {gui_colors.brand_primary}; "
+    f"border-radius: 8px; background-color: {gui_colors.color_surface_card}; "
+    "overflow: hidden; text-align: left; cursor: pointer;"
+)
+STYLE_ANALYZER_HEADER = (
+    f"width: 100%; align-items: flex-start; gap: 16px; "
+    "padding: 20px 20px 18px 24px; "
+    f"border-bottom: 1px solid {gui_colors.color_outline_default}; "
+    f"background-color: {gui_colors.color_surface_card};"
+)
+STYLE_ANALYZER_HEADER_ON = (
+    f"width: 100%; align-items: flex-start; gap: 16px; "
+    "padding: 20px 20px 18px 24px; "
+    f"border-bottom: 1px solid {gui_colors.color_outline_default}; "
+    f"background-color: {gui_colors.color_surface_tint_4};"
+)
+STYLE_RADIO = f"font-size: 24px; color: {gui_colors.color_text_heading};"
+STYLE_RADIO_ON = f"font-size: 24px; color: {gui_colors.brand_primary};"
+STYLE_ANALYZER_TITLE = (
+    f"background: transparent; box-shadow: none; color: {gui_colors.color_text_heading}; "
+    "font-size: 20px; font-weight: 600; line-height: 28px; "
+    "padding: 0; min-height: 0; height: auto; width: 100%; justify-content: flex-start;"
+)
+STYLE_ANALYZER_SUB = (
+    f"font-size: 14px; font-weight: 500; line-height: 24px; "
+    f"color: {gui_colors.text_secondary};"
+)
+STYLE_ANALYZER_DETAILS = (
+    "display: flex; flex-direction: column; gap: 16px; width: 100%; "
+    "padding: 16px 20px 20px 24px;"
+)
+STYLE_ANALYZER_SECTION = (
+    "width: 100%; align-items: baseline; gap: 16px; flex-wrap: nowrap;"
+)
+STYLE_ANALYZER_EYEBROW = (
+    "width: 84px; flex: 0 0 84px; font-size: 11px; font-weight: 700; "
+    "line-height: 14px; letter-spacing: 0.44px; text-transform: uppercase; "
+    f"color: {gui_colors.text_secondary};"
+)
+STYLE_ANALYZER_ITEMS = "flex: 1; gap: 6px; min-width: 0;"
+STYLE_ANALYZER_ITEM = (
+    f"font-size: 12px; font-weight: 600; line-height: 18px; "
+    f"color: {gui_colors.color_text_default};"
+)
+STYLE_MAP_SCROLL = "width: 100%; overflow-x: auto;"
+STYLE_MAP_TABLE = (
+    f"background-color: {gui_colors.color_dialog_surface}; "
+    f"border: 0.8px solid {gui_colors.color_outline_default}; "
+    "border-radius: 5px; width: max-content; min-width: 100%;"
+)
+STYLE_MAP_HEADER = (
+    f"background-color: {gui_colors.surface_neutral}; width: 100%; "
+    "box-sizing: border-box; align-items: flex-start; flex-wrap: nowrap; "
+    "gap: 16px; padding: 0 12px;"
+)
+STYLE_MAP_HEAD = (
+    "width: 196px; min-width: 196px; box-sizing: border-box; "
+    "align-items: center; gap: 6px; padding: 9px 12px 12px;"
+)
+STYLE_MAP_LABEL = (
+    "width: 100%; text-align: center; "
+    f"font-size: 12px; font-weight: 600; line-height: 16px; "
+    f"color: {gui_colors.color_text_default};"
+)
+MAP_SELECT = "map-select"
+TIME_PAIR_SELECT = "time-pair-select"
+STYLE_MAP_SELECT = "width: 100%; min-height: 35px;"
+STYLE_MAP_ROW = (
+    "width: 100%; box-sizing: border-box; align-items: center; "
+    "flex-wrap: nowrap; gap: 16px; padding: 0 12px; "
+    f"border-top: 0.7px solid {gui_colors.color_outline_default};"
+)
+STYLE_MAP_CELL = (
+    "width: 196px; min-width: 196px; box-sizing: border-box; padding: 14px 12px; "
+    f"font-size: 12px; font-weight: 400; line-height: 16px; "
+    f"color: {gui_colors.color_text_default}; "
+    "overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"
+)
+STYLE_MANAGE_CARD = (
+    "width: 399px; max-width: 90vw; padding: 24px; gap: 16px; "
+    f"border-radius: 8px; background-color: {gui_colors.color_dialog_surface}; "
+    "box-shadow: 0px 1px 3px #00000038;"
+)
+STYLE_ANALYSIS_LIST = "width: 640px; max-width: 100%; height: 240px;"
+STYLE_NEW_PROJECT_CARD = (
+    "width: 280px; padding: 24px; gap: 36px; border-radius: 8px; "
+    f"background-color: {gui_colors.color_white};"
+)
+STYLE_PAGE_CHROME = (
+    f"background-color: {gui_colors.color_surface_screen_fill}; "
+    f"color: {gui_colors.color_text_default};"
+)
+STYLE_HEADER = (
+    f"background-color: {gui_colors.color_surface_screen_fill}; "
+    f"color: {gui_colors.color_text_heading}; "
+    "box-shadow: none; padding: 8px 30px;"
+)
+# Footer symbol is 48px, padded 30px, with 32px icon buttons and 11px credit text.
+STYLE_FOOTER = (
+    f"background-color: {gui_colors.surface_footer}; "
+    f"color: {gui_colors.color_text_on_dark}; "
+    "height: 48px; min-height: 48px; padding: 0 30px; box-shadow: none; "
+    "display: flex; align-items: center;"
+)
+STYLE_FOOTER_BAR = "justify-content: space-between; align-items: center; width: 100%;"
+STYLE_FOOTER_ICON = (
+    "width: 32px; height: 32px; min-width: 32px; min-height: 32px; "
+    "padding: 0; border-radius: 8px;"
+)
+STYLE_FOOTER_CREDIT = (
+    "font-size: 11px; font-weight: 400; line-height: 14px; text-align: center;"
+)
+STYLE_IMPORT_LEAD = (
+    f"font-size: 14px; font-weight: 500; line-height: 24px; "
+    f"color: {gui_colors.color_text_default};"
+)
+STYLE_IMPORT_LABEL = (
+    f"font-size: 12px; font-weight: 600; line-height: 18px; "
+    f"color: {gui_colors.color_text_default}; width: 126px;"
+)
+STYLE_IMPORT_ROW = "width: 100%; align-items: center; gap: 8px;"
+STYLE_SEGMENT = "height: 32px; border-radius: 4px;"
+STYLE_PHRASE_CARD = (
+    f"width: 480px; max-width: 100%; padding: 16px; gap: 8px; "
+    f"border: 1px solid {gui_colors.color_outline_default}; border-radius: 8px; "
+    f"box-shadow: none; background-color: {gui_colors.color_surface_card};"
+)
+STYLE_PHRASE_BODY = (
+    f"font-size: 12px; font-weight: 400; line-height: 18px; "
+    f"color: {gui_colors.color_text_default};"
+)
+STYLE_PHRASE_RANGE = "width: 100%; align-items: flex-end; gap: 12px; padding-top: 16px;"
+STYLE_PHRASE_END = "align-items: center; gap: 4px; padding-bottom: 16px;"
+STYLE_PHRASE_CAPTION = (
+    f"font-size: 11px; font-weight: 400; line-height: 14px; "
+    f"color: {gui_colors.text_secondary};"
+)
+PHRASE_SELECT = "phrase-select"
+STYLE_PHRASE_SELECT = "width: 67px;"
+STYLE_PHRASE_SLIDER = "flex: 1 1 auto; min-width: 0; gap: 2px;"
+STYLE_PHRASE_SCALE = "width: 100%; justify-content: space-between;"
+STYLE_PHRASE_ROW = (
+    "width: 100%; align-items: stretch; flex-wrap: nowrap; gap: 0; "
+    "container-type: inline-size;"
+)
+STYLE_PHRASE_CHART = (
+    f"flex: 1 1 auto; min-width: 0; background-color: {gui_colors.color_dialog_surface}; "
+    f"border: 0.7px solid {gui_colors.outline_input}; "
+    "border-radius: 8px 0 0 8px; padding: 16px;"
+)
+STYLE_PHRASE_PLOT = "width: 100%; height: 100%;"
+STYLE_PHRASE_SIDEBAR = (
+    f"background-color: {gui_colors.color_surface_sidebar}; "
+    f"border: 0.7px solid {gui_colors.outline_input}; border-left: none; "
+    "border-radius: 0 8px 8px 0; padding: 0; gap: 0; "
+    "align-items: stretch; overflow: hidden;"
+)
+STYLE_PHRASE_KEYWORD = (
+    f"width: 100%; height: 245px; margin-top: auto; box-sizing: border-box; "
+    f"background-color: {gui_colors.color_surface_tint_4}; "
+    f"border-top: 0.7px solid {gui_colors.outline_input}; "
+    "border-radius: 0 0 8px 0; padding: 36px 22px 0; gap: 12px;"
+)
+STYLE_PHRASE_KEYWORD_LINES = "width: 100%; gap: 0;"
+STYLE_PHRASE_KEYWORD_LABEL = (
+    f"font-size: 12px; font-weight: 600; line-height: 18px; "
+    f"color: {gui_colors.color_text_default};"
+)
+STYLE_PHRASE_SEARCH = "width: 100%;"
+STYLE_PHRASE_LENGTHS = (
+    "width: 100%; gap: 24px; align-items: flex-start; padding: 32px 20px 16px;"
+)
+STYLE_PHRASE_CHIPS = "gap: 12px; align-items: flex-start;"
+STYLE_PHRASE_CHECK = "width: 10px; height: 10px; flex: none;"
+STYLE_PHRASE_CHIP = (
+    f"align-items: center; flex-wrap: nowrap; gap: 6px; height: 24px; "
+    f"padding: 0 10px 0 8px; border-radius: 999px; cursor: pointer; "
+    f"background-color: {gui_colors.color_surface_card}; "
+    f"border: 1px solid {gui_colors.chart_color_6};"
+)
+STYLE_PHRASE_CHIP_LABEL = (
+    f"font-size: 11px; font-weight: 400; line-height: 14px; "
+    f"letter-spacing: 0.22px; color: {gui_colors.color_text_default};"
+)
+STYLE_LOADING_TITLE = (
+    f"font-size: 12px; font-weight: 600; line-height: 18px; text-align: center; "
+    f"color: {gui_colors.color_text_default}; width: 100%;"
+)
+STYLE_LOADING_SHELL = "width: 100%; align-items: stretch; justify-content: center;"
+STYLE_LOADING_CHART = (
+    f"flex: 1 1 auto; max-width: 820px; min-height: 430px; "
+    f"align-items: center; justify-content: center; "
+    f"background-color: {gui_colors.color_dialog_surface}; "
+    f"border: 0.7px solid {gui_colors.color_outline_default}; "
+    "border-radius: 8px 0 0 8px;"
+)
+STYLE_LOADING_RAIL = (
+    "width: 140px; min-height: 430px; "
+    f"background-color: {gui_colors.color_surface_sidebar}; "
+    f"border: 0.7px solid {gui_colors.color_outline_default}; border-left: none; "
+    "border-radius: 0 8px 8px 0;"
+)
+STYLE_LOADING_BOARD = "height: auto; width: 100%;"
+STYLE_LOADING_MESSAGE = (
+    f"font-size: 14px; font-weight: 500; line-height: 24px; text-align: center; "
+    f"color: {gui_colors.text_secondary}; margin-top: 16px;"
+)
 STYLE_HIDDEN = "display: none;"  # base_dashboard loading swap
 STYLE_BLOCK = "display: block;"
 STYLE_MAX_WIDTH_800 = "max-width: 800px"  # ngrams
@@ -344,11 +699,132 @@ STYLE_CONTENT_AUTO_PAD_2 = "height: auto; width: 100%; padding: 2rem"  # start
 STYLE_CONTENT_NARROW = f"{STYLE_CONTENT_DEFAULT}; max-width: 800px; margin: 0 auto"
 STYLE_CONTENT_WIDE_PAD_1 = "height: auto; width: 100%; max-width: 1200px; margin: 0 auto; padding: 1rem"  # dataset_preview
 STYLE_CONTENT_WIDE_PAD_2 = "height: auto; width: 100%; max-width: 1200px; margin: 0 auto; padding: 2rem"  # analysis_config_and_run
-# Time-coordination explore layout
-STYLE_EXPLORE_SIDEBAR = "flex:1 1 220px; min-width:200px; max-width:320px;"
-STYLE_EXPLORE_MAIN = "flex:3 1 360px; min-width:280px;"
-STYLE_EXPLORE_CHART = "display:block; width:100%; min-width:100%; height:520px;"
+# Time Coordination dashboard, laid out like the Figma Time Analysis frame.
+STYLE_TIME_ROW = (
+    "width: 100%; align-items: stretch; flex-wrap: nowrap; gap: 0; "
+    "box-sizing: border-box; padding: 14px 14px 8px;"
+)
+STYLE_TIME_CHART = (
+    f"flex: 1; min-width: 0; overflow: hidden; box-sizing: border-box; "
+    f"background: {gui_colors.color_dialog_surface}; "
+    f"border: 0.7px solid {gui_colors.color_outline_default}; "
+    "border-radius: 8px 0 0 8px;"
+)
+STYLE_TIME_INTRO = (
+    "width: 100%; gap: 6px; padding: 24px 24px 16px; align-items: flex-start;"
+)
+STYLE_TIME_EYEBROW = (
+    "font-size: 11px; font-weight: 700; line-height: 14px; "
+    "letter-spacing: 0.44px; text-transform: uppercase; "
+    f"color: {gui_colors.color_text_heading};"
+)
+STYLE_TIME_TITLE = (
+    "font-size: 20px; font-weight: 600; line-height: 28px; "
+    f"color: {gui_colors.color_text_default};"
+)
+STYLE_TIME_BODY = (
+    "width: 480px; max-width: 100%; font-size: 12px; font-weight: 600; "
+    f"line-height: 18px; color: {gui_colors.text_secondary};"
+)
+STYLE_TIME_RULE = f"width: 100%; height: 0; border-top: 0.7px solid {gui_colors.color_outline_default};"
+STYLE_TIME_PLOT = "flex: 1; min-height: 0; width: 100%;"
+STYLE_TIME_KEY = (
+    "width: 100%; height: 39px; align-items: center; justify-content: center; "
+    "gap: 20px; flex-wrap: nowrap;"
+)
+STYLE_TIME_KEY_ITEM = "align-items: center; gap: 6px; flex-wrap: nowrap;"
+STYLE_TIME_KEY_DOT = (
+    f"width: 10px; height: 10px; border-radius: 5px; flex: none; "
+    f"background: {gui_colors.chart_color_2};"
+)
+STYLE_TIME_KEY_LINE = (
+    f"width: 16px; height: 4px; border-radius: 2px; flex: none; "
+    f"background: {gui_colors.chart_color_1};"
+)
+STYLE_TIME_KEY_LABEL = (
+    "font-size: 12px; font-weight: 600; line-height: 18px; white-space: nowrap; "
+    f"color: {gui_colors.text_secondary};"
+)
+STYLE_TIME_SIDEBAR = (
+    f"overflow: hidden; box-sizing: border-box; align-items: stretch; gap: 0; "
+    f"background: {gui_colors.color_surface_sidebar}; "
+    f"border: 0.7px solid {gui_colors.color_outline_default}; border-left: none; "
+    "border-radius: 0 8px 8px 0;"
+)
+STYLE_TIME_FILTERS = "width: 100%; padding: 20px 16px; align-items: stretch;"
+STYLE_TIME_FILTER_CARD = (
+    f"width: 100%; gap: 6px; align-items: flex-start; "
+    f"background: {gui_colors.color_surface_card}; padding: 12px 12px 14px;"
+)
+STYLE_TIME_LABEL = (
+    "font-size: 12px; font-weight: 600; line-height: 18px; "
+    f"color: {gui_colors.color_text_default};"
+)
+STYLE_TIME_SLIDER_ROW = (
+    "width: 100%; align-items: center; flex-wrap: nowrap; gap: 10px;"
+)
+STYLE_TIME_SLIDER = "flex: 1; min-width: 0;"
+STYLE_TIME_SLIDER_VALUE = (
+    f"width: 36px; height: 24px; flex: none; box-sizing: border-box; "
+    f"display: flex; align-items: center; justify-content: center; "
+    f"border: 1px solid {gui_colors.outline_input}; border-radius: 8px; "
+    f"background: {gui_colors.color_surface_card}; "
+    "font-size: 12px; font-weight: 600; line-height: 18px; "
+    f"color: {gui_colors.color_text_default};"
+)
+STYLE_TIME_SPACER = "width: 10px; height: 8px;"
+STYLE_TIME_CHIPS = "gap: 8px; align-items: flex-start; padding-top: 4px;"
+STYLE_TIME_CHIP_ON = (
+    "width: 108px; height: 24px; box-sizing: border-box; align-items: center; "
+    "flex-wrap: nowrap; gap: 6px; padding: 0 10px 0 8px; border-radius: 999px; "
+    f"cursor: pointer; background: {gui_colors.color_surface_sidebar}; "
+    f"border: 1px solid {gui_colors.brand_secondary};"
+)
+STYLE_TIME_CHIP_OFF = (
+    "width: 108px; height: 24px; box-sizing: border-box; align-items: center; "
+    "flex-wrap: nowrap; gap: 6px; padding: 0 10px 0 8px; border-radius: 999px; "
+    f"cursor: pointer; background: {gui_colors.color_surface_card}; "
+    f"border: 1px solid {gui_colors.outline_strong};"
+)
+STYLE_TIME_CHECK = "width: 10px; height: 10px; flex: none;"
+STYLE_TIME_CHIP_LABEL = (
+    "font-size: 11px; font-weight: 400; line-height: 14px; letter-spacing: 0.22px; "
+    "white-space: nowrap; "
+    f"color: {gui_colors.color_text_default};"
+)
+STYLE_TIME_CHIP_LABEL_OFF = (
+    "font-size: 11px; font-weight: 400; line-height: 14px; letter-spacing: 0.22px; "
+    "white-space: nowrap; "
+    f"color: {gui_colors.text_secondary};"
+)
+STYLE_TIME_PAIR = (
+    "width: 100%; flex: 1; box-sizing: border-box; margin-top: auto; gap: 12px; "
+    "align-items: flex-start; padding: 20px 16px 24px; "
+    f"background: {gui_colors.color_surface_tint_4}; "
+    f"border-top: 0.7px solid {gui_colors.color_outline_default};"
+)
+STYLE_TIME_PAIR_EMPTY = (
+    "width: 100%; font-size: 12px; font-weight: 600; line-height: 18px; "
+    f"color: {gui_colors.status_negative};"
+)
+STYLE_TIME_PAIR_CHOSEN = (
+    "width: 100%; font-size: 12px; font-weight: 600; line-height: 18px; "
+    f"color: {gui_colors.color_text_default};"
+)
+STYLE_TIME_SELECT = "width: 100%;"
+STYLE_TIME_PAIR_ACTIONS = "width: 100%; justify-content: flex-end; padding-top: 8px;"
+STYLE_TIME_NEXT = "height: 32px; min-height: 32px; padding: 0 12px; border-radius: 4px;"
 STYLE_CLEAR = ""  # clear prior inline style (run_step step labels)
+
+
+PHRASE_CHART = "phrase-chart"
+PHRASE_SEARCH = "phrase-search"
+PHRASE_SIDEBAR = "phrase-sidebar"
+
+
+def style_phrase_dot(color: str) -> str:
+    """10px series dot on a Phrases dashboard length chip."""
+    return f"width: 10px; height: 10px; border-radius: 5px; background: {color};"
 
 
 def style_legend_swatch(color: str) -> str:
@@ -356,29 +832,178 @@ def style_legend_swatch(color: str) -> str:
     return f"width:18px;height:4px;border-radius:2px;background:{color};"
 
 
+def style_time_line(color: str, *, dim: bool) -> str:
+    """16px series line on a Time Coordination group-size chip."""
+    opacity = "0.35" if dim else "1"
+    return (
+        "width: 16px; height: 4px; border-radius: 2px; flex: none; "
+        f"background: {color}; opacity: {opacity};"
+    )
+
+
 # ---------------------------------------------------------------------------
 # Page-level CSS blobs — ui.add_head_html / ui.add_css (not .style()).
 # ---------------------------------------------------------------------------
-HEAD_HTML_STICKY_TABLE = """
+# Quasar gives every filled colored button the text-white class, and that
+# rule sits in the quasar_importants layer. An unlayered override cannot beat it.
+# The theme layer is declared first, so its important color wins.
+CSS_PHRASE_SELECT = f"""
+            .phrase-select.q-field {{
+                padding-bottom: 0;
+            }}
+            .phrase-select .q-field__bottom,
+            .phrase-select .q-field__append {{
+                display: none;
+            }}
+            .phrase-select.q-field--outlined .q-field__control {{
+                height: 25px;
+                min-height: 25px;
+                border-radius: 8px;
+                background: {gui_colors.color_surface_card};
+                padding: 0 10px 0 12px;
+            }}
+            .phrase-select.q-field--outlined .q-field__control:before,
+            .phrase-select.q-field--outlined .q-field__control:hover:before {{
+                border: 1px solid {gui_colors.outline_input};
+                border-radius: 8px;
+            }}
+            .phrase-select .q-field__native {{
+                font-size: 12px;
+                font-weight: 600;
+                line-height: 18px;
+                color: {gui_colors.color_text_default};
+                min-height: 25px;
+                padding: 0;
+            }}
+        """
+_MAP_CHEVRON = (
+    "data:image/svg+xml,"
+    "%3Csvg xmlns='http://www.w3.org/2000/svg' width='9.5' height='5.81066' "
+    "viewBox='0 0 9.5 5.81066' fill='none'%3E"
+    "%3Cpath d='M0.75 0.75L4.73498 4.75L8.75 0.75' "
+    f"stroke='{gui_colors.outline_input.replace('#', '%23')}' "
+    "stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E"
+)
+CSS_MAP_SELECT = f"""
+            .map-select.q-field {{
+                padding-bottom: 0;
+            }}
+            .map-select .q-field__bottom {{
+                display: none;
+            }}
+            .map-select.q-field--outlined .q-field__control {{
+                height: 35px;
+                min-height: 35px;
+                border-radius: 8px;
+                background: {gui_colors.color_surface_card};
+                padding: 0 10px 0 12px;
+            }}
+            .map-select.q-field--outlined .q-field__control:before,
+            .map-select.q-field--outlined .q-field__control:hover:before {{
+                border: 1px solid {gui_colors.outline_input};
+                border-radius: 8px;
+            }}
+            .map-select .q-field__native,
+            .map-select .q-field__input {{
+                font-size: 14px;
+                font-weight: 500;
+                line-height: 24px;
+                color: {gui_colors.color_text_default};
+                min-height: 35px;
+                padding: 0;
+            }}
+            .map-select .q-field__marginal {{
+                height: 35px;
+            }}
+            .map-select .q-select__dropdown-icon {{
+                font-size: 0;
+                width: 10px;
+                height: 6px;
+                min-width: 10px;
+                color: transparent;
+                border: 0;
+                background: url("{_MAP_CHEVRON}") center / 9.5px 5.81px no-repeat;
+            }}
+            .time-pair-select {{
+                min-width: 0;
+                max-width: 100%;
+            }}
+            .time-pair-select .q-field__control,
+            .time-pair-select .q-field__control-container {{
+                min-width: 0;
+                overflow: hidden;
+            }}
+            .time-pair-select .q-field__native,
+            .time-pair-select .q-field__input {{
+                font-size: 12px;
+                font-weight: 400;
+                line-height: 35px;
+                height: 35px;
+                min-height: 35px;
+                min-width: 0;
+                padding: 0;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }}
+        """
+CSS_ACCENT_BUTTON_LABEL = f"""
+            @layer theme {{
+                .q-btn.bg-accent,
+                .q-btn.bg-warning,
+                .q-notification.bg-warning,
+                .q-notification.bg-warning .q-notification__message,
+                .q-notification.bg-warning .q-icon {{
+                    color: {gui_colors.color_text_default} !important;
+                }}
+            }}
+        """
+HEAD_HTML_STICKY_TABLE = f"""
             <style>
-                .my-sticky-table {
-                /* Window height minus the page's fixed furniture (header, footer,
-                    padding, logo, button row = 488px). Re-measure if any of those
-                    change. Floor keeps the table usable at the minimum window size. */
-                    height: max(180px, calc(100vh - 496px));
-                }
-                .my-sticky-table thead tr th {
+                .my-sticky-table {{
+                    height: 325px;
+                    border: 1px solid {gui_colors.color_outline_default};
+                    border-radius: 8px;
+                }}
+                .my-sticky-table thead tr th {{
                     position: sticky;
                     z-index: 1;
-                    background-color: white;
-                }
-                .my-sticky-table thead tr:first-child th {
+                    height: 35px;
+                    text-align: left !important;
+                    font-weight: 600;
+                    background-color: {gui_colors.color_white};
+                }}
+                .my-sticky-table thead tr:first-child th {{
                     top: 0;
-                }
+                }}
                 .my-sticky-table thead tr th,
-                .my-sticky-table tbody tr td {
-                    font-size: 0.85rem;
-                }
+                .my-sticky-table tbody tr td {{
+                    font-size: 12px;
+                    line-height: 16px;
+                }}
+                .my-sticky-table tbody tr td {{
+                    height: 44px;
+                }}
+                .my-sticky-table th:nth-child(2),
+                .my-sticky-table td:nth-child(2) {{
+                    width: 37.5%;
+                }}
+                .my-sticky-table th:nth-child(3),
+                .my-sticky-table td:nth-child(3) {{
+                    width: 27%;
+                }}
+                .my-sticky-table th:nth-child(4),
+                .my-sticky-table td:nth-child(4),
+                .my-sticky-table th:nth-child(5),
+                .my-sticky-table td:nth-child(5) {{
+                    width: 15%;
+                }}
+                .my-sticky-table tbody tr.selected td {{
+                    background-color: {gui_colors.color_row_selected};
+                }}
+                .my-sticky-table tbody tr td:nth-child(2) {{
+                    color: {gui_colors.color_text_heading};
+                }}
             </style>
         """  # pages/start.py projects table
 
@@ -390,6 +1015,62 @@ CSS_HASHTAGS_GRID = """
                 background-color: #e3f2fd !important;
             }
             """  # dashboards/hashtags/dashboard.py
+
+CSS_PREVIEW_GRID = f"""
+            .preview-grid .ag-header,
+            .preview-grid .ag-header-cell {{
+                background-color: {gui_colors.surface_neutral};
+            }}
+        """  # pages/dataset_preview.py
+
+TIME_CHART = "time-chart"
+TIME_SIDEBAR = "time-sidebar"
+TIME_PLOT = "time-plot"
+CSS_TIME_LAYOUT = """
+            .time-chart { height: 700px; }
+            .time-sidebar { width: 222px; flex: 0 0 222px; height: 700px; }
+            .time-plot .nicegui-echart { width: 100%; height: 100%; }
+        """
+CSS_PHRASE_LAYOUT = """
+            .phrase-chart { height: 512px; }
+            .phrase-chart .nicegui-echart { width: 100%; height: 100%; }
+            .phrase-sidebar { width: 223px; flex: 0 0 223px; height: 512px; }
+            @container (min-width: 1100px) {
+                .phrase-sidebar { width: 240px; flex-basis: 240px; height: 720px; }
+                .phrase-chart { height: 720px; }
+            }
+        """  # dashboards/ngrams/dashboard.py
+CSS_PHRASE_SEARCH = f"""
+            .phrase-search.q-field {{
+                padding-bottom: 0;
+            }}
+            .phrase-search .q-field__bottom {{
+                display: none;
+            }}
+            .phrase-search.q-field--outlined .q-field__control {{
+                height: 35px;
+                min-height: 35px;
+                border-radius: 0;
+                background: {gui_colors.color_dialog_surface};
+                padding: 0 12px;
+            }}
+            .phrase-search.q-field--outlined .q-field__control:before,
+            .phrase-search.q-field--outlined .q-field__control:hover:before {{
+                border: 1px solid {gui_colors.outline_input};
+                border-radius: 0;
+            }}
+            .phrase-search .q-field__native {{
+                font-size: 14px;
+                font-weight: 400;
+                line-height: 20px;
+                color: {gui_colors.color_text_default};
+                min-height: 35px;
+                padding: 0;
+            }}
+            .phrase-search .q-field__marginal {{
+                height: 35px;
+            }}
+        """  # dashboards/ngrams/dashboard.py
 
 CSS_NGRAMS_GRID = """
             .ag-tooltip {

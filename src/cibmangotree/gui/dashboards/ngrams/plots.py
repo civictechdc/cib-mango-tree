@@ -67,6 +67,17 @@ def sample_ngram_data(
     )
 
 
+def phrase_length_color(length: int) -> str:
+    """Series color for a phrase-length chip on the Phrases dashboard."""
+    if length <= 3:
+        return gui_colors.chart_color_2
+    if length <= 6:
+        return gui_colors.chart_color_4
+    if length <= 8:
+        return gui_colors.chart_color_5
+    return gui_colors.chart_color_3
+
+
 def plot_scatter_echart(
     data: pl.DataFrame,
     enable_large_mode: bool = True,
@@ -87,7 +98,7 @@ def plot_scatter_echart(
     )
 
     series = []
-    for i, n in enumerate(n_values):
+    for n in n_values:
         subset = data.filter(pl.col(COL_NGRAM_LENGTH) == n)
         series_data = [
             {
@@ -101,13 +112,14 @@ def plot_scatter_echart(
             }
             for row in subset.iter_rows(named=True)
         ]
+        series_color = phrase_length_color(n)
         series_config = {
             "name": f"{n}-gram",
             "type": "scatter",
-            "color": gui_colors.tab_10_palette[i],
+            "color": series_color,
             "symbolSize": 11,
             "itemStyle": {
-                "color": gui_colors.tab_10_palette[i % len(gui_colors.tab_10_palette)],
+                "color": series_color,
                 "opacity": 0.7,
                 "borderColor": gui_colors.chart_border,
                 "borderWidth": 0.5,
@@ -139,14 +151,21 @@ def plot_scatter_echart(
         series.append(series_config)
 
     option = {
-        "title": {"text": "Repeated phrases and accounts"},
+        "title": {
+            "text": "Repeated Phrases in the Dataset",
+            "subtext": (
+                "Each dot represents a phrase that is repeated in the dataset. "
+                "Click on a dot to see the phrase and which account posted it."
+            ),
+            "subtextStyle": {"fontSize": 12, "fontWeight": 600, "width": 530},
+        },
         "tooltip": {
             "trigger": "item",
             ":formatter": """function(params) {
                 var d = params.data;
                 return '<b>N-gram:</b> ' + d.words
                     + '<br/><b>Frequency:</b> ' + d.total_reps
-                    + '<br/><b>Nr. unique posters:</b> ' + params.value[0];
+                    + '<br/><b>Unique accounts:</b> ' + params.value[0];
             }""",
         },
         "toolbox": {
@@ -155,18 +174,12 @@ def plot_scatter_echart(
                 "brush": {"type": ["rect", "polygon", "clear"]},
             },
         },
-        "legend": {
-            "orient": "vertical",
-            "type": "scroll",
-            "data": [f"{n}-gram" for n in n_values],
-            "right": 5,
-            "top": "center",
-        },
-        "grid": {"top": 80},
+        "legend": {"show": False},
+        "grid": {"top": 168, "right": 24, "bottom": 72, "left": 64},
         "xAxis": {
             "type": "log",
             "min": 0.5,
-            "name": "Nr. unique posters",
+            "name": "Number of unique accounts that posted the repeated phrase",
             "nameLocation": "middle",
             "nameGap": 30,
             "nameTextStyle": {"fontSize": 14},
@@ -178,7 +191,7 @@ def plot_scatter_echart(
         "yAxis": {
             "type": "log",
             "min": 0.5,
-            "name": "N-gram frequency",
+            "name": "Number of times the repeated phrase was posted",
             "nameLocation": "middle",
             "nameGap": 40,
             "nameTextStyle": {"fontSize": 14},

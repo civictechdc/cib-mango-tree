@@ -5,8 +5,9 @@ Design and research work product for CIB Mango Tree.
 This folder is the **source of truth for UX handoff** — personas, journeys, flows, screen exports, and related notes from the UX team. It is not loaded by the app at runtime.
 
 GUI style comes from the Figma library mapped in [`figma.md`](figma.md).
-`src/cibmangotree/gui/theme.py` is what the app imports. When Figma and
-`theme.py` disagree, Figma wins. Update `theme.py` to match the map.
+`src/cibmangotree/gui/theme.py` is what the app imports. The figma-colors
+skill updates `GuiColors` hexes only. Every other constant in `theme.py`
+is written by hand.
 
 If the content weight of this folder gets excessive, we will need to consider spinning off this folder to a separate repo. For now, however, we have collectively decided to start with this in-project folder as a central source of UX-related assets.
 

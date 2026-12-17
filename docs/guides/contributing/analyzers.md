@@ -59,9 +59,15 @@ from cibmangotree.analyzer_interface import (
 interface = AnalyzerInterface(
     id="__example__",  # globally unique; stored with analysis data
     version="0.1.0",
-    name="Example Analyzer",
-    short_description="Example Analyzer (Character Count)",
-    long_description="Counts characters in each message.",
+    name="Example Test",
+    short_description="Counts the characters in each message",
+    long_description="""
+COUNTS
+- Number of characters in each message
+
+LANGUAGES
+- Uses the message text
+  """,
     input=AnalyzerInput(
         columns=[
             InputColumn(

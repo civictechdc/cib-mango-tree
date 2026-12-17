@@ -39,7 +39,7 @@ COUNTS
 
 LANGUAGES
 - Any language
-- Treats different capitalizations of the same hashtag as one
+- Different capitalizations of the same hashtag stay separate
   """,
     input=AnalyzerInput(
         columns=[

@@ -6,10 +6,11 @@ For page structure, `GuiPage`, routes, and adding screens, see
 **GUI style comes from the Figma library mapped in
 [`ux/figma.md`](../../../ux/figma.md).**
 `src/cibmangotree/gui/theme.py` holds the constants pages import. The app does
-not load files under `ux/`. When Figma and `theme.py` disagree, Figma wins.
-Update `theme.py` to match the map only through the MCP server named
-**`figma`** (`https://mcp.figma.com/mcp`). If `figma` is not connected, that
-sync cannot see the current hexes. How it runs is in
+not load files under `ux/`. The figma-colors skill updates `GuiColors` hexes
+only. Every other constant in `theme.py` is written by hand. Update mapped
+hexes through the MCP server named **`figma`**
+(`https://mcp.figma.com/mcp`). If `figma` is not connected, that sync cannot
+see the current hexes. How it runs is in
 [Figma color sync](./figma-colors.md).
 
 !!! warning "Project Figma account"

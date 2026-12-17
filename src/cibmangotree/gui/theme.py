@@ -1,4 +1,7 @@
-"""GUI styling authority: brand colors, Quasar roles/props, Tailwind classes, CSS.
+"""GUI style constants for NiceGUI: brand colors, Quasar roles/props, Tailwind classes, CSS.
+
+Values follow ``ux/ui/tokens.css``, the authoritative source of truth for GUI style.
+This module is what GUI code imports. It does not load the token file.
 
 IMPORT CONSTANTS FROM HERE; DO NOT HARD-CODE STYLE STRINGS IN GUI MODULES.
 
@@ -9,10 +12,11 @@ from pydantic import BaseModel, ConfigDict, Field
 
 
 class GuiColors(BaseModel):
-    """Mango Tree brand/status/chart colors (hex Single Source Of Truth).
+    """Brand, status, and chart colors.
 
-    Set color values in this class. ``GuiPage._setup_colors`` maps these hexes
-    onto Quasar named slots via ``ui.colors(...)``.
+    Hex values match ``ux/ui/tokens.css``, the source of truth for GUI style.
+    ``GuiPage._setup_colors`` maps these hexes onto Quasar named slots via
+    ``ui.colors(...)``.
 
     Quasar widgets take slot names on ``color=`` (e.g. ``"primary"``);
     charts/CSS use ``gui_colors.*`` hexes directly.

@@ -1,6 +1,6 @@
 """GUI style constants for NiceGUI: brand colors, Quasar roles/props, Tailwind classes, CSS.
 
-Values follow the Figma library mapped in ``ux/figma.md``. The figma-colors skill updates ``GuiColors`` hexes only. Every other constant in this file is written by hand.
+Values follow the Figma library mapped in ``ux/figma-map.md``. The figma-colors skill updates ``GuiColors`` hexes only. Every other constant in this file is written by hand.
 This module is what GUI code imports. It does not load that file.
 
 IMPORT CONSTANTS FROM HERE; DO NOT HARD-CODE STYLE STRINGS IN GUI MODULES.
@@ -14,7 +14,7 @@ from pydantic import BaseModel, ConfigDict, Field
 class GuiColors(BaseModel):
     """Brand, status, and chart colors.
 
-    Hex values match the Figma library mapped in ``ux/figma.md``.
+    Hex values match the Figma library mapped in ``ux/figma-map.md``.
     ``GuiPage._setup_colors`` maps these hexes onto Quasar named slots via
     ``ui.colors(...)``.
 

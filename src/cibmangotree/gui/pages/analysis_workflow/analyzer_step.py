@@ -7,6 +7,7 @@ from cibmangotree.gui.theme import (
     COL_ANALYZER_COPY,
     STYLE_ANALYZER_CARD,
     STYLE_ANALYZER_CARD_ON,
+    STYLE_ANALYZER_CAROUSEL,
     STYLE_ANALYZER_DETAILS,
     STYLE_ANALYZER_EYEBROW,
     STYLE_ANALYZER_HEADER,
@@ -17,6 +18,7 @@ from cibmangotree.gui.theme import (
     STYLE_ANALYZER_SECTION,
     STYLE_ANALYZER_SUB,
     STYLE_ANALYZER_TITLE,
+    STYLE_CAROUSEL_ARROW,
     STYLE_RADIO,
     STYLE_RADIO_ON,
     STYLE_STEP_TITLE,
@@ -25,6 +27,7 @@ from cibmangotree.gui.theme import (
 )
 
 _PANEL_SECTIONS = ("COUNTS", "LANGUAGES")
+_CAROUSEL_STEP_PX = 404
 
 
 def _panel_sections(long: str | None) -> dict[str, list[str]]:
@@ -64,13 +67,32 @@ class AnalyzerSelectionStep:
 
         self._cards = {}
         ui.label("Select Test").style(STYLE_STEP_TITLE)
-        with ui.element("div").style(STYLE_ANALYZER_ROW):
-            for analyzer in analyzers:
-                self._add_card(
-                    analyzer.name,
-                    analyzer.short_description,
-                    analyzer.long_description,
-                )
+        with ui.element("div").style(STYLE_ANALYZER_CAROUSEL):
+            ui.button(
+                icon="chevron_left",
+                on_click=lambda: self._scroll_carousel(row.id, -_CAROUSEL_STEP_PX),
+                color=None,
+            ).props(gui_props.carousel_prev).style(STYLE_CAROUSEL_ARROW)
+            row = ui.element("div").style(STYLE_ANALYZER_ROW)
+            with row:
+                for analyzer in analyzers:
+                    self._add_card(
+                        analyzer.name,
+                        analyzer.short_description,
+                        analyzer.long_description,
+                    )
+            ui.button(
+                icon="chevron_right",
+                on_click=lambda: self._scroll_carousel(row.id, _CAROUSEL_STEP_PX),
+                color=None,
+            ).props(gui_props.carousel_next).style(STYLE_CAROUSEL_ARROW)
+
+    @staticmethod
+    def _scroll_carousel(element_id: int, delta: int) -> None:
+        ui.run_javascript(
+            f"document.getElementById('c{element_id}')"
+            f"?.scrollBy({{left: {delta}, behavior: 'smooth'}})"
+        )
 
     def _add_card(self, name: str, short: str, long: str | None) -> None:
         shell = ui.column().style(STYLE_ANALYZER_CARD)

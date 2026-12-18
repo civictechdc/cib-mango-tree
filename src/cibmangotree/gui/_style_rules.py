@@ -6,7 +6,7 @@ files pattern together as more modules are migrated.
 Modules in FILES_TO_CHECK must not pass string or f-string literals to
 .classes(), .style(), or .props() — import named constants from theme.py
 instead (gui_props, CARD_*, …). Color, type, and spacing values come from
-the Figma library mapped in ``ux/figma.md``; theme.py holds them. Quasar ``color=`` may use slot name strings
+the Figma library mapped in ``ux/figma-map.md``; theme.py holds them. Quasar ``color=`` may use slot name strings
 (``"primary"``, ``"negative"``, …) registered via ``ui.colors`` in
 ``GuiPage._setup_colors``. Retired Quasar/layout tokens still get specific
 replacement hints when they appear in a banned class literal.

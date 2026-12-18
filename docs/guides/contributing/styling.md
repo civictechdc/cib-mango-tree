@@ -4,7 +4,7 @@ For page structure, `GuiPage`, routes, and adding screens, see
 [GUI development](./gui-development.md).
 
 **GUI style comes from the Figma library mapped in
-[`ux/figma.md`](../../../ux/figma.md).**
+[`ux/figma-map.md`](../../../ux/figma-map.md).**
 `src/cibmangotree/gui/theme.py` holds the constants pages import. The app does
 not load files under `ux/`. The figma-colors skill updates `GuiColors` hexes
 only. Every other constant in `theme.py` is written by hand. Update mapped
@@ -40,7 +40,7 @@ ui.label("Hint").style(STYLE_CENTERED)
 ```
 
 If the value you need is missing, **add the Figma variable to the map in
-[`ux/figma.md`](../../../ux/figma.md)**, then add a matching constant in
+[`ux/figma-map.md`](../../../ux/figma-map.md)**, then add a matching constant in
 `theme.py`, then use it.
 
 Do not “just this once” inline a Tailwind class, Quasar prop, or hex in a GUI
@@ -106,11 +106,11 @@ colors.
 ## Shared constants
 
 Style values come from the Figma library mapped in
-[`ux/figma.md`](../../../ux/figma.md).
+[`ux/figma-map.md`](../../../ux/figma-map.md).
 `theme.py` is where GUI modules import them:
 
 - Prefer an existing constant that already matches the map.
-- If none fits, **add a row to [`ux/figma.md`](../../../ux/figma.md)**, then add
+- If none fits, **add a row to [`ux/figma-map.md`](../../../ux/figma-map.md)**, then add
   a role-based constant in `theme.py`, then import it.
 - Do not leave class strings, CSS snippets, Quasar `.props()` string literals,
   or brand hex literals in GUI modules.
@@ -118,7 +118,7 @@ Style values come from the Figma library mapped in
   local literal.
 
 Hex palette values in `GuiColors` (`gui_colors`) match the Figma map in
-[`ux/figma.md`](../../../ux/figma.md).
+[`ux/figma-map.md`](../../../ux/figma-map.md).
 `_setup_colors` registers them onto Quasar slots (see **Quasar color slots**
 above).
 

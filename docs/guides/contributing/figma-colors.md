@@ -11,11 +11,11 @@
 
 This task copies color roles from the Figma library into the app's theme. It does not restyle screens.
 
-The map is [`ux/figma.md`](../../../ux/figma.md). The values the app imports are in `src/cibmangotree/gui/theme.py`. The app does not load `ux/figma.md`.
+The map is [`ux/figma-map.md`](../../../ux/figma-map.md). The values the app imports are in `src/cibmangotree/gui/theme.py`. The app does not load `ux/figma-map.md`.
 
 ## What the task does
 
-1. Read the color variables through the MCP server named **`figma`** (`https://mcp.figma.com/mcp`), from the file linked in `ux/figma.md`.
+1. Read the color variables through the MCP server named **`figma`** (`https://mcp.figma.com/mcp`), from the file linked in `ux/figma-map.md`.
 2. Update the **Colors** table in that file.
 3. Add or update the matching fields on `GuiColors` in `theme.py`, and the assertions in `src/cibmangotree/gui/tests/test_theme.py`.
 
@@ -35,7 +35,7 @@ Fields that `GuiPage._setup_colors()` registers (`brand_primary`, `brand_seconda
 
 - This repo open in Cursor.
 - The MCP server named **`figma`** (`https://mcp.figma.com/mcp`) connected as **cibmt_designer1** (`cibmangotree@gmail.com`), on the **Full** seat of the **CIB-MangoTree** Professional team. See the warning at the top of this page. Without `figma`, this task cannot see the current hexes. A View seat allows 20 reads a month and will stop this task.
-- Access to the Figma file linked in `ux/figma.md`.
+- Access to the Figma file linked in `ux/figma-map.md`.
 - The skill file `.cursor/skills/figma-colors/SKILL.md` on your machine. That file is gitignored. A fresh clone does not include it.
 
 ## How to run it

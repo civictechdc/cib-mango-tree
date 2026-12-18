@@ -28,6 +28,7 @@ from cibmangotree.gui.theme import (
     STYLE_LOADING_RAIL,
     STYLE_LOADING_SHELL,
     STYLE_LOADING_TITLE,
+    TEXT_MUTED_MT_4,
     TEXT_NEGATIVE,
     TEXT_NEGATIVE_MT_4,
     WIDTH_FULL,
@@ -157,6 +158,16 @@ class BaseDashboardPage(GuiPage, abc.ABC):
         with loading_container:
             ui.icon("error_outline", size="3rem").classes(TEXT_NEGATIVE)
             ui.label(message).classes(TEXT_NEGATIVE_MT_4)
+
+    def _show_placeholder(
+        self,
+        loading_container: ui.column,
+        message: str,
+    ) -> None:
+        """Replace loading spinner with a neutral instruction message in-place."""
+        loading_container.clear()
+        with loading_container:
+            ui.label(message).classes(TEXT_MUTED_MT_4)
 
     @abc.abstractmethod
     def render_content(self) -> None:

@@ -1,6 +1,6 @@
 """GUI style constants for NiceGUI: brand colors, Quasar roles/props, Tailwind classes, CSS.
 
-Values follow the Figma library mapped in ``ux/figma.md``. The figma-colors skill updates ``GuiColors`` hexes only. Every other constant in this file is written by hand.
+Values follow the Figma library mapped in ``ux/figma-map.md``. The figma-colors skill updates ``GuiColors`` hexes only. Every other constant in this file is written by hand.
 This module is what GUI code imports. It does not load that file.
 
 IMPORT CONSTANTS FROM HERE; DO NOT HARD-CODE STYLE STRINGS IN GUI MODULES.
@@ -14,7 +14,7 @@ from pydantic import BaseModel, ConfigDict, Field
 class GuiColors(BaseModel):
     """Brand, status, and chart colors.
 
-    Hex values match the Figma library mapped in ``ux/figma.md``.
+    Hex values match the Figma library mapped in ``ux/figma-map.md``.
     ``GuiPage._setup_colors`` maps these hexes onto Quasar named slots via
     ``ui.colors(...)``.
 
@@ -171,6 +171,14 @@ class GuiProps(BaseModel):
     dense: str = Field(default="dense", description="Time-coordination controls")
     flat_round_dense: str = Field(
         default="flat round dense", description="Ngrams dialog close icon button"
+    )
+    carousel_prev: str = Field(
+        default="flat round dense aria-label='Previous tests'",
+        description="Select Test carousel previous arrow button",
+    )
+    carousel_next: str = Field(
+        default="flat round dense aria-label='Next tests'",
+        description="Select Test carousel next arrow button",
     )
     outline_dense: str = Field(
         default="outline dense", description="Ngrams secondary actions"
@@ -401,6 +409,7 @@ BLOCK_PT_12_CENTER = f"pt-12 flex {JUSTIFY_CENTER} {WIDTH_FULL}"  # analyzer_ste
 BLOCK_ANALYZER_GRID = "w-[64rem] max-w-full"
 CARD_ANALYZER_DESC = "w-[40rem] shadow-none"
 CARD_FLEX_1 = "flex-1"  # hashtags side panels
+INVISIBLE = "invisible"  # hides but keeps layout space; hashtags users panel
 SCROLL_MAX_H_72 = "max-h-72"  # analyzer_step description
 SCROLL_PAIR = f"{WIDTH_FULL_H_96} mt-4"  # time-coordination compare posts
 WIDTH_QUARTER = "w-1/4"  # ngrams sidebar
@@ -470,17 +479,24 @@ STYLE_STEP_NAV = (
     "gap: 16px; justify-content: flex-end; width: 100%; " "padding: 0 16px 16px;"
 )
 COL_ANALYZER_COPY = "flex-1 gap-1"
+STYLE_ANALYZER_CAROUSEL = "display: flex; align-items: center; gap: 12px; width: 100%;"
+STYLE_CAROUSEL_ARROW = (
+    f"flex: 0 0 auto; height: 120px; color: {gui_colors.brand_primary};"
+)
 STYLE_ANALYZER_ROW = (
-    "display: flex; gap: 24px; justify-content: center; align-items: stretch; "
-    "width: 100%; flex-wrap: wrap;"
+    "display: flex; flex: 1; min-width: 0; gap: 24px; align-items: stretch; "
+    "flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x mandatory; "
+    "scroll-behavior: smooth; padding-bottom: 8px;"
 )
 STYLE_ANALYZER_CARD = (
-    f"width: 380px; max-width: 100%; border: 1px solid {gui_colors.color_outline_default}; "
+    f"flex: 0 0 380px; width: 380px; max-width: 100%; scroll-snap-align: start; "
+    f"border: 1px solid {gui_colors.color_outline_default}; "
     f"border-radius: 8px; background-color: {gui_colors.color_surface_card}; "
     "overflow: hidden; text-align: left; cursor: pointer;"
 )
 STYLE_ANALYZER_CARD_ON = (
-    f"width: 380px; max-width: 100%; border: 2px solid {gui_colors.brand_primary}; "
+    f"flex: 0 0 380px; width: 380px; max-width: 100%; scroll-snap-align: start; "
+    f"border: 2px solid {gui_colors.brand_primary}; "
     f"border-radius: 8px; background-color: {gui_colors.color_surface_card}; "
     "overflow: hidden; text-align: left; cursor: pointer;"
 )

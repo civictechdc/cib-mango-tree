@@ -409,6 +409,7 @@ BLOCK_PT_12_CENTER = f"pt-12 flex {JUSTIFY_CENTER} {WIDTH_FULL}"  # analyzer_ste
 BLOCK_ANALYZER_GRID = "w-[64rem] max-w-full"
 CARD_ANALYZER_DESC = "w-[40rem] shadow-none"
 CARD_FLEX_1 = "flex-1"  # hashtags side panels
+INVISIBLE = "invisible"  # hides but keeps layout space; hashtags users panel
 SCROLL_MAX_H_72 = "max-h-72"  # analyzer_step description
 SCROLL_PAIR = f"{WIDTH_FULL_H_96} mt-4"  # time-coordination compare posts
 WIDTH_QUARTER = "w-1/4"  # ngrams sidebar

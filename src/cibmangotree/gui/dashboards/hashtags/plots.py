@@ -68,13 +68,12 @@ def plot_gini_echart(
             "lineStyle": {"color": gui_colors.chart_line, "width": 1.5},
             "showSymbol": False,
             "symbol": "circle",
-            "symbolSize": 4,
+            "symbolSize": 8,
             "itemStyle": {"color": gui_colors.chart_line},
             "emphasis": {
-                "showSymbol": True,
+                "scale": 2.5,
                 "itemStyle": {
                     "color": gui_colors.chart_highlight,
-                    "symbolSize": 12,
                     "shadowBlur": 10,
                     "shadowColor": gui_colors.chart_shadow,
                 },
@@ -103,11 +102,12 @@ def plot_gini_echart(
                 "lineStyle": {"color": gui_colors.brand_progress, "width": 2},
                 "itemStyle": {"color": gui_colors.brand_progress},
                 "showSymbol": False,
+                "symbol": "circle",
+                "symbolSize": 8,
                 "emphasis": {
-                    "showSymbol": True,
+                    "scale": 2.5,
                     "itemStyle": {
                         "color": gui_colors.chart_highlight,
-                        "symbolSize": 12,
                         "shadowBlur": 10,
                         "shadowColor": gui_colors.chart_shadow,
                     },

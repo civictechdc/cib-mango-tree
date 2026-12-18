@@ -29,6 +29,7 @@ from cibmangotree.gui.theme import (
     CARD_FLEX_1,
     COL_DASHBOARD,
     CSS_HASHTAGS_GRID,
+    INVISIBLE,
     ROW_CENTERED,
     ROW_FULL_CENTER,
     ROW_FULL_GAP_4,
@@ -78,6 +79,10 @@ class HashtagsDashboardPage(BaseDashboardPage):
         self._gini_loading: ui.column | None = None
         self._gini_content: ui.column | None = None
         self._smooth_checkbox: ui.checkbox | None = None
+
+        self._hashtag_row: ui.row | None = None
+        self._user_card: ui.card | None = None
+        self._tweet_card: ui.card | None = None
 
         self._hashtag_grid: ui.aggrid | None = None
         self._hashtag_loading: ui.column | None = None
@@ -221,6 +226,8 @@ class HashtagsDashboardPage(BaseDashboardPage):
             self._update_hashtag_info()
             self._clear_user_grid()
             self._clear_tweet_grid()
+            if self._hashtag_row is not None:
+                self._hashtag_row.set_visibility(False)
             return
 
         if self._selected_gini_data_index is not None:
@@ -235,6 +242,8 @@ class HashtagsDashboardPage(BaseDashboardPage):
         self._update_hashtag_info()
         self._clear_user_grid()
         self._clear_tweet_grid()
+        if self._hashtag_row is not None:
+            self._hashtag_row.set_visibility(True)
 
         ui.timer(0, self._run_secondary_analysis, once=True)
 
@@ -374,6 +383,8 @@ class HashtagsDashboardPage(BaseDashboardPage):
 
         if self._user_loading is not None and self._user_content is not None:
             self._show_content(self._user_loading, self._user_content)
+        if self._user_card is not None:
+            self._user_card.classes(remove=INVISIBLE)
 
     def _handle_user_click(self, e) -> None:
         data = e.args
@@ -389,6 +400,8 @@ class HashtagsDashboardPage(BaseDashboardPage):
             return
 
         self._selected_user = user
+        if self._tweet_card is not None:
+            self._tweet_card.set_visibility(True)
         ui.timer(0, self._load_tweets, once=True)
 
     def _update_user_info(self) -> None:
@@ -412,7 +425,9 @@ class HashtagsDashboardPage(BaseDashboardPage):
             self._user_grid.update()
         self._update_user_info()
         if self._user_loading is not None:
-            self._show_error(self._user_loading, "Select a hashtag to see users.")
+            self._show_placeholder(self._user_loading, "Select a hashtag to see users.")
+        if self._user_card is not None:
+            self._user_card.classes(add=INVISIBLE)
 
     async def _load_tweets(self) -> None:
         if (
@@ -521,7 +536,11 @@ class HashtagsDashboardPage(BaseDashboardPage):
         if self._tweet_info is not None:
             self._tweet_info.text = "Click a user above to see their posts."
         if self._tweet_loading is not None:
-            self._show_error(self._tweet_loading, "Select a user to see their posts.")
+            self._show_placeholder(
+                self._tweet_loading, "Select a user to see their posts."
+            )
+        if self._tweet_card is not None:
+            self._tweet_card.set_visibility(False)
 
     def _get_time_step(self):
         if self._df_primary is None or len(self._df_primary) < 2:
@@ -555,7 +574,7 @@ class HashtagsDashboardPage(BaseDashboardPage):
                             .style(STYLE_HEIGHT_350)
                         )
 
-                with ui.row().classes(ROW_FULL_GAP_4):
+                with ui.row().classes(ROW_FULL_GAP_4) as self._hashtag_row:
                     with ui.card().classes(CARD_FLEX_1):
                         with ui.card_section():
                             ui.label("Hashtags").classes(TEXT_HEADING)
@@ -565,9 +584,9 @@ class HashtagsDashboardPage(BaseDashboardPage):
                         self._hashtag_loading, self._hashtag_content = (
                             self._create_loading_container(STYLE_HEIGHT_300)
                         )
-                        self._show_error(
+                        self._show_placeholder(
                             self._hashtag_loading,
-                            "Select a time window to see hashtags.",
+                            "Click a point on the chart above to see hashtags.",
                         )
                         with self._hashtag_content:
                             self._hashtag_grid = (
@@ -590,7 +609,7 @@ class HashtagsDashboardPage(BaseDashboardPage):
                                 "cellClicked", self._handle_hashtag_click
                             )
 
-                    with ui.card().classes(CARD_FLEX_1):
+                    with ui.card().classes(CARD_FLEX_1) as self._user_card:
                         with ui.card_section():
                             ui.label("Users").classes(TEXT_HEADING)
                             self._user_info = ui.label(
@@ -599,7 +618,7 @@ class HashtagsDashboardPage(BaseDashboardPage):
                         self._user_loading, self._user_content = (
                             self._create_loading_container(STYLE_HEIGHT_300)
                         )
-                        self._show_error(
+                        self._show_placeholder(
                             self._user_loading,
                             "Select a hashtag to see users.",
                         )
@@ -622,7 +641,7 @@ class HashtagsDashboardPage(BaseDashboardPage):
                             )
                             self._user_grid.on("cellClicked", self._handle_user_click)
 
-                with ui.card().classes(WIDTH_FULL):
+                with ui.card().classes(WIDTH_FULL) as self._tweet_card:
                     with ui.card_section():
                         ui.label("Tweet Explorer").classes(TEXT_HEADING)
                         self._tweet_info = ui.label(
@@ -631,7 +650,7 @@ class HashtagsDashboardPage(BaseDashboardPage):
                     self._tweet_loading, self._tweet_content = (
                         self._create_loading_container(STYLE_HEIGHT_300)
                     )
-                    self._show_error(
+                    self._show_placeholder(
                         self._tweet_loading,
                         "Select a user to see their posts.",
                     )
@@ -654,5 +673,9 @@ class HashtagsDashboardPage(BaseDashboardPage):
                             .classes(WIDTH_FULL)
                             .style(STYLE_HEIGHT_300)
                         )
+
+        self._hashtag_row.set_visibility(False)
+        self._user_card.classes(add=INVISIBLE)
+        self._tweet_card.set_visibility(False)
 
         ui.timer(0, self._load_and_render_async, once=True)

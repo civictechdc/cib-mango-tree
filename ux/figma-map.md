@@ -4,6 +4,8 @@ Map from the Figma library to the NiceGUI app. The app does not load this file.
 
 [CIB Mango Tree Library](https://www.figma.com/design/hmvnUfZnaWi5omFwBpdUWl/CIB-Mango-Tree-Library?node-id=695-992)
 
+How the sync runs: [Figma sync](../docs/guides/contributing/figma-sync.md). Procedure: [Figma import](https://github.com/civictechdc/cib-mango-tree/wiki/Figma-import) wiki page.
+
 Screens are the frames on the page **Updated Screens Only**. Color names are the variable names used on those frames. A Figma `/` or `-` is an `_` in Python. Each Figma color has its own `theme.py` field, even when two fields share a hex today. The name is the role. Existing field names stay as they are.
 
 ## Colors

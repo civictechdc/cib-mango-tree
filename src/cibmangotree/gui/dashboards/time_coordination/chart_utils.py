@@ -264,12 +264,12 @@ def plot_subgraph_echart(G: nx.Graph, roam="scale"):
 
 
 def slider_to_zoom(value: float) -> float:
-    """Slider position (log2) -> ECharts zoom factor set to scaleLimit"""
+    """Set slider position (log2) -> ECharts zoom factor set to scaleLimit"""
     return min(max(2.0 ** float(value), ZOOM_MIN), ZOOM_MAX)
 
 
 def zoom_to_slider(zoom: float) -> float:
-    """ECharts zoom factor -> slider position (log2)"""
+    """Set ECharts zoom factor -> slider position (log2)"""
     return round(math.log2(min(max(float(zoom), ZOOM_MIN), ZOOM_MAX)), 2)
 
 

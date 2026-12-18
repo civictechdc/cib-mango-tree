@@ -6,8 +6,11 @@ This folder is the **source of truth for UX handoff** — personas, journeys, fl
 
 GUI style comes from the Figma library mapped in [`figma-map.md`](figma-map.md).
 `src/cibmangotree/gui/theme.py` is what the app imports. The figma-colors
-skill updates `GuiColors` hexes only. Every other constant in `theme.py`
-is written by hand.
+skill updates `GuiColors` hexes. The figma-screens skill updates the shared
+chrome and the mapped screens. See
+[Figma sync](../docs/guides/contributing/figma-sync.md) and the
+[Figma import](https://github.com/civictechdc/cib-mango-tree/wiki/Figma-import)
+wiki page.
 
 If the content weight of this folder gets excessive, we will need to consider spinning off this folder to a separate repo. For now, however, we have collectively decided to start with this in-project folder as a central source of UX-related assets.
 

@@ -6,14 +6,15 @@ from cibmangotree.app.analysis_context import AnalysisContext
 from cibmangotree.gui.components.analysis_utils import present_timestamp
 from cibmangotree.gui.session import GuiSession
 from cibmangotree.gui.theme import (
-    CARD_DIALOG_FULL,
     ROW_ACTIONS,
-    ROW_ACTIONS_MT_4,
+    ROW_END,
     SPACING_MB_4,
+    STYLE_ACCENT_BUTTON,
+    STYLE_ANALYSIS_LIST,
+    STYLE_DIALOG_TITLE,
+    STYLE_MANAGE_CARD,
     TEXT_MUTED_MB_4,
     TEXT_NEGATIVE_MB_6,
-    TEXT_SECTION_HEADING,
-    WIDTH_FULL_H_96,
     gui_props,
 )
 
@@ -46,9 +47,8 @@ class ManageAnalysisDialog(ui.dialog):
         self.deleted_ids: set = set()
 
         # Build dialog UI
-        with self, ui.card().classes(CARD_DIALOG_FULL):
-            # Dialog title
-            ui.label("Manage Analyses").classes(TEXT_SECTION_HEADING)
+        with self, ui.card().style(STYLE_MANAGE_CARD):
+            ui.label("Manage Analyses").style(STYLE_DIALOG_TITLE)
 
             # Check if there are analyses to display
             if not self.analysis_contexts:
@@ -77,21 +77,22 @@ class ManageAnalysisDialog(ui.dialog):
                         "rowSelection": {"mode": "multiRow"},
                     },
                     theme="quartz",
-                ).classes(WIDTH_FULL_H_96)
+                ).style(STYLE_ANALYSIS_LIST)
 
-            # Action buttons
-            with ui.row().classes(ROW_ACTIONS_MT_4):
+            with ui.row().classes(ROW_END):
                 ui.button(
                     "Close",
                     on_click=self._handle_close,
-                    color="cancel",
-                ).props(gui_props.outline)
+                    color="dark",
+                ).props(
+                    gui_props.outline
+                ).style(STYLE_ACCENT_BUTTON)
 
                 ui.button(
                     "Delete Selected",
                     on_click=self._handle_delete,
                     color="negative",
-                )
+                ).style(STYLE_ACCENT_BUTTON)
 
     async def _handle_delete(self) -> None:
         """Handle delete button click — confirm then delete all selected analyses."""

@@ -24,7 +24,7 @@ async def test_import_page_prompts_for_a_file(user: User, ui_app: App) -> None:
     open_app(ui_app)
     await user.open("/import_dataset")
 
-    await user.should_see("Choose a dataset file.")
+    await user.should_see("Choose a Dataset File")
     await user.should_see("Browse Files")
 
 
@@ -40,7 +40,7 @@ async def test_leaving_import_after_a_file_asks_for_confirmation(
     await user.should_see("Leave anyway?", retries=20)
 
     click_button(user, "Stay")
-    await user.should_see("Choose a dataset file.")
+    await user.should_see("Choose a Dataset File")
 
 
 async def test_confirming_leave_returns_home(user: User, ui_app: App) -> None:
@@ -53,7 +53,7 @@ async def test_confirming_leave_returns_home(user: User, ui_app: App) -> None:
     await user.should_see("Leave anyway?", retries=20)
     click_button(user, "Leave")
 
-    await user.should_see("Projects", retries=20)
+    await user.should_see("Your Projects", retries=20)
 
 
 async def test_preview_offers_fix_and_proceed(user: User, ui_app: App) -> None:
@@ -61,8 +61,8 @@ async def test_preview_offers_fix_and_proceed(user: User, ui_app: App) -> None:
     attach_csv(session)
     await user.open("/preview_dataset")
 
-    await user.should_see("Looks good, let's proceed", retries=20)
-    user.find("There's something wrong").click()
+    await user.should_see("Proceed", retries=20)
+    user.find("There's Something Wrong").click()
     await user.should_see("Column separator:")
     user.find("Cancel").click()
     await user.should_see("Data Preview (first 5 rows)")
@@ -74,9 +74,9 @@ async def test_preview_proceed_creates_the_project(user: User, ui_app: App) -> N
     attach_csv(session)
     await user.open("/preview_dataset")
 
-    user.find("Looks good, let's proceed").click()
+    user.find("Proceed").click()
 
-    await user.should_see("Hashtag analysis", retries=30)
+    await user.should_see("Hashtag Test", retries=30)
     assert ui_app.list_projects()[0].display_name == "Imported project"
     assert session.current_project is not None
 
@@ -118,7 +118,7 @@ async def test_leaving_import_with_nothing_chosen_goes_home(
 
     click_icon(user, "home")
 
-    await user.should_see("Projects", retries=20)
+    await user.should_see("Your Projects", retries=20)
 
 
 async def test_leaving_import_of_a_stored_project_goes_home(
@@ -133,7 +133,7 @@ async def test_leaving_import_of_a_stored_project_goes_home(
 
     click_icon(user, "home")
 
-    await user.should_see("Projects", retries=20)
+    await user.should_see("Your Projects", retries=20)
 
 
 async def test_leaving_a_fresh_project_on_import_asks_for_confirmation(

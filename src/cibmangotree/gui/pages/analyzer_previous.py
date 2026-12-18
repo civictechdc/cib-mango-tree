@@ -9,11 +9,13 @@ from cibmangotree.gui.components.manage_analyses import ManageAnalysisDialog
 from cibmangotree.gui.routes import gui_routes
 from cibmangotree.gui.session import GuiSession
 from cibmangotree.gui.theme import (
-    ROW_GAP_4,
+    ROW_END,
+    STYLE_ACCENT_BUTTON,
+    STYLE_ANALYSIS_LIST,
     STYLE_CONTENT_NARROW,
-    TEXT_LG,
+    STYLE_FORK_PROMPT,
     TEXT_MUTED,
-    WIDTH_FULL_H_64,
+    gui_props,
 )
 
 
@@ -60,12 +62,7 @@ class SelectPreviousAnalyzerPage(GuiPage):
 
         # Main content - centered
         with self.centered_content(style=STYLE_CONTENT_NARROW):
-            ui.label("Review a Previous Analysis").classes(TEXT_LG)
-
-            if self.analysis_contexts:
-                self._render_previous_analyses_grid()
-            else:
-                ui.label("No previous tests have been found.").classes(TEXT_MUTED)
+            ui.label("Review a Previous Analysis").style(STYLE_FORK_PROMPT)
 
             async def _on_proceed():
                 """Handle proceed button click."""
@@ -147,19 +144,22 @@ class SelectPreviousAnalyzerPage(GuiPage):
                 label = "analysis" if count == 1 else "analyses"
                 self.notify_success(f"Deleted {count} {label}.")
 
-            with ui.row().classes(ROW_GAP_4):
+            with ui.row().classes(ROW_END):
                 ui.button(
                     "Manage Analyses",
-                    icon="settings",
-                    color="secondary",
+                    color="dark",
                     on_click=_on_manage_analyses,
-                )
+                ).props(gui_props.outline).style(STYLE_ACCENT_BUTTON)
                 ui.button(
                     "Proceed",
-                    icon="arrow_forward",
-                    color="primary",
+                    color="accent",
                     on_click=_on_proceed,
-                )
+                ).style(STYLE_ACCENT_BUTTON)
+
+            if self.analysis_contexts:
+                self._render_previous_analyses_grid()
+            else:
+                ui.label("No previous tests have been found.").classes(TEXT_MUTED)
 
     def _render_previous_analyses_grid(self) -> None:
         """Render grid of previous analyses."""
@@ -187,4 +187,4 @@ class SelectPreviousAnalyzerPage(GuiPage):
                 "rowSelection": {"mode": "singleRow"},
             },
             theme="quartz",
-        ).classes(WIDTH_FULL_H_64)
+        ).style(STYLE_ANALYSIS_LIST)

@@ -7,6 +7,9 @@ the primary analyzer. Compare users opens a separate screen.
 
 from __future__ import annotations
 
+from dataclasses import dataclass
+from pathlib import Path
+
 import polars as pl
 from nicegui import ui
 from nicegui.events import GenericEventArguments
@@ -44,10 +47,49 @@ from cibmangotree.gui.theme import (
     TEXT_CAPTION_MUTED,
     TEXT_H5,
     TEXT_MUTED,
+    CSS_MAP_SELECT,
+    CSS_TIME_LAYOUT,
+    MAP_SELECT,
+    STYLE_TIME_BODY,
+    STYLE_TIME_CHART,
+    STYLE_TIME_CHECK,
+    STYLE_TIME_CHIP_LABEL,
+    STYLE_TIME_CHIP_LABEL_OFF,
+    STYLE_TIME_CHIP_OFF,
+    STYLE_TIME_CHIP_ON,
+    STYLE_TIME_CHIPS,
+    STYLE_TIME_EYEBROW,
+    STYLE_TIME_FILTER_CARD,
+    STYLE_TIME_FILTERS,
+    STYLE_TIME_INTRO,
+    STYLE_TIME_KEY,
+    STYLE_TIME_KEY_DOT,
+    STYLE_TIME_KEY_ITEM,
+    STYLE_TIME_KEY_LABEL,
+    STYLE_TIME_KEY_LINE,
+    STYLE_TIME_LABEL,
+    STYLE_TIME_NEXT,
+    STYLE_TIME_PAIR,
+    STYLE_TIME_PAIR_ACTIONS,
+    STYLE_TIME_PAIR_CHOSEN,
+    STYLE_TIME_PAIR_EMPTY,
+    STYLE_TIME_PLOT,
+    STYLE_TIME_ROW,
+    STYLE_TIME_RULE,
+    STYLE_TIME_SELECT,
+    STYLE_TIME_SIDEBAR,
+    STYLE_TIME_SLIDER,
+    STYLE_TIME_SLIDER_ROW,
+    STYLE_TIME_SLIDER_VALUE,
+    STYLE_TIME_SPACER,
+    STYLE_TIME_TITLE,
     TEXT_NEGATIVE,
-    WIDTH_FULL,
+    TIME_CHART,
+    TIME_PAIR_SELECT,
+    TIME_PLOT,
+    TIME_SIDEBAR,
     gui_props,
-    style_legend_swatch,
+    style_time_line,
 )
 
 from ..base_dashboard import BaseDashboardPage
@@ -71,6 +113,20 @@ from .chart_utils import (
     with_roam,
     zoom_to_slider,
 )
+
+_CHECK_SVG = (
+    Path(__file__).resolve().parents[2] / "icons" / "phrase_check.svg"
+).read_text()
+
+
+@dataclass
+class _GroupChip:
+    color: str
+    on: bool = True
+    row: ui.element | None = None
+    icon: ui.element | None = None
+    line: ui.element | None = None
+    label: ui.element | None = None
 
 
 class TimeCoordinationDashboardPage(BaseDashboardPage):
@@ -121,69 +177,133 @@ class TimeCoordinationDashboardPage(BaseDashboardPage):
         self._graph = remember_top_edges(graph_from_edges_df(edges))
 
         method_name = METHOD_LABELS.get(self._method_id, "Time Coordination")
-        ui.label(f"{method_name} — Explore network").classes(TEXT_H5)
-        ui.label(
-            "Select a linked pair from the list or by clicking a line between two nodes, "
-            "then compare their overlapping posts."
-        ).classes(TEXT_MUTED)
 
         n_edges = max(self._graph.number_of_edges(), 1)
         slider_max = min(EXPLORE_MAX_PAIRS, n_edges)
         slider_value = min(20, n_edges)
 
-        with ui.row().classes(ROW_EXPLORE):
-            with ui.column().classes(COL_GAP_3).style(STYLE_EXPLORE_SIDEBAR):
-                self._edge_select = ui.select(
-                    options={},
-                    label="Select a pair of users",
-                    with_input=True,
-                ).classes(WIDTH_FULL)
-                self._edge_select.on_value_change(
-                    lambda e: self._on_edge_selected_from_list(e.value)
-                )
-
-                self._selection_label = ui.label("Users Selected: —").classes(
-                    TEXT_BODY_MUTED
-                )
-                self._inspect_button = ui.button(
-                    "Compare users", on_click=self._show_compare
-                ).props(gui_props.unelevated)
-                self._inspect_button.disable()
-
-            with ui.column().classes(COL_GAP_2).style(STYLE_EXPLORE_MAIN):
-                self._slider = (
-                    ui.slider(min=1, max=slider_max, value=slider_value)
-                    .classes(WIDTH_FULL)
-                    .on(
-                        "update:model-value",
-                        lambda e: self._on_slider(int(e.args)),
-                        throttle=0.4,
-                        leading_events=False,
+        ui.add_css(CSS_MAP_SELECT)
+        ui.add_css(CSS_TIME_LAYOUT)
+        with ui.row().style(STYLE_TIME_ROW):
+            with ui.column().classes(TIME_CHART).style(STYLE_TIME_CHART):
+                with ui.column().style(STYLE_TIME_INTRO):
+                    ui.label(f"{method_name.upper()} ANALYSIS RESULTS").style(
+                        STYLE_TIME_EYEBROW
                     )
-                )
-                ui.label("Filter by group size.").classes(TEXT_CAPTION_MUTED)
-                self._group_checks = {}
-                with ui.row().classes(ROW_LEGEND):
-                    for key, color, label in EDGE_COLOR_LEGEND:
-                        with ui.row().classes(ROW_CENTERED_GAP):
-                            cb = ui.checkbox(
-                                value=True,
-                                on_change=lambda _e: self._apply_visibility(),
-                            ).props(gui_props.dense)
-                            ui.element("div").style(style_legend_swatch(color))
-                            ui.label(label).classes(TEXT_CAPTION_MUTED)
-                            self._group_checks[key] = cb
+                    ui.label("Users with Similarly Timed Posts").style(STYLE_TIME_TITLE)
+                    ui.label(
+                        "Click a line in the graph to select a pair of users, "
+                        "or choose a pair from the list. "
+                        "You'll compare their posting activity in the next step."
+                    ).style(STYLE_TIME_BODY)
+                ui.element("div").style(STYLE_TIME_RULE)
+                self._chart_slot = ui.column().classes(TIME_PLOT).style(STYLE_TIME_PLOT)
+                ui.element("div").style(STYLE_TIME_RULE)
+                with ui.row().style(STYLE_TIME_KEY):
+                    with ui.row().style(STYLE_TIME_KEY_ITEM):
+                        ui.element("div").style(STYLE_TIME_KEY_DOT)
+                        ui.label("User account").style(STYLE_TIME_KEY_LABEL)
+                    with ui.row().style(STYLE_TIME_KEY_ITEM):
+                        ui.element("div").style(STYLE_TIME_KEY_LINE)
+                        ui.label(
+                            "Link between accounts with similarly timed posts"
+                        ).style(STYLE_TIME_KEY_LABEL)
 
-                self._chart_slot = ui.column().classes(WIDTH_FULL)
+            with ui.column().classes(TIME_SIDEBAR).style(STYLE_TIME_SIDEBAR):
+                with ui.column().style(STYLE_TIME_FILTERS):
+                    with ui.column().style(STYLE_TIME_FILTER_CARD):
+                        ui.label("Display top linked pairs").style(STYLE_TIME_LABEL)
+                        with ui.row().style(STYLE_TIME_SLIDER_ROW):
+                            self._slider = (
+                                ui.slider(min=1, max=slider_max, value=slider_value)
+                                .style(STYLE_TIME_SLIDER)
+                                .on(
+                                    "update:model-value",
+                                    lambda e: self._on_slider(int(e.args)),
+                                    throttle=0.4,
+                                    leading_events=False,
+                                )
+                            )
+                            self._slider_value = ui.label(str(slider_value)).style(
+                                STYLE_TIME_SLIDER_VALUE
+                            )
+                        ui.element("div").style(STYLE_TIME_SPACER)
+                        ui.label("Group size").style(STYLE_TIME_LABEL)
+                        self._group_checks = {}
+                        with ui.column().style(STYLE_TIME_CHIPS):
+                            for key, color, label in EDGE_COLOR_LEGEND:
+                                self._add_group_chip(key, color, label)
+
+                with ui.column().style(STYLE_TIME_PAIR):
+                    ui.label("Selected Pair").style(STYLE_TIME_LABEL)
+                    self._selection_label = ui.label("No pair selected yet").style(
+                        STYLE_TIME_PAIR_EMPTY
+                    )
+                    self._edge_select = (
+                        ui.select(
+                            options={},
+                            label="Choose a pair",
+                            with_input=True,
+                        )
+                        .props(gui_props.map_select)
+                        .classes(MAP_SELECT)
+                        .classes(TIME_PAIR_SELECT)
+                        .style(STYLE_TIME_SELECT)
+                    )
+                    self._edge_select.on_value_change(
+                        lambda e: self._on_edge_selected_from_list(e.value)
+                    )
+                    with ui.row().style(STYLE_TIME_PAIR_ACTIONS):
+                        self._inspect_button = (
+                            ui.button(
+                                "Next", color="primary", on_click=self._show_compare
+                            )
+                            .props(gui_props.unelevated)
+                            .props(gui_props.no_caps)
+                            .style(STYLE_TIME_NEXT)
+                        )
+                        self._inspect_button.disable()
 
         self._refresh_chart(int(self._slider.value))
 
     def _visible_edge_groups(self) -> set[str]:
         if not self._group_checks:
             return set(ALL_EDGE_GROUPS)
-        return {
-            key for key, cb in self._group_checks.items() if getattr(cb, "value", True)
-        }
+        return {key for key, chip in self._group_checks.items() if chip.on}
+
+    def _add_group_chip(self, key: str, color: str, label: str) -> None:
+        chip = _GroupChip(color=color)
+        with (
+            ui.row()
+            .style(STYLE_TIME_CHIP_ON)
+            .on("click", lambda _event, selected=key: self._toggle_group(selected))
+        ) as row:
+            chip.row = row
+            with ui.element("div").style(STYLE_TIME_CHECK):
+                chip.icon = ui.html(_CHECK_SVG, sanitize=False)
+            chip.line = ui.element("div").style(style_time_line(color, dim=False))
+            chip.label = ui.label(label).style(STYLE_TIME_CHIP_LABEL)
+        self._group_checks[key] = chip
+
+    def _toggle_group(self, key: str) -> None:
+        chip = self._group_checks[key]
+        chip.on = not chip.on
+        chip.row.style(STYLE_TIME_CHIP_ON if chip.on else STYLE_TIME_CHIP_OFF)
+        if chip.icon is not None:
+            chip.icon.set_visibility(chip.on)
+        if chip.line is not None:
+            chip.line.style(style_time_line(chip.color, dim=not chip.on))
+        if chip.label is not None:
+            chip.label.style(
+                STYLE_TIME_CHIP_LABEL if chip.on else STYLE_TIME_CHIP_LABEL_OFF
+            )
+        self._apply_visibility()
+
+    def _set_pair_label(self, text: str, *, empty: bool) -> None:
+        self._selection_label.set_text(text)
+        self._selection_label.style(
+            STYLE_TIME_PAIR_EMPTY if empty else STYLE_TIME_PAIR_CHOSEN
+        )
 
     def _apply_visibility(self) -> None:
         if self._chart is None or self._full_series is None:
@@ -195,6 +315,7 @@ class TimeCoordinationDashboardPage(BaseDashboardPage):
         self._chart.update()
 
     def _on_slider(self, num_top: int) -> None:
+        self._slider_value.set_text(str(num_top))
         self._refresh_chart(num_top)
 
     def _refresh_chart(self, num_top: int) -> None:
@@ -203,12 +324,13 @@ class TimeCoordinationDashboardPage(BaseDashboardPage):
         self._cut_graph = cut_graph_by_weight(self._graph, num_top)
         series = plot_subgraph_echart(self._cut_graph, roam=ROAM_BY_TOOL[self._tool])
         self._full_series = series
-        options = {f"{u}\t{v}": f"{u}  ↔  {v}" for u, v in self._cut_graph.edges()}
+        options = {f"{u}\t{v}": f"{u} ↔ {v}" for u, v in self._cut_graph.edges()}
         self._edge_select.set_options(options)
         self._edge_select.set_value(None)
+        self._edge_select.set_label("Choose a pair")
         self._selected["user0"] = None
         self._selected["user1"] = None
-        self._selection_label.set_text("Users Selected: —")
+        self._set_pair_label("No pair selected yet", empty=True)
         self._inspect_button.disable()
         if options:
             self._edge_select.enable()
@@ -253,6 +375,9 @@ class TimeCoordinationDashboardPage(BaseDashboardPage):
                         )
                     )
                     ui.icon("zoom_out")
+                .classes(TIME_PLOT)
+                .style(STYLE_TIME_PLOT)
+            )
             # NiceGUI ECharts events are namespaced as chart:* (not bare "click").
             self._chart.on(
                 "chart:click",
@@ -323,17 +448,19 @@ class TimeCoordinationDashboardPage(BaseDashboardPage):
         self._selected["user0"] = user0
         self._selected["user1"] = user1
         self._sync_edge_select_value(user0, user1)
-        self._selection_label.set_text(f"Users Selected: {user0} and {user1}")
+        self._set_pair_label(f"{user0} and {user1}", empty=False)
         self._inspect_button.enable()
 
     def _on_edge_selected_from_list(self, value) -> None:
         if not value or "\t" not in str(value):
+            self._edge_select.set_label("Choose a pair")
             return
+        self._edge_select.set_label(None)
         user0, user1 = str(value).split("\t", 1)
         if (self._selected["user0"] == user0 and self._selected["user1"] == user1) or (
             self._selected["user0"] == user1 and self._selected["user1"] == user0
         ):
-            self._selection_label.set_text(f"Users Selected: {user0} and {user1}")
+            self._set_pair_label(f"{user0} and {user1}", empty=False)
             self._inspect_button.enable()
             return
         self._select_user_pair(user0, user1)

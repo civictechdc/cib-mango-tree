@@ -30,22 +30,16 @@ SECONDARY_COL_HASHTAG_PERC = "hashtag_perc"
 interface = AnalyzerInterface(
     id="hashtags",
     version="0.1.0",
-    name="Hashtag analysis",
-    short_description="Computes the concentration of hashtag usage over time.",
+    name="Hashtag Test",
+    short_description="Looks for hashtags used across posts",
     long_description="""
-Analysis of hashtags measures the extent of online coordination among social media users
-by looking at how the usage of hashtags in messages changes over time. Specificaly,
-it measures whether certain hashtags are being used more frequently than others (i.e. trending).
+COUNTS
+- How many accounts used it
+- Number of times each hashtag appears
 
-The intuition behind the analysis is that the users on social media, if coordinated by
-an event, will converge on using a few hasthags more frequently than others
-(e.g. #worldcup at the time when a soccer world cup starts). The (in)equality in
-the distritution of hasthags can be taken as evidence of coordination and is quantified
-using the Gini coefficient (see: https://ourworldindata.org/what-is-the-gini-coefficient).
-
-The results of this test can be used in confirmatory analyses to measure
-the extent of coordination in large datasets collected from social media platforms around
-specific events/timepoints that are hypothesized to have been coordinated.
+LANGUAGES
+- Any language
+- Different capitalizations of the same hashtag stay separate
   """,
     input=AnalyzerInput(
         columns=[

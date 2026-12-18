@@ -3,7 +3,21 @@
 For page structure, `GuiPage`, routes, and adding screens, see
 [GUI development](./gui-development.md).
 
-**Set every GUI presentation value in `src/cibmangotree/gui/theme.py`.**
+**GUI style comes from the Figma library mapped in
+[`ux/figma-map.md`](../../../ux/figma-map.md).**
+`src/cibmangotree/gui/theme.py` holds the constants pages import. The app does
+not load files under `ux/`. The figma-colors skill updates `GuiColors` hexes
+only. Every other constant in `theme.py` is written by hand. Update mapped
+hexes through the MCP server named **`figma`**
+(`https://mcp.figma.com/mcp`). If `figma` is not connected, that sync cannot
+see the current hexes. How it runs is in
+[Figma color sync](./figma-colors.md).
+
+!!! warning "Project Figma account"
+
+    Sign in as **cibmt_designer1** (`cibmangotree@gmail.com`), on the **Full**
+    seat of the **CIB-MangoTree** Professional team. A View seat allows 20
+    reads a month and will stop the sync.
 
 Pages, components, and dashboards must not invent class strings, CSS snippets,
 Quasar `.props()` literals, or brand hexes locally. Define (or reuse) a named
@@ -25,7 +39,9 @@ ui.button("Save", color="primary").classes(WIDTH_FULL_MB_4)
 ui.label("Hint").style(STYLE_CENTERED)
 ```
 
-If the value you need is missing, **add it to `theme.py` first**, then use it.
+If the value you need is missing, **add the Figma variable to the map in
+[`ux/figma-map.md`](../../../ux/figma-map.md)**, then add a matching constant in
+`theme.py`, then use it.
 
 Do not “just this once” inline a Tailwind class, Quasar prop, or hex in a GUI
 module.
@@ -40,8 +56,14 @@ Quasar’s default slots with our `gui_colors` hexes (and to register custom
 names like `cancel` / `brand-progress`). After that:
 
 ```python
-ui.button("Save", color="primary")  # looks up the slot → brand paint + light text
+ui.button("Save", color="primary")  # slot → brand paint; primary and secondary use light text
 ```
+
+Filled `accent` and `warning` buttons, and warning toasts, use `color_text_default`.
+Quasar paints those labels white with `!important` in a layer that beats a normal
+style. The override is `CSS_ACCENT_BUTTON_LABEL` in `@layer theme`, loaded by
+`ui.add_css` in `GuiPage._apply_page_chrome`. Keep both. `primary` and
+`secondary` keep light text.
 
 **Footgun:** passing a hex (or `gui_colors.brand_primary`) to `color=` sets the
 background only. Quasar does not treat that as a named slot, so labels/icons
@@ -72,7 +94,7 @@ components do not inline them.
 | ----------------------------------------- | ------------------------ | ------------------------------------------------- |
 | Widget chrome / Quasar props              | Theme `gui_props`        | `.props(gui_props.flat)`, `.props(gui_props.outline)`     |
 | Quasar `color=` on buttons/icons/notifies | Slot name strings        | `color="primary"`, `color="negative"`, `color="cancel"` |
-| Charts / raw CSS hex                      | Theme `gui_colors`       | `gui_colors.brand_progress`, `gui_colors.chart_highlight` |
+| Charts / raw CSS hex                      | `theme.py` `gui_colors`      | `gui_colors.brand_progress`, `gui_colors.chart_highlight` |
 | Heading/body typography roles             | Quasar classes via theme | `TEXT_HEADING` → `text-h6`                        |
 | Layout, spacing, sizing, borders, shadows | Tailwind via theme       | `CARD_CONTENT`, `ROW_ACTIONS`                     |
 | Font size and weight                      | Tailwind via theme       | `TEXT_SM`, `TEXT_BOLD`, `TEXT_WEIGHT_MEDIUM`      |
@@ -83,17 +105,22 @@ colors.
 
 ## Shared constants
 
-`theme.py` is the single authority for GUI styling:
+Style values come from the Figma library mapped in
+[`ux/figma-map.md`](../../../ux/figma-map.md).
+`theme.py` is where GUI modules import them:
 
-- Prefer an existing constant.
-- If none fits, **add** a role-based constant in `theme.py`, then import it.
+- Prefer an existing constant that already matches the map.
+- If none fits, **add a row to [`ux/figma-map.md`](../../../ux/figma-map.md)**, then add
+  a role-based constant in `theme.py`, then import it.
 - Do not leave class strings, CSS snippets, Quasar `.props()` string literals,
   or brand hex literals in GUI modules.
 - Unique layouts still get a theme constant; uniqueness is not a reason for a
   local literal.
 
-Hex palette values live on `GuiColors` (`gui_colors`) and are registered onto
-Quasar slots in `_setup_colors` (see **Quasar color slots** above).
+Hex palette values in `GuiColors` (`gui_colors`) match the Figma map in
+[`ux/figma-map.md`](../../../ux/figma-map.md).
+`_setup_colors` registers them onto Quasar slots (see **Quasar color slots**
+above).
 
 Use names that describe the role: `gui_colors.*`, `CARD_*`, `ROW_*`, `COL_*`,
 `TEXT_*`, `ICON_*`, and `STYLE_*`. Class constants go to `.classes()`; `STYLE_*`

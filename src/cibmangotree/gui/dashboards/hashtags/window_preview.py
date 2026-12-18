@@ -136,6 +136,7 @@ def plot_activity_echart(bins: pl.DataFrame, edges: WindowEdges) -> dict:
         "markLine": {
             "symbol": "none",
             "silent": True,
+            "label": {"show": False},
             "lineStyle": {"color": gui_colors.brand_cancel, "type": "dashed"},
             "data": line_data,
         },

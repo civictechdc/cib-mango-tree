@@ -41,20 +41,16 @@ METHOD_OPTIONS = [
 interface = AnalyzerInterface(
     id="time_coordination",
     version="0.1.0",
-    name="Time Coordination",
+    name="Time Coordination Test",
     short_description="User networks from posting-time overlap",
     long_description="""
-Time coordination builds a network of users whose posting times overlap. That can
-suggest coordinated activity without looking at message text.
+COUNTS
+- Users whose posting times overlap
+- Accounts below the minimum post count are left out
 
-**Methods** (choose one on the parameters step):
-
-- **Sliding Window** — fixed windows that slide across the timeline
-- **Action Driven Overlapping Window (ADO)** — windows anchored on each post
-- **Time Overlap** *(default)* — compares binned activity patterns; usually best on larger datasets
-
-Window length is window size × time step (in seconds). For Time Overlap,
-accounts below the minimum post count are left out of the graph.
+LANGUAGES
+- Does not look at message text
+- Sliding window, action-driven windows, and time overlap
 """,
     input=AnalyzerInput(
         columns=[

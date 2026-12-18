@@ -1,4 +1,4 @@
-# Example Analyzer Implementation
+# Example Test
 
 Teaching sample for the analyzer recipe. It counts **characters** (not words) in a text column, then a secondary analyzer adds an `is_long` flag for export.
 

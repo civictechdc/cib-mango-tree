@@ -18,11 +18,11 @@ from cibmangotree.gui.theme import (
     COL_STEP_BODY,
     ROW_GAP_MT_4,
     ROW_INLINE,
+    STYLE_ACCENT_BUTTON,
     STYLE_CENTERED,
     STYLE_CLEAR,
     STYLE_PROGRESS_DIALOG,
     STYLE_STATUS_ACCENT,
-    TEXT_BASE,
     TEXT_DIALOG_HEADER,
     TEXT_ERROR_SM,
     TEXT_MUTED,
@@ -48,7 +48,7 @@ class RunAnalysisStep:
 
     @ui.refreshable_method
     def render(self) -> None:
-        """Render the run analysis button and summary."""
+        """Render the configuration summary."""
         analyzer = self.session.selected_analyzer
         column_mapping = self.session.column_mapping
         params = self.session.analysis_params
@@ -75,13 +75,6 @@ class RunAnalysisStep:
                     ui.label(
                         f"Parameters: {len(params) if params else 0} configured"
                     ).classes(TEXT_SM)
-
-            ui.button(
-                "Run Analysis",
-                icon="play_arrow",
-                color="primary",
-                on_click=self._start_analysis,
-            ).classes(TEXT_BASE)
 
     def is_valid(self) -> bool:
         """Check if all prerequisites are configured."""
@@ -165,12 +158,12 @@ class RunAnalysisStep:
                 success_btn = ui.button(
                     "Continue",
                     icon="arrow_forward",
-                    color="primary",
+                    color="accent",
                     on_click=lambda: (
                         dialog.close(),
                         self.page.navigate_to(gui_routes.post_analysis),
                     ),
-                )
+                ).style(STYLE_ACCENT_BUTTON)
                 success_btn.set_visibility(False)
 
         analysis_complete = False

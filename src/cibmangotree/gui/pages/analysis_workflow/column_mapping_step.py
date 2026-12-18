@@ -7,21 +7,23 @@ from cibmangotree.analyzer_interface import (
 )
 from cibmangotree.gui.session import GuiSession
 from cibmangotree.gui.theme import (
-    CARD_MAPPING,
     COL_FULL,
     COL_STEP_BODY,
-    ICON_INFO,
-    ROW_CENTERED_GAP,
-    ROW_WRAP_CENTER,
-    STYLE_CARD_FLEX_MIN,
+    CSS_MAP_SELECT,
+    MAP_SELECT,
     STYLE_CENTERED,
-    TEXT_BOLD,
+    STYLE_MAP_CELL,
+    STYLE_MAP_HEAD,
+    STYLE_MAP_HEADER,
+    STYLE_MAP_LABEL,
+    STYLE_MAP_ROW,
+    STYLE_MAP_SCROLL,
+    STYLE_MAP_SELECT,
+    STYLE_MAP_TABLE,
+    STYLE_PREVIEW_BODY,
+    STYLE_STEP_TITLE,
     TEXT_MUTED,
-    TEXT_MUTED_SM,
     TEXT_SM_NEGATIVE,
-    TEXT_STEP_TITLE,
-    WIDTH_FULL_H_64,
-    WIDTH_FULL_MT_2,
     gui_props,
 )
 
@@ -53,26 +55,27 @@ class ColumnMappingStep:
 
         draft_column_mapping = column_automap(user_columns, input_columns)
 
+        ui.add_css(CSS_MAP_SELECT)
         with ui.column().classes(COL_STEP_BODY).style(STYLE_CENTERED):
-            ui.label("Map Your Data Columns").classes(TEXT_STEP_TITLE)
+            ui.label("Map Your Data Columns to the Labels").style(STYLE_STEP_TITLE)
+            ui.label(
+                "For each label, choose the column from your file that matches it."
+            ).style(STYLE_PREVIEW_BODY)
 
-            with ui.row().classes(ROW_WRAP_CENTER):
-                for input_col in input_columns:
-                    self._build_column_card(
-                        input_col, user_columns, draft_column_mapping
-                    )
+            with ui.element("div").style(STYLE_MAP_SCROLL):
+                with ui.element("div").style(STYLE_MAP_TABLE):
+                    with ui.row().style(STYLE_MAP_HEADER):
+                        for input_col in input_columns:
+                            self._build_column_head(
+                                input_col, user_columns, draft_column_mapping
+                            )
+                    self.preview_container = ui.column().classes(COL_FULL)
+                    self._update_preview()
 
-            self.preview_container = ui.column().classes(COL_FULL)
-            self._update_preview()
-
-    def _build_column_card(self, input_col, user_columns, draft_column_mapping) -> None:
-        """Build a single column mapping card."""
-        with ui.card().classes(CARD_MAPPING).style(STYLE_CARD_FLEX_MIN):
-            with ui.row().classes(ROW_CENTERED_GAP):
-                ui.label(input_col.human_readable_name_or_fallback()).classes(TEXT_BOLD)
-                if input_col.description:
-                    with ui.icon("info").classes(ICON_INFO):
-                        ui.tooltip(input_col.description)
+    def _build_column_head(self, input_col, user_columns, draft_column_mapping) -> None:
+        """Build one mapped column: label, then the file-column menu."""
+        with ui.column().style(STYLE_MAP_HEAD):
+            ui.label(input_col.human_readable_name_or_fallback()).style(STYLE_MAP_LABEL)
 
             compatible_columns = [
                 user_col
@@ -117,8 +120,9 @@ class ColumnMappingStep:
                     value=default_value,
                     on_change=on_mapping_change,
                 )
-                .classes(WIDTH_FULL_MT_2)
-                .props(gui_props.use_chips)
+                .props(gui_props.map_select)
+                .classes(MAP_SELECT)
+                .style(STYLE_MAP_SELECT)
             )
 
             self.column_dropdowns[input_col.name] = (dropdown, dropdown_options)
@@ -162,22 +166,12 @@ class ColumnMappingStep:
         self.preview_container.clear()
         with self.preview_container:
             preview_df = self._build_preview_df()
-            preview_title = (
-                "Data Preview (first 5 rows)"
-                if len(preview_df) > 5
-                else "Data Preview (all rows)"
-            )
-            ui.label(preview_title).classes(TEXT_MUTED_SM)
-
-            grid = ui.aggrid.from_polars(
-                preview_df,
-                theme="quartz",
-                auto_size_columns=True,
-            ).classes(WIDTH_FULL_H_64)
-            grid.on(
-                "firstDataRendered",
-                lambda: grid.run_grid_method("sizeColumnsToFit"),
-            )
+            for record in preview_df.iter_rows(named=True):
+                with ui.row().style(STYLE_MAP_ROW):
+                    for column_name in preview_df.columns:
+                        value = record[column_name]
+                        shown = "" if value is None else str(value)
+                        ui.label(shown).style(STYLE_MAP_CELL)
 
     def is_valid(self) -> bool:
         """Check if all required columns are mapped."""

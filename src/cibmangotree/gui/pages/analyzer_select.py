@@ -2,6 +2,7 @@ from cibmangotree.gui.base import GuiPage
 from cibmangotree.gui.components.choice_fork import two_button_choice_fork_content
 from cibmangotree.gui.routes import gui_routes
 from cibmangotree.gui.session import GuiSession
+from cibmangotree.gui.theme import gui_props
 
 
 class SelectAnalyzerForkPage(GuiPage):
@@ -33,12 +34,13 @@ class SelectAnalyzerForkPage(GuiPage):
         with self.centered_content():
             two_button_choice_fork_content(
                 prompt="What do you want to do next?",
-                left_button_label="Start a New Test",
-                left_button_icon="computer",
-                left_button_on_click=self._start_new_test,
-                right_button_label="Review a Previous Test",
-                right_button_on_click=lambda: self.navigate_to(
+                left_button_label="Review a Previous Test",
+                left_button_on_click=lambda: self.navigate_to(
                     gui_routes.select_previous_analyzer
                 ),
-                right_button_icon="refresh",
+                left_button_color="secondary",
+                left_button_props=gui_props.outline,
+                right_button_label="Start a New Test",
+                right_button_on_click=self._start_new_test,
+                right_button_color="accent",
             )

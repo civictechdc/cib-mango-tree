@@ -18,7 +18,7 @@ async def test_start_page_shows_project_actions(user: User, ui_app: App) -> None
     await user.open("/")
 
     await user.should_see("Create New")
-    await user.should_see("Open Project")
+    await user.should_see("Your Projects")
     await user.should_see("Delete")
     assert ui_app.context.storage._data_dir is not None
     assert Path(ui_app.context.storage.user_data_dir).is_dir()
@@ -44,7 +44,7 @@ async def test_create_project_cancel_stays_on_start(user: User, ui_app: App) -> 
     await user.should_see("Create New Project", retries=20)
     click_button(user, "Cancel")
 
-    await user.should_see("Projects")
+    await user.should_see("Your Projects")
     assert session.new_project_name is None
 
 
@@ -57,7 +57,7 @@ async def test_create_project_continues_to_import(user: User, ui_app: App) -> No
     user.find(kind=ui.input).type("Baseline Project")
     click_button(user, "Next")
 
-    await user.should_see("Choose a dataset file.", retries=20)
+    await user.should_see("Choose a Dataset File", retries=20)
     assert session.new_project_name == "Baseline Project"
 
 
@@ -70,10 +70,9 @@ async def test_open_and_delete_do_nothing_without_a_selection(
 
     table = next(iter(user.find(kind=ui.table).elements))
     assert any(row["project_name"] == "Kept project" for row in table.rows)
-    click_button(user, "Open Project")
     click_button(user, "Delete")
 
-    await user.should_see("Projects")
+    await user.should_see("Your Projects")
     assert [item.display_name for item in ui_app.list_projects()] == [
         project.display_name
     ]

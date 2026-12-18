@@ -6,6 +6,9 @@ count, loaded from the ``ngram_stats`` secondary analyzer output. Clicking
 a point filters the data grid to show all occurrences of that n-gram.
 """
 
+from dataclasses import dataclass
+from pathlib import Path
+
 import polars as pl
 from nicegui import run, ui
 
@@ -28,25 +31,65 @@ from cibmangotree.gui.session import GuiSession
 from cibmangotree.gui.theme import (
     COL_DASHBOARD,
     CSS_NGRAMS_GRID,
+    CSS_PHRASE_LAYOUT,
+    CSS_PHRASE_SEARCH,
+    PHRASE_CHART,
+    PHRASE_SEARCH,
+    PHRASE_SIDEBAR,
     ROW_FULL_CENTER,
     ROW_FULL_ITEMS_GAP_4,
     ROW_GAP_4_END,
     ROW_META_MUTED,
     ROW_SPACED,
     STYLE_HEIGHT_400,
-    STYLE_HEIGHT_500,
+    STYLE_LOADING_BOARD,
     STYLE_MAX_WIDTH_800,
+    STYLE_PHRASE_CHART,
+    STYLE_PHRASE_CHECK,
+    STYLE_PHRASE_CHIP,
+    STYLE_PHRASE_CHIP_LABEL,
+    STYLE_PHRASE_CHIPS,
+    STYLE_PHRASE_KEYWORD,
+    STYLE_PHRASE_KEYWORD_LABEL,
+    STYLE_PHRASE_KEYWORD_LINES,
+    STYLE_PHRASE_LENGTHS,
+    STYLE_PHRASE_PLOT,
+    STYLE_PHRASE_ROW,
+    STYLE_PHRASE_SEARCH,
+    STYLE_PHRASE_SIDEBAR,
     TEXT_BODY_MUTED,
     TEXT_BODY_MUTED_MB_2,
     TEXT_HEADING,
     WIDTH_FULL,
-    WIDTH_QUARTER,
     gui_props,
+    style_phrase_dot,
 )
 
 from ..base_dashboard import BaseDashboardPage
 from .data import filter_ngrams_by_text, make_detail_columns, make_summary_columns
-from .plots import SamplingMetadata, plot_scatter_echart, sample_ngram_data
+from .plots import (
+    SamplingMetadata,
+    phrase_length_color,
+    plot_scatter_echart,
+    sample_ngram_data,
+)
+
+PHRASE_BUCKETS = (
+    (1, 3, "1–3 words"),
+    (4, 6, "4–6 words"),
+    (7, 8, "7–8 words"),
+    (9, 10, "9–10 words"),
+)
+_CHECK_SVG = (
+    Path(__file__).resolve().parents[2] / "icons" / "phrase_check.svg"
+).read_text(encoding="utf-8")
+
+
+@dataclass
+class _LengthChip:
+    on: bool = True
+    icon: ui.element | None = None
+
 
 # Number of suggestions to match server-side and send to the browser
 MAX_AUTOCOMPLETE_OPTIONS = 50
@@ -78,6 +121,7 @@ class NgramsDashboardPage(BaseDashboardPage):
 
         self._filter_text: str | None = None
         self._filter_applied: bool = False
+        self._length_checks: dict[tuple[int, int], _LengthChip] = {}
         self._all_ngram_options: list[str] = []
 
         self._df_stats: pl.DataFrame | None = None
@@ -327,8 +371,11 @@ class NgramsDashboardPage(BaseDashboardPage):
 
     def _handle_filter_change(self, e) -> None:
         self._filter_text = e.value if e.value else None
-        self._filter_applied = False
         self._refresh_autocomplete()
+        if not self._filter_text:
+            self._handle_clear()
+            return
+        self._filter_applied = False
         self._update_info_label()
 
     def _refresh_autocomplete(self) -> None:
@@ -456,8 +503,7 @@ class NgramsDashboardPage(BaseDashboardPage):
             or self._chart_loading is None
         ):
             return
-        self._chart.options.update(option)
-        self._chart.update()
+        self._publish_chart(option)
         self._show_content(self._chart_loading, self._chart_content)
 
         self._update_sampling_info_label()
@@ -531,8 +577,7 @@ class NgramsDashboardPage(BaseDashboardPage):
         )
 
         if self._chart is not None:
-            self._chart.options.update(option)
-            self._chart.update()
+            self._publish_chart(option)
         self._update_sampling_info_label()
 
     def _update_chart_with_filter(self) -> None:
@@ -547,35 +592,108 @@ class NgramsDashboardPage(BaseDashboardPage):
             return
 
         option = plot_scatter_echart(df_filtered, enable_large_mode=False)
+        self._publish_chart(option)
+
+    def _publish_chart(self, option: dict) -> None:
+        if self._chart is None:
+            return
         self._chart.options.update(option)
+        self._apply_length_visibility()
+
+    def _apply_length_visibility(self, _event=None) -> None:
+        if self._chart is None:
+            return
+        series = self._chart.options.get("series")
+        if not isinstance(series, list):
+            self._chart.update()
+            return
+        hidden: set[int] = set()
+        for (low, high), chip in self._length_checks.items():
+            if not chip.on:
+                hidden.update(range(low, high + 1))
+        for item in series:
+            length = int(str(item.get("name", "0")).split("-", maxsplit=1)[0])
+            visible = length not in hidden
+            item_style = item.setdefault("itemStyle", {})
+            item_style["opacity"] = 0.7 if visible else 0
+            item["symbolSize"] = 11 if visible else 0
         self._chart.update()
+
+    def _toggle_length(self, key: tuple[int, int]) -> None:
+        chip = self._length_checks[key]
+        chip.on = not chip.on
+        if chip.icon is not None:
+            chip.icon.set_visibility(chip.on)
+        self._apply_length_visibility()
+
+    def _add_length_chip(self, low: int, high: int, label: str) -> None:
+        chip = _LengthChip()
+        key = (low, high)
+        with (
+            ui.row()
+            .style(STYLE_PHRASE_CHIP)
+            .on("click", lambda _event, selected=key: self._toggle_length(selected))
+        ):
+            with ui.element("div").style(STYLE_PHRASE_CHECK):
+                chip.icon = ui.html(_CHECK_SVG, sanitize=False)
+            ui.element("div").style(style_phrase_dot(phrase_length_color(low)))
+            ui.label(label).style(STYLE_PHRASE_CHIP_LABEL)
+        self._length_checks[key] = chip
 
     def render_content(self) -> None:
         ui.add_css(CSS_NGRAMS_GRID)
+        ui.add_css(CSS_PHRASE_LAYOUT)
+        ui.add_css(CSS_PHRASE_SEARCH)
         with ui.row().classes(ROW_FULL_CENTER):
             with ui.column().classes(COL_DASHBOARD):
-                with ui.card().classes(WIDTH_FULL):
-                    self._ngram_select = (
-                        ui.input(
-                            autocomplete=[],
-                            label="Search N-gram",
-                            on_change=self._handle_filter_change,
-                        )
-                        .props(gui_props.clearable_off)
-                        .classes(WIDTH_QUARTER)
-                        .on("keydown.enter", self._handle_enter_press)
-                        .on("clear", self._handle_clear)
+                self._chart_loading, self._chart_content = (
+                    self._create_loading_container(
+                        STYLE_LOADING_BOARD,
+                        title="N-gram Results Dashboard",
                     )
-
-                    self._chart_loading, self._chart_content = (
-                        self._create_loading_container(STYLE_HEIGHT_500)
-                    )
-                    with self._chart_content:
-                        self._chart = (
-                            ui.echart({}, on_point_click=self._handle_point_click)
-                            .classes(WIDTH_FULL)
-                            .style(STYLE_HEIGHT_500)
-                        )
+                )
+                with self._chart_content:
+                    with ui.row().style(STYLE_PHRASE_ROW):
+                        with (
+                            ui.column().classes(PHRASE_CHART).style(STYLE_PHRASE_CHART)
+                        ):
+                            self._chart = (
+                                ui.echart({}, on_point_click=self._handle_point_click)
+                                .classes(WIDTH_FULL)
+                                .style(STYLE_PHRASE_PLOT)
+                            )
+                        with (
+                            ui.column()
+                            .classes(PHRASE_SIDEBAR)
+                            .style(STYLE_PHRASE_SIDEBAR)
+                        ):
+                            with ui.column().style(STYLE_PHRASE_LENGTHS):
+                                ui.label("Phrase length").style(
+                                    STYLE_PHRASE_KEYWORD_LABEL
+                                )
+                                with ui.column().style(STYLE_PHRASE_CHIPS):
+                                    for low, high, label in PHRASE_BUCKETS:
+                                        self._add_length_chip(low, high, label)
+                            with ui.column().style(STYLE_PHRASE_KEYWORD):
+                                with ui.column().style(STYLE_PHRASE_KEYWORD_LINES):
+                                    ui.label("Filter repeated phrases").style(
+                                        STYLE_PHRASE_KEYWORD_LABEL
+                                    )
+                                    ui.label("by keyword").style(
+                                        STYLE_PHRASE_KEYWORD_LABEL
+                                    )
+                                self._ngram_select = (
+                                    ui.input(
+                                        autocomplete=[],
+                                        on_change=self._handle_filter_change,
+                                    )
+                                    .props(gui_props.phrase_search)
+                                    .props(gui_props.clearable_off)
+                                    .classes(PHRASE_SEARCH)
+                                    .style(STYLE_PHRASE_SEARCH)
+                                    .on("keydown.enter", self._handle_enter_press)
+                                    .on("clear", self._handle_clear)
+                                )
                 with ui.row().classes(ROW_FULL_ITEMS_GAP_4):
                     self._sampling_label = ui.label("").classes(TEXT_BODY_MUTED)
                     self._show_all_btn = ui.button(

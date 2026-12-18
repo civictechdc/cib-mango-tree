@@ -30,7 +30,7 @@ async def test_configure_without_a_project_returns_home(
     await user.open("/configure_analysis")
 
     await user.should_see("No project selected. Redirecting", retries=20)
-    await user.should_see("Projects", retries=20)
+    await user.should_see("Your Projects", retries=20)
 
 
 async def test_fork_starts_a_new_test(user: User, ui_app: App) -> None:
@@ -43,8 +43,8 @@ async def test_fork_starts_a_new_test(user: User, ui_app: App) -> None:
     await user.should_see("What do you want to do next?")
     user.find("Start a New Test").click()
 
-    await user.should_see("Hashtag analysis", retries=20)
-    await user.should_see("N-gram Analysis")
+    await user.should_see("Hashtag Test", retries=20)
+    await user.should_see("Copypasta Test")
 
 
 async def test_fork_reviews_previous_tests(user: User, ui_app: App) -> None:
@@ -94,8 +94,8 @@ async def test_selecting_an_analyzer_stores_the_choice(user: User, ui_app: App) 
     session.current_project = project
     await user.open("/configure_analysis")
 
-    click_button(user, "Hashtag analysis")
-    await user.should_see("Analysis of hashtags", retries=20)
+    click_button(user, "Hashtag Test")
+    await user.should_see("How many accounts used it", retries=20)
     click_button(user, "Next")
 
     assert session.selected_analyzer is not None
@@ -111,11 +111,11 @@ async def test_post_analysis_opens_the_placeholder_dashboard(
     await user.open("/post_analysis")
 
     await user.should_see("What would you like to do next?")
-    await user.should_see("Open results dashboard")
-    user.find("Open results folder").click()
+    await user.should_see("Open Results Dashboard")
+    user.find("Open Results Folder").click()
     await user.should_see("No analysis to open")
 
-    user.find("Open results dashboard").click()
+    user.find("Open Results Dashboard").click()
     await user.should_see("Dashboard coming soon", retries=20)
 
 
@@ -127,7 +127,8 @@ async def test_ngram_dashboard_search_is_available(user: User, ui_app: App) -> N
     session.selected_analyzer_name = ngrams_interface.name
     await user.open("/dashboard")
 
-    await user.should_see("Search N-gram", retries=20)
+    await user.should_see("Filter repeated phrases", retries=20)
+    await user.should_see("by keyword")
     user.find(kind=ui.input).type("paste")
     await user.should_see("No analysis found in the current session.", retries=20)
 
@@ -143,7 +144,7 @@ async def test_leaving_configuration_with_no_analyzer_goes_home(
 
     click_icon(user, "home")
 
-    await user.should_see("Projects", retries=20)
+    await user.should_see("Your Projects", retries=20)
 
 
 async def test_leaving_after_selecting_an_analyzer_asks_for_confirmation(
@@ -158,8 +159,8 @@ async def test_leaving_after_selecting_an_analyzer_asks_for_confirmation(
     session.current_project = project
     await user.open("/configure_analysis")
 
-    click_button(user, "Hashtag analysis")
-    await user.should_see("Analysis of hashtags", retries=20)
+    click_button(user, "Hashtag Test")
+    await user.should_see("How many accounts used it", retries=20)
     click_button(user, "Next")
     click_icon(user, "home")
 
@@ -167,14 +168,14 @@ async def test_leaving_after_selecting_an_analyzer_asks_for_confirmation(
         "Your analysis has not been saved yet. Leave anyway?", retries=20
     )
     click_button(user, "Stay")
-    await user.should_see("Hashtag analysis", retries=20)
+    await user.should_see("Hashtag Test", retries=20)
 
     click_icon(user, "home")
     await user.should_see(
         "Your analysis has not been saved yet. Leave anyway?", retries=20
     )
     click_button(user, "Leave")
-    await user.should_see("Projects", retries=20)
+    await user.should_see("Your Projects", retries=20)
 
 
 async def test_leaving_an_analysis_loaded_from_storage_goes_home(
@@ -191,7 +192,7 @@ async def test_leaving_an_analysis_loaded_from_storage_goes_home(
 
     click_icon(user, "home")
 
-    await user.should_see("Projects", retries=20)
+    await user.should_see("Your Projects", retries=20)
 
 
 async def test_leaving_a_fresh_configuration_asks_for_confirmation(

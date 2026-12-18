@@ -46,7 +46,7 @@ On macOS this produces `CIBMangoTree.app` (onedir + BUNDLE). On other platforms 
 - `gui/session.py` — `GuiSession` holds all session state (current project, selected file, analyzer, column mapping, analysis params) as a Pydantic model
 - `gui/context.py` — `GUIContext` wraps the `App` instance for GUI use
 - `gui/routes.py` — `GuiRoutes` defines URL paths for every page as a Pydantic model
-- `gui/theme.py` — brand colors, external URLs, and all GUI class/CSS style constants (single styling authority; see [Styling](../../../docs/guides/contributing/styling.md))
+- `gui/theme.py` — constants the GUI imports (colors, URLs, class and CSS strings). Values follow the Figma library mapped in [`ux/figma-map.md`](../../../ux/figma-map.md). See [Styling](../../../docs/guides/contributing/styling.md).
 
 ### Pages (`gui/pages/`)
 

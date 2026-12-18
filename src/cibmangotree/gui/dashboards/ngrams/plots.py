@@ -168,12 +168,6 @@ def plot_scatter_echart(
                     + '<br/><b>Unique accounts:</b> ' + params.value[0];
             }""",
         },
-        "toolbox": {
-            "feature": {
-                "dataZoom": {},
-                "brush": {"type": ["rect", "polygon", "clear"]},
-            },
-        },
         "legend": {"show": False},
         "grid": {"top": 168, "right": 24, "bottom": 72, "left": 64},
         "xAxis": {

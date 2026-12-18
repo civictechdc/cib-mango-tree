@@ -172,6 +172,14 @@ class GuiProps(BaseModel):
     flat_round_dense: str = Field(
         default="flat round dense", description="Ngrams dialog close icon button"
     )
+    carousel_prev: str = Field(
+        default="flat round dense aria-label='Previous tests'",
+        description="Select Test carousel previous arrow button",
+    )
+    carousel_next: str = Field(
+        default="flat round dense aria-label='Next tests'",
+        description="Select Test carousel next arrow button",
+    )
     outline_dense: str = Field(
         default="outline dense", description="Ngrams secondary actions"
     )
@@ -470,17 +478,24 @@ STYLE_STEP_NAV = (
     "gap: 16px; justify-content: flex-end; width: 100%; " "padding: 0 16px 16px;"
 )
 COL_ANALYZER_COPY = "flex-1 gap-1"
+STYLE_ANALYZER_CAROUSEL = "display: flex; align-items: center; gap: 12px; width: 100%;"
+STYLE_CAROUSEL_ARROW = (
+    f"flex: 0 0 auto; height: 120px; color: {gui_colors.brand_primary};"
+)
 STYLE_ANALYZER_ROW = (
-    "display: flex; gap: 24px; justify-content: center; align-items: stretch; "
-    "width: 100%; flex-wrap: wrap;"
+    "display: flex; flex: 1; min-width: 0; gap: 24px; align-items: stretch; "
+    "flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x mandatory; "
+    "scroll-behavior: smooth; padding-bottom: 8px;"
 )
 STYLE_ANALYZER_CARD = (
-    f"width: 380px; max-width: 100%; border: 1px solid {gui_colors.color_outline_default}; "
+    f"flex: 0 0 380px; width: 380px; max-width: 100%; scroll-snap-align: start; "
+    f"border: 1px solid {gui_colors.color_outline_default}; "
     f"border-radius: 8px; background-color: {gui_colors.color_surface_card}; "
     "overflow: hidden; text-align: left; cursor: pointer;"
 )
 STYLE_ANALYZER_CARD_ON = (
-    f"width: 380px; max-width: 100%; border: 2px solid {gui_colors.brand_primary}; "
+    f"flex: 0 0 380px; width: 380px; max-width: 100%; scroll-snap-align: start; "
+    f"border: 2px solid {gui_colors.brand_primary}; "
     f"border-radius: 8px; background-color: {gui_colors.color_surface_card}; "
     "overflow: hidden; text-align: left; cursor: pointer;"
 )

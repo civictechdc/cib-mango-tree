@@ -32,6 +32,21 @@ from cibmangotree.analyzers.time_coordination.time_coordination_base.interface i
 from cibmangotree.gui.routes import gui_routes
 from cibmangotree.gui.session import GuiSession
 from cibmangotree.gui.theme import (
+    CARD_EXPLORE_CHART,
+    COL_EXPLORE_CHART_TOOLS,
+    COL_GAP_2,
+    COL_GAP_3,
+    HEIGHT_EXPLORE_ZOOM_SLIDER,
+    ROW_CENTERED_GAP,
+    ROW_EXPLORE,
+    ROW_LEGEND,
+    STYLE_EXPLORE_CHART,
+    STYLE_EXPLORE_MAIN,
+    STYLE_EXPLORE_SIDEBAR,
+    TEXT_BODY_MUTED,
+    TEXT_CAPTION_MUTED,
+    TEXT_H5,
+    TEXT_MUTED,
     CSS_MAP_SELECT,
     CSS_TIME_LAYOUT,
     MAP_SELECT,
@@ -82,11 +97,21 @@ from .chart_utils import (
     ALL_EDGE_GROUPS,
     EDGE_COLOR_LEGEND,
     NETWORK_CLICK_JS,
+    ROAM_BY_TOOL,
+    TOOL_MAGNIFY,
+    TOOL_OPTIONS,
+    ZOOM_SLIDER_MAX,
+    ZOOM_SLIDER_MIN,
+    ZOOM_SLIDER_STEP,
     apply_edge_group_visibility,
     network_hover_clear_labels_js,
     network_hover_show_labels_js,
+    network_roam_zoom_js,
     plot_subgraph_echart,
+    slider_to_zoom,
     users_from_edge_payload,
+    with_roam,
+    zoom_to_slider,
 )
 
 _CHECK_SVG = (
@@ -119,6 +144,8 @@ class TimeCoordinationDashboardPage(BaseDashboardPage):
         self._selected = {"user0": None, "user1": None}
         self._group_checks: dict = {}
         self._method_id = "time_overlap"
+        self._zoom_slider = None
+        self._tool = TOOL_MAGNIFY
 
     def render_content(self) -> None:
         edges_path = self.get_primary_output_parquet_path(OUTPUT_EDGES)
@@ -295,7 +322,7 @@ class TimeCoordinationDashboardPage(BaseDashboardPage):
         if self._graph is None:
             return
         self._cut_graph = cut_graph_by_weight(self._graph, num_top)
-        series = plot_subgraph_echart(self._cut_graph)
+        series = plot_subgraph_echart(self._cut_graph, roam=ROAM_BY_TOOL[self._tool])
         self._full_series = series
         options = {f"{u}\t{v}": f"{u} ↔ {v}" for u, v in self._cut_graph.edges()}
         self._edge_select.set_options(options)
@@ -312,15 +339,42 @@ class TimeCoordinationDashboardPage(BaseDashboardPage):
 
         self._chart_slot.clear()
         with self._chart_slot:
-            self._chart = (
-                ui.echart(
-                    {
-                        "tooltip": {"show": False},
-                        "series": apply_edge_group_visibility(
-                            series, self._visible_edge_groups()
-                        ),
-                    }
+            with ui.card().tight().classes(CARD_EXPLORE_CHART):
+                self._chart = (
+                    ui.echart(
+                        {
+                            "tooltip": {"show": False},
+                            "series": apply_edge_group_visibility(
+                                series, self._visible_edge_groups()
+                            ),
+                        }
+                    )
+                    .classes(WIDTH_FULL)
+                    .style(STYLE_EXPLORE_CHART)
                 )
+                with ui.column().classes(COL_EXPLORE_CHART_TOOLS):
+                    ui.toggle(
+                        TOOL_OPTIONS,
+                        value=self._tool,
+                        on_change=lambda e: self._on_tool_change(e.value),
+                    ).props(gui_props.dense)
+                    ui.icon("zoom_in")
+                    self._zoom_slider = (
+                        ui.slider(
+                            min=ZOOM_SLIDER_MIN,
+                            max=ZOOM_SLIDER_MAX,
+                            step=ZOOM_SLIDER_STEP,
+                            value=0,
+                        )
+                        .props(gui_props.slider_vertical)
+                        .classes(HEIGHT_EXPLORE_ZOOM_SLIDER)
+                        .on(
+                            "update:model-value",
+                            lambda e: self._on_zoom_slider(float(e.args)),
+                            throttle=0.05,
+                        )
+                    )
+                    ui.icon("zoom_out")
                 .classes(TIME_PLOT)
                 .style(STYLE_TIME_PLOT)
             )
@@ -338,6 +392,13 @@ class TimeCoordinationDashboardPage(BaseDashboardPage):
                 "chart:globalout",
                 js_handler=network_hover_clear_labels_js(self._chart.id),
             )
+            self._chart.on(
+                "chart:graphroam",
+                self._on_graph_roam,
+                js_handler=network_roam_zoom_js(self._chart.id),
+                throttle=0.1,
+            )
+
             ui.timer(0.05, lambda: self._chart.run_chart_method("resize"), once=True)
             ui.timer(0.25, lambda: self._chart.run_chart_method("resize"), once=True)
 
@@ -345,6 +406,34 @@ class TimeCoordinationDashboardPage(BaseDashboardPage):
         if self._cut_graph is None:
             return None
         return list(self._cut_graph.nodes())
+
+    def _on_zoom_slider(self, value: float) -> None:
+        """Slider -> chart"""
+        if self._chart is None:
+            return
+        self._chart.run_chart_method(
+            "setOption", {"series": [{"zoom": slider_to_zoom(value)}]}
+        )
+
+    def _on_tool_change(self, tool) -> None:
+        if tool not in ROAM_BY_TOOL:
+            return
+        self._tool = tool
+        roam = ROAM_BY_TOOL[tool]
+        if self._full_series is not None:
+            self._full_series = with_roam(self._full_series, roam)
+        if self._chart is not None:
+            self._chart.options["series"] = with_roam(
+                self._chart.options.get("series"), roam
+            )
+
+    def _on_graph_roam(self, e: GenericEventArguments) -> None:
+        """Chart (pinch/wheel) -> keep slider up to date"""
+        zoom = e.args[0] if isinstance(e.args, list) and e.args else e.args
+        if not isinstance(zoom, (int, float)) or zoom <= 0:
+            return
+        if self._zoom_slider is not None:
+            self._zoom_slider.set_value(zoom_to_slider(zoom))
 
     def _sync_edge_select_value(self, user0: str, user1: str) -> None:
         options = self._edge_select.options or {}

@@ -172,6 +172,8 @@ class GuiProps(BaseModel):
     flat_round_dense: str = Field(
         default="flat round dense", description="Ngrams dialog close icon button"
     )
+    slider_vertical: str = Field(
+        default="vertical reverse", description="Time coordination zoom slider"
     carousel_prev: str = Field(
         default="flat round dense aria-label='Previous tests'",
         description="Select Test carousel previous arrow button",
@@ -253,6 +255,9 @@ WIDTH_FULL = "w-full"
 
 # Cards — analysis workflow, dialogs, progress UI
 CARD_FLAT = "shadow-none border border-gray-200"
+CARD_EXPLORE_CHART = (
+    f"{WIDTH_FULL} relative {CARD_FLAT}"  # time-coordination network outline
+)
 CARD_CONTENT = f"w-full p-4 {CARD_FLAT}"  # run_step summary
 CARD_PARAM = f"w-72 p-4 {CARD_FLAT}"  # analysis.py param cards
 CARD_MAPPING = f"p-4 {CARD_FLAT}"  # column_mapping_step cards
@@ -403,6 +408,10 @@ COL_GAP_3 = "gap-3"
 COL_LOADING = f"{WIDTH_FULL} {ITEMS_CENTER} {JUSTIFY_CENTER}"  # base_dashboard loading
 COL_PLACEHOLDER = f"{ITEMS_CENTER} {JUSTIFY_CENTER}"
 COL_DASHBOARD = f"w-3/4 p-4 {ROW_GAP_4}"  # hashtags/ngrams main column
+COL_EXPLORE_CHART_TOOLS = (
+    f"absolute top-2 right-2 z-10 {ITEMS_CENTER} gap-1"  # zoom/tool overlpay
+)
+HEIGHT_EXPLORE_ZOOM_SLIDER = "h-40"  # Time cord height
 BLOCK_PT_12 = f"pt-12 {WIDTH_FULL} {ITEMS_CENTER}"  # analysis_config_and_run
 BLOCK_PT_6 = f"pt-6 {WIDTH_FULL} {ITEMS_CENTER}"
 BLOCK_PT_12_CENTER = f"pt-12 flex {JUSTIFY_CENTER} {WIDTH_FULL}"  # analyzer_step

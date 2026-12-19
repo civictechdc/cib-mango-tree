@@ -5,10 +5,13 @@ missing choices are rejected. Home records whether the leave dialog appears
 for each analysis session state.
 """
 
+import multiprocessing
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from unittest.mock import MagicMock
 
-from nicegui import ui
+import pytest
+from nicegui import run, ui
 from nicegui.testing import User
 
 from cibmangotree.analyzer_interface.params import TimeBinningValue
@@ -228,8 +231,20 @@ async def test_leaving_a_fresh_configuration_asks_for_confirmation(
     )
 
 
+@pytest.fixture
+def spawn_pool(monkeypatch: pytest.MonkeyPatch) -> ProcessPoolExecutor:
+    """Give run.cpu_bound a spawn-based pool, matching macOS and Windows.
+
+    Linux forks by default, which can deadlock once the test server is running.
+    """
+    pool = ProcessPoolExecutor(mp_context=multiprocessing.get_context("spawn"))
+    monkeypatch.setattr(run, "process_pool", pool)
+    yield pool
+    pool.shutdown(wait=True, cancel_futures=True)
+
+
 async def test_failed_analysis_can_be_closed(
-    user: User, ui_app: App, tmp_path: Path
+    user: User, ui_app: App, tmp_path: Path, spawn_pool: ProcessPoolExecutor
 ) -> None:
     """A real worker failure shows its error, and Close leaves the dialog (#472)."""
     csv_path = tmp_path / "no_hashtags.csv"

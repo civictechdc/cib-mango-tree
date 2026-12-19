@@ -78,8 +78,11 @@ Formatting hooks may modify files; `gui-styles` only reports violations.
 
 !!! tip "Check everything before pushing"
 
+    Run both of these and make sure they pass before you push:
+
     ```bash
     uv run pre-commit run --all-files
+    uv run pytest
     ```
 
 ### 4. Verify installation

@@ -30,13 +30,16 @@ If you use AI tools while contributing, follow the project [AI Use Policy](https
     git checkout -b issue_123
     ```
 
-4. **Commit and push** to your fork:
+4. **Run the tests, then commit and push** to your fork:
 
     ```bash
+    uv run pytest
     git add .
     git commit -m "Describe the change and why."
     git push -u origin issue_123
     ```
+
+    Do not push until `uv run pytest` passes locally. CI runs the same test suite on every pull request, so run it locally first to avoid failing checks.
 
 5. **Open the pull request** on [civictechdc/cib-mango-tree](https://github.com/civictechdc/cib-mango-tree): **Pull requests** → **New pull request** → **Compare across forks**. Base = org `main`; compare = your fork’s branch. Fill in the PR template, link the issue when there is one (`Fixes #123` / `Closes #123`), wait for CI, and address review feedback.
 

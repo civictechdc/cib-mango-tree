@@ -36,20 +36,14 @@ from cibmangotree.gui.theme import (
     COL_EXPLORE_CHART_TOOLS,
     COL_GAP_2,
     COL_GAP_3,
+    CSS_MAP_SELECT,
+    CSS_TIME_LAYOUT,
     HEIGHT_EXPLORE_ZOOM_SLIDER,
+    MAP_SELECT,
     ROW_CENTERED_GAP,
     ROW_EXPLORE,
     ROW_LEGEND,
     STYLE_EXPLORE_CHART,
-    STYLE_EXPLORE_MAIN,
-    STYLE_EXPLORE_SIDEBAR,
-    TEXT_BODY_MUTED,
-    TEXT_CAPTION_MUTED,
-    TEXT_H5,
-    TEXT_MUTED,
-    CSS_MAP_SELECT,
-    CSS_TIME_LAYOUT,
-    MAP_SELECT,
     STYLE_TIME_BODY,
     STYLE_TIME_CHART,
     STYLE_TIME_CHECK,
@@ -83,11 +77,16 @@ from cibmangotree.gui.theme import (
     STYLE_TIME_SLIDER_VALUE,
     STYLE_TIME_SPACER,
     STYLE_TIME_TITLE,
+    TEXT_BODY_MUTED,
+    TEXT_CAPTION_MUTED,
+    TEXT_H5,
+    TEXT_MUTED,
     TEXT_NEGATIVE,
     TIME_CHART,
     TIME_PAIR_SELECT,
     TIME_PLOT,
     TIME_SIDEBAR,
+    WIDTH_FULL,
     gui_props,
     style_time_line,
 )
@@ -375,9 +374,7 @@ class TimeCoordinationDashboardPage(BaseDashboardPage):
                         )
                     )
                     ui.icon("zoom_out")
-                .classes(TIME_PLOT)
-                .style(STYLE_TIME_PLOT)
-            )
+
             # NiceGUI ECharts events are namespaced as chart:* (not bare "click").
             self._chart.on(
                 "chart:click",

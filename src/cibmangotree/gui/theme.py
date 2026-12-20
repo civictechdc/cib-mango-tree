@@ -451,6 +451,7 @@ ICON_MUTED = "text-grey-5"  # placeholder dashboard
 STYLE_CENTERED = "max-width: 960px; margin: 0 auto;"  # workflow steps + start
 STYLE_LABEL_MIN_WIDTH = "min-width: 160px"  # import_options labels
 STYLE_CARD_FLEX_MIN = "flex: 1 1 0; min-width: 160px"  # column_mapping cards
+STYLE_EXPLORE_CHART = "display:block; width:100%; min-width:100%; height:520px;"
 STYLE_IMPORT_DIALOG = "min-width: 600px; max-width: 800px"
 STYLE_EXPORT_DIALOG = "min-width: 500px; max-width: 700px"
 STYLE_PROGRESS_DIALOG = "width: 600px; max-width: 90vw; padding: 2rem;"  # run_step

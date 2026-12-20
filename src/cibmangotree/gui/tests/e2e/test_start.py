@@ -7,6 +7,7 @@ from pathlib import Path
 
 from nicegui import ui
 from nicegui.testing import User
+from nicegui.testing.user_interaction import UserInteraction
 
 from cibmangotree.app import App
 from cibmangotree.gui.tests.e2e.helpers import click_button, open_app, seed_project
@@ -76,3 +77,27 @@ async def test_open_and_delete_do_nothing_without_a_selection(
     assert [item.display_name for item in ui_app.list_projects()] == [
         project.display_name
     ]
+
+
+async def test_delete_multiple_selected_projects(user: User, ui_app: App) -> None:
+    seed_project(ui_app, "First project")
+    seed_project(ui_app, "Second project")
+    kept = seed_project(ui_app, "Kept project")
+    open_app(ui_app)
+    await user.open("/")
+
+    table = next(iter(user.find(kind=ui.table).elements))
+    table.selected = [
+        row for row in table.rows if row["project_name"] != kept.display_name
+    ]
+    click_button(user, "Delete")
+
+    await user.should_see("Delete 2 projects?", retries=20)
+    confirm_button = max(
+        (btn for btn in user.find(kind=ui.button).elements if btn.text == "Delete"),
+        key=lambda btn: btn.id,
+    )
+    UserInteraction(user, {confirm_button}, None).click()
+
+    await user.should_see("Deleted 2 projects", retries=20)
+    assert [item.display_name for item in ui_app.list_projects()] == [kept.display_name]

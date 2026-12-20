@@ -257,7 +257,8 @@ class GuiPage(BaseModel, abc.ABC):
             ui.button(color="secondary", on_click=on_click)
             .props(gui_props.footer_icon)
             .style(STYLE_FOOTER_ICON)
-        ):
+        ) as button:
+            button.props["aria-label"] = label
             ui.html(self._load_svg_icon(icon_name), sanitize=False)
             ui.tooltip(label)
 

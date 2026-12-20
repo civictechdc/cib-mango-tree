@@ -22,7 +22,6 @@ from cibmangotree.gui.theme import (
     STYLE_IMPORT_LEAD,
     STYLE_IMPORT_ROW,
     STYLE_SEGMENT,
-    STYLE_TEXT_BUTTON,
     TEXT_BASE,
     TEXT_MUTED_SM_MB_2,
     TEXT_MUTED_SM_MT_2,
@@ -83,8 +82,8 @@ class ImportOptionsDialog(ui.dialog):
 
             # Action buttons
             with ui.row().classes(ROW_ACTIONS_MT_3):
-                ui.button("Cancel", on_click=self.close, color=None).style(
-                    STYLE_TEXT_BUTTON
+                ui.button("Cancel", on_click=self.close, color="cancel").props(
+                    gui_props.outline
                 )
                 ui.button(
                     "Retry Import",

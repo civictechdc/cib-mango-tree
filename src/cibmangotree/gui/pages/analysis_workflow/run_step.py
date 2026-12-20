@@ -109,8 +109,10 @@ class RunAnalysisStep:
                 column_mapping,
                 self.session.analysis_params,
             )
-        except Exception as e:
-            self.page.notify_error(f"Failed to create analysis: {str(e)}")
+        except Exception:
+            self.page.notify_error(
+                "Could not start the analysis. Please review your settings and try again."
+            )
             print(f"Analysis creation error:\n{format_exc()}")
             return
 

@@ -9,6 +9,7 @@ from cibmangotree.gui.components.manage_analyses import ManageAnalysisDialog
 from cibmangotree.gui.routes import gui_routes
 from cibmangotree.gui.session import GuiSession
 from cibmangotree.gui.theme import (
+    ROW_CENTER_GAP_4_FULL,
     ROW_END,
     STYLE_ACCENT_BUTTON,
     STYLE_ANALYSIS_LIST,
@@ -144,17 +145,19 @@ class SelectPreviousAnalyzerPage(GuiPage):
                 label = "analysis" if count == 1 else "analyses"
                 self.notify_success(f"Deleted {count} {label}.")
 
-            with ui.row().classes(ROW_END):
+            row_classes = ROW_END if self.analysis_contexts else ROW_CENTER_GAP_4_FULL
+            with ui.row().classes(row_classes):
                 ui.button(
                     "Manage Analyses",
                     color="dark",
                     on_click=_on_manage_analyses,
                 ).props(gui_props.outline).style(STYLE_ACCENT_BUTTON)
-                ui.button(
-                    "Proceed",
-                    color="accent",
-                    on_click=_on_proceed,
-                ).style(STYLE_ACCENT_BUTTON)
+                if self.analysis_contexts:
+                    ui.button(
+                        "Proceed",
+                        color="accent",
+                        on_click=_on_proceed,
+                    ).style(STYLE_ACCENT_BUTTON)
 
             if self.analysis_contexts:
                 self._render_previous_analyses_grid()

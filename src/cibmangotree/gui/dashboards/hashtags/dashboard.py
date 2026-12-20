@@ -262,13 +262,17 @@ class HashtagsDashboardPage(BaseDashboardPage):
             )
         except Exception as exc:
             self._show_error(
-                self._hashtag_loading, f"Could not analyze time window: {exc}"
+                self._hashtag_loading,
+                f"Could not analyze time window: {exc}",
+                self._hashtag_content,
             )
             return
 
         if df_secondary.is_empty():
             self._show_error(
-                self._hashtag_loading, "No hashtag data for this time window."
+                self._hashtag_loading,
+                "No hashtag data for this time window.",
+                self._hashtag_content,
             )
             return
 
@@ -425,7 +429,11 @@ class HashtagsDashboardPage(BaseDashboardPage):
             self._user_grid.update()
         self._update_user_info()
         if self._user_loading is not None:
-            self._show_placeholder(self._user_loading, "Select a hashtag to see users.")
+            self._show_placeholder(
+                self._user_loading,
+                "Select a hashtag to see users.",
+                self._user_content,
+            )
         if self._user_card is not None:
             self._user_card.classes(add=INVISIBLE)
 
@@ -443,13 +451,17 @@ class HashtagsDashboardPage(BaseDashboardPage):
         await self._load_raw_input()
 
         if self._df_raw is None:
-            self._show_error(self._tweet_loading, "Could not load tweet data.")
+            self._show_error(
+                self._tweet_loading, "Could not load tweet data.", self._tweet_content
+            )
             return
 
         time_step = self._get_time_step()
         if time_step is None:
             self._show_error(
-                self._tweet_loading, "Could not determine time window duration."
+                self._tweet_loading,
+                "Could not determine time window duration.",
+                self._tweet_content,
             )
             return
 
@@ -465,11 +477,19 @@ class HashtagsDashboardPage(BaseDashboardPage):
                 timewindow_end,
             )
         except Exception as exc:
-            self._show_error(self._tweet_loading, f"Could not filter tweets: {exc}")
+            self._show_error(
+                self._tweet_loading,
+                f"Could not filter tweets: {exc}",
+                self._tweet_content,
+            )
             return
 
         if df_tweets.is_empty():
-            self._show_error(self._tweet_loading, "No tweets found for this selection.")
+            self._show_error(
+                self._tweet_loading,
+                "No tweets found for this selection.",
+                self._tweet_content,
+            )
             return
 
         self._update_tweet_grid(df_tweets)
@@ -537,7 +557,9 @@ class HashtagsDashboardPage(BaseDashboardPage):
             self._tweet_info.text = "Click a user above to see their posts."
         if self._tweet_loading is not None:
             self._show_placeholder(
-                self._tweet_loading, "Select a user to see their posts."
+                self._tweet_loading,
+                "Select a user to see their posts.",
+                self._tweet_content,
             )
         if self._tweet_card is not None:
             self._tweet_card.set_visibility(False)

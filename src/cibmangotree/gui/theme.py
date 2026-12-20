@@ -170,7 +170,8 @@ class GuiProps(BaseModel):
     )
     dense: str = Field(default="dense", description="Time-coordination controls")
     flat_round_dense: str = Field(
-        default="flat round dense", description="Ngrams dialog close icon button"
+        default="flat round dense aria-label='Close'",
+        description="Ngrams dialog close icon button",
     )
     carousel_prev: str = Field(
         default="flat round dense aria-label='Previous tests'",
@@ -186,6 +187,10 @@ class GuiProps(BaseModel):
     disable: str = Field(
         default="disable", description="Start page Open/Delete until a row is selected"
     )
+    loading: str = Field(
+        default="loading", description="Dataset preview Proceed while creating project"
+    )
+    autofocus: str = Field(default="autofocus", description="New Project name input")
     persistent: str = Field(
         default="persistent", description="Analysis run progress dialog"
     )

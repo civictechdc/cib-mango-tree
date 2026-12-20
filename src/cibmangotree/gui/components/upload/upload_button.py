@@ -19,6 +19,7 @@ class UploadButton(
         color: str = "primary",
         icon: str | None = None,
         redirect_url: str | None = None,
+        accept: str | None = None,
     ) -> None:
         super().__init__()
 
@@ -27,6 +28,7 @@ class UploadButton(
         self._props["color"] = color
         self._props["icon"] = icon
         self._props["url"] = url
+        self._props["accept"] = accept
 
         @app.post(url)
         async def upload_route(file: UploadFile = File()) -> dict[str, str]:

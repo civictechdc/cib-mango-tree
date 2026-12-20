@@ -2,7 +2,7 @@ from io import BytesIO
 from traceback import format_exc
 from typing import cast
 
-from nicegui import ui
+from nicegui import run, ui
 
 from cibmangotree.gui.base import GuiPage
 from cibmangotree.gui.components.import_options import ImportOptionsDialog
@@ -123,8 +123,11 @@ class PreviewDatasetPage(GuiPage):
 
                     self.notify_success("Preview updated successfully!")
 
-                except Exception as e:
-                    self.notify_error(f"Error: {str(e)}")
+                except Exception:
+                    self.notify_error(
+                        "Could not load the preview with these settings. "
+                        "Please adjust the import options and try again."
+                    )
                     print(f"Retry import error:\n{format_exc()}")
 
             # Open import options dialog
@@ -143,10 +146,16 @@ class PreviewDatasetPage(GuiPage):
                 await dialog
 
             # Import and create project
+            proceed_button: ui.button | None = None
+
             async def import_data_create_project():
+                if proceed_button is not None:
+                    proceed_button.props(gui_props.loading)
+                    proceed_button.disable()
                 try:
                     # Create project using session data
-                    project = self.session.app.create_project(
+                    project = await run.io_bound(
+                        self.session.app.create_project,
                         name=(
                             self.session.new_project_name
                             if self.session.new_project_name is not None
@@ -163,9 +172,15 @@ class PreviewDatasetPage(GuiPage):
                     # Navigate to analyzer selection
                     self.navigate_to(gui_routes.configure_analysis)
 
-                except Exception as e:
-                    self.notify_error(f"Error creating project: {str(e)}")
+                except Exception:
+                    self.notify_error(
+                        "Could not create the project from this dataset. "
+                        "Please check the import options and try again."
+                    )
                     print(f"Project creation error:\n{format_exc()}")
+                    if proceed_button is not None:
+                        proceed_button.props(remove=gui_props.loading)
+                        proceed_button.enable()
 
             # Main content area - centered
             ui.add_css(CSS_PREVIEW_GRID)
@@ -188,16 +203,22 @@ class PreviewDatasetPage(GuiPage):
                         STYLE_ACCENT_BUTTON
                     )
 
-                    ui.button(
-                        "Proceed",
-                        color="accent",
-                        on_click=import_data_create_project,
-                    ).props(gui_props.no_caps).props(gui_props.unelevated).style(
-                        STYLE_ACCENT_BUTTON
+                    proceed_button = (
+                        ui.button(
+                            "Proceed",
+                            color="accent",
+                            on_click=import_data_create_project,
+                        )
+                        .props(gui_props.no_caps)
+                        .props(gui_props.unelevated)
+                        .style(STYLE_ACCENT_BUTTON)
                     )
 
-        except Exception as e:
-            self.notify_error(f"Error loading preview: {str(e)}")
+        except Exception:
+            self.notify_error(
+                "Could not read this file. Please check that it is a valid "
+                "CSV or Excel file and try again."
+            )
             print(f"Preview error:\n{format_exc()}")
             self.navigate_to(gui_routes.import_dataset)
             return

@@ -174,6 +174,7 @@ class GuiProps(BaseModel):
     )
     slider_vertical: str = Field(
         default="vertical reverse", description="Time coordination zoom slider"
+    )
     carousel_prev: str = Field(
         default="flat round dense aria-label='Previous tests'",
         description="Select Test carousel previous arrow button",

@@ -33,6 +33,7 @@ from cibmangotree.gui.theme import (
     gui_colors,
     gui_props,
 )
+from cibmangotree.meta import get_version
 
 
 class GuiPage(BaseModel, abc.ABC):
@@ -230,7 +231,7 @@ class GuiPage(BaseModel, abc.ABC):
         """
         Render the shared footer from the Figma Footer symbol.
 
-        Left: home, then back. Center: project credit. Right: empty.
+        Left: home, then back. Center: project credit. Right: license and version.
         """
         with ui.footer(elevated=False).style(STYLE_FOOTER):
             with ui.row().classes(ROW_CENTERED).style(STYLE_FOOTER_BAR):
@@ -249,7 +250,10 @@ class GuiPage(BaseModel, abc.ABC):
                                 back_label,
                             )
                 ui.label("A Civic Tech DC Project").style(STYLE_FOOTER_CREDIT)
-                ui.element("div").classes(ROW_FOOTER_END)
+                with ui.element("div").classes(ROW_FOOTER_END):
+                    ui.label(f"MIT License · {get_version() or 'dev'}").style(
+                        STYLE_FOOTER_CREDIT
+                    )
 
     def _render_footer_icon(self, icon_name: str, on_click, label: str) -> None:
         """Render one 32px footer icon button."""

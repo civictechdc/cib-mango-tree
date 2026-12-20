@@ -295,7 +295,6 @@ WIDTH_FULL_MT_2 = f"{WIDTH_FULL} mt-2"
 WIDTH_FULL_MB_4 = f"{WIDTH_FULL} {SPACING_MB_4}"
 WIDTH_FULL_H_64 = f"{WIDTH_FULL} h-64"  # preview/previous/dataset grids
 PREVIEW_GRID_TABLE = f"{WIDTH_FULL_H_64} preview-grid"
-WIDTH_FULL_H_96 = f"{WIDTH_FULL} h-96"  # manage_analyses grid
 WIDTH_TOOLTIP = "w-64"
 WIDTH_UNIT_SELECT = "w-32"  # analysis time-binning unit
 WIDTH_AMOUNT = "w-24"  # analysis time-binning amount
@@ -416,7 +415,8 @@ CARD_ANALYZER_DESC = "w-[40rem] shadow-none"
 CARD_FLEX_1 = "flex-1"  # hashtags side panels
 INVISIBLE = "invisible"  # hides but keeps layout space; hashtags users panel
 SCROLL_MAX_H_72 = "max-h-72"  # analyzer_step description
-SCROLL_PAIR = f"{WIDTH_FULL_H_96} mt-4"  # time-coordination compare posts
+SCROLL_PAIR = f"{WIDTH_FULL} mt-4"  # time-coordination compare posts
+STYLE_SCROLL_PAIR = "height: calc(100vh - 240px); min-height: 384px;"
 WIDTH_QUARTER = "w-1/4"  # ngrams sidebar
 WIDTH_FULL_WRAP = f"{WIDTH_FULL} break-words"
 LINK_BRAND = f"inline-flex {ITEMS_CENTER} no-underline"  # base footer
@@ -584,7 +584,7 @@ STYLE_MANAGE_CARD = (
     f"border-radius: 8px; background-color: {gui_colors.color_dialog_surface}; "
     "box-shadow: 0px 1px 3px #00000038;"
 )
-STYLE_ANALYSIS_LIST = "width: 640px; max-width: 100%; height: 240px;"
+STYLE_ANALYSIS_LIST = "width: 640px; max-width: 100%; height: min(440px, 50vh);"
 STYLE_NEW_PROJECT_CARD = (
     "width: 280px; padding: 24px; gap: 36px; border-radius: 8px; "
     f"background-color: {gui_colors.color_white};"

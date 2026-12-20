@@ -10,6 +10,7 @@ from cibmangotree.gui.session import GuiSession
 from cibmangotree.gui.theme import (
     STYLE_CONTENT_NARROW,
     STYLE_STEP_TITLE,
+    TEXT_MUTED,
 )
 
 
@@ -51,6 +52,9 @@ class ImportDatasetPage(GuiPage):
         """Render file selection interface."""
         with self.centered_content(style=STYLE_CONTENT_NARROW):
             ui.label("Choose a Dataset File").style(STYLE_STEP_TITLE)
+            ui.label("Supported formats: CSV (.csv) and Excel (.xlsx)").classes(
+                TEXT_MUTED
+            )
 
             async def handle_upload(upload: UploadFile) -> None:
                 file_contents: bytes = await upload.read()
@@ -58,9 +62,10 @@ class ImportDatasetPage(GuiPage):
                 self.session.selected_file_name = upload.filename
                 self.session.selected_file = BytesIO(file_contents)
 
-            upload_button = UploadButton(
+            UploadButton(
                 handle_upload,
                 "Browse Files",
                 color="accent",
                 redirect_url=gui_routes.preview_dataset,
+                accept=".csv,.xlsx",
             )

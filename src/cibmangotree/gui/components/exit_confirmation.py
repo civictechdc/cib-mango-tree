@@ -39,7 +39,7 @@ class ExitConfirmationDialog(ui.dialog):
                     cancel_text,
                     on_click=lambda: self.submit(False),
                     color="cancel",
-                ).props(gui_props.flat)
+                ).props(gui_props.outline)
                 ui.button(
                     confirm_text,
                     on_click=lambda: self.submit(True),

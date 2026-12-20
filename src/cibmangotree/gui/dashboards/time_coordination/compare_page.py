@@ -23,6 +23,7 @@ from cibmangotree.gui.session import GuiSession
 from cibmangotree.gui.theme import (
     ROW_LOADING,
     SCROLL_PAIR,
+    STYLE_SCROLL_PAIR,
     TEXT_BODY_MUTED,
     TEXT_BODY_NEGATIVE,
     TEXT_CAPTION_MUTED,
@@ -89,7 +90,7 @@ class TimeCoordinationComparePage(BaseDashboardPage):
         with ui.row().classes(ROW_LOADING) as loading:
             ui.spinner(size="lg")
             ui.label("Loading interleaved posts…").classes(TEXT_BODY_MUTED)
-        scroll = ui.scroll_area().classes(SCROLL_PAIR)
+        scroll = ui.scroll_area().classes(SCROLL_PAIR).style(STYLE_SCROLL_PAIR)
 
         async def _load() -> None:
             await asyncio.sleep(0)

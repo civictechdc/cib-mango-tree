@@ -7,8 +7,8 @@ from cibmangotree.gui.theme import (
     STYLE_DIALOG_LABEL,
     STYLE_DIALOG_TITLE,
     STYLE_NEW_PROJECT_CARD,
-    STYLE_TEXT_BUTTON,
     WIDTH_FULL,
+    gui_props,
 )
 
 
@@ -36,10 +36,12 @@ class NewProjectDialog(ui.dialog):
                     "Name is required": lambda value: bool(value and value.strip()),
                 },
             ).classes(WIDTH_FULL)
+            self.name_input.props(gui_props.autofocus)
+            self.name_input.on("keydown.enter", self._handle_next)
 
             with ui.row().classes(ROW_WELCOME_ACTIONS):
-                ui.button("Cancel", on_click=self._handle_cancel, color=None).style(
-                    STYLE_TEXT_BUTTON
+                ui.button("Cancel", on_click=self._handle_cancel, color="cancel").props(
+                    gui_props.outline
                 )
                 ui.button("Next", on_click=self._handle_next, color="accent").style(
                     STYLE_ACCENT_BUTTON

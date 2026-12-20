@@ -109,8 +109,10 @@ class RunAnalysisStep:
                 column_mapping,
                 self.session.analysis_params,
             )
-        except Exception as e:
-            self.page.notify_error(f"Failed to create analysis: {str(e)}")
+        except Exception:
+            self.page.notify_error(
+                "Could not start the analysis. Please review your settings and try again."
+            )
             print(f"Analysis creation error:\n{format_exc()}")
             return
 
@@ -166,9 +168,32 @@ class RunAnalysisStep:
                 ).style(STYLE_ACCENT_BUTTON)
                 success_btn.set_visibility(False)
 
+                close_btn = ui.button(
+                    "Close",
+                    color="cancel",
+                    on_click=dialog.close,
+                ).props(gui_props.outline)
+                close_btn.set_visibility(False)
+
         analysis_complete = False
         step_rows: dict[str, tuple[ui.spinner, ui.icon, ui.label]] = {}
         current_step_name: str = None
+
+        def _show_failure(message: str) -> None:
+            """Show the first reported error and allow the dialog to be closed."""
+            nonlocal analysis_complete
+            if analysis_complete:
+                return
+            analysis_complete = True
+
+            status_label.text = "Analysis failed"
+            if current_step_name in step_rows:
+                spinner, _, _ = step_rows[current_step_name]
+                spinner.set_visibility(False)
+            with log_container:
+                ui.label(f"Error: {message}").classes(TEXT_ERROR_SM)
+            cancel_btn.disable()
+            close_btn.set_visibility(True)
 
         def _handle_message(msg: AnalysisQueueMessage) -> None:
             nonlocal analysis_complete, current_step_name
@@ -224,10 +249,7 @@ class RunAnalysisStep:
                         label.text = f"{msg.message} ({msg.progress * 100:.0f}%)"
 
             elif msg.type == "error":
-                with log_container:
-                    ui.label(f"Error: {msg.message}").classes(TEXT_ERROR_SM)
-                cancel_btn.disable()
-                analysis_complete = True
+                _show_failure(msg.message or "Unknown error")
 
             elif msg.type in ("complete", "cancelled"):
                 analysis_complete = True
@@ -240,13 +262,15 @@ class RunAnalysisStep:
                     self.page.notify_warning("Analysis was canceled")
                 cancel_btn.disable()
 
-        def _poll_queue():
+        def _poll_queue() -> bool:
+            """Handle queued messages. Returns True if more may be waiting."""
             for _ in range(MAX_MESSAGES_PER_POLL):
                 try:
                     msg_dict = queue.get_nowait()
                 except Empty:
-                    return
+                    return False
                 _handle_message(AnalysisQueueMessage(**msg_dict))
+            return True
 
         async def run_analysis_task():
             try:
@@ -262,11 +286,19 @@ class RunAnalysisStep:
                 )
                 analysis.model.is_draft = result.is_draft
             except Exception as e:
-                self.page.notify_error(f"Analysis error: {str(e)}")
+                self.page.notify_error("Analysis failed")
                 print(f"Analysis error:\n{format_exc()}")
-                with log_container:
-                    ui.label(f"Error: {str(e)}").classes(TEXT_ERROR_SM)
-                cancel_btn.disable()
+                # Prefer the worker's own error message, if it sent one. A worker
+                # that died without reporting still has to end the run.
+                while _poll_queue():
+                    pass
+                # str() of a SubprocessException includes the whole traceback.
+                message = (
+                    e.original_message
+                    if isinstance(e, run.SubprocessException)
+                    else str(e)
+                )
+                _show_failure(message or type(e).__name__)
             finally:
                 if analysis.is_draft:
                     analysis.delete()

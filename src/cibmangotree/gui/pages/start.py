@@ -124,7 +124,7 @@ class StartPage(GuiPage):
                 columns=_COLUMNS,
                 rows=rows,
                 row_key="project_id",
-                selection="single",
+                selection="multiple",
             )
             .classes(TABLE_PROJECTS)
             .props(gui_props.table_sticky)
@@ -202,12 +202,15 @@ class StartPage(GuiPage):
         assert self._table is not None
         if not self._table.selected:
             return
-        selected = self._table.selected[0]
-        project_id = selected["project_id"]
-        project_name = selected["project_name"]
+        selected_rows = list(self._table.selected)
+        count = len(selected_rows)
+        if count == 1:
+            prompt = f"Delete project '{selected_rows[0]['project_name']}'?"
+        else:
+            prompt = f"Delete {count} projects?"
 
         with ui.dialog() as dialog, ui.card():
-            ui.label(f"Delete project '{project_name}'?").classes(SPACING_MB_4)
+            ui.label(prompt).classes(SPACING_MB_4)
             ui.label("This action cannot be undone.").classes(TEXT_NEGATIVE_MB_6)
             with ui.row().classes(ROW_ACTIONS):
                 ui.button(
@@ -223,15 +226,29 @@ class StartPage(GuiPage):
         if not confirmed:
             return
 
-        try:
-            projects = self.session.app.list_projects()
-            project = next((p for p in projects if p.id == project_id), None)
+        projects_by_id = {p.id: p for p in self.session.app.list_projects()}
+        deleted_names: list[str] = []
+        errors: list[str] = []
+
+        for row in selected_rows:
+            project_id = row["project_id"]
+            project_name = row["project_name"]
+            project = projects_by_id.get(project_id)
             if project is None:
-                self.notify_error("Project not found")
-                self._refresh_table()
-                return
-            project.delete()
-            self.notify_success(f"Project '{project_name}' deleted")
-            self._refresh_table()
-        except Exception as e:
-            self.notify_error(f"Error deleting project: {e}")
+                errors.append(f"'{project_name}' not found")
+                continue
+            try:
+                project.delete()
+                deleted_names.append(project_name)
+            except Exception as e:
+                errors.append(f"'{project_name}': {e}")
+
+        self._table.selected.clear()
+        self._refresh_table()
+
+        if errors:
+            self.notify_error(f"Some deletions failed: {'; '.join(errors)}")
+        elif len(deleted_names) == 1:
+            self.notify_success(f"Project '{deleted_names[0]}' deleted")
+        elif deleted_names:
+            self.notify_success(f"Deleted {len(deleted_names)} projects")

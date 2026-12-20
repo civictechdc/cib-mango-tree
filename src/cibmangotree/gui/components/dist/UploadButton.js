@@ -171,23 +171,27 @@ Vue.withDirectives;
 Vue.withMemo;
 Vue.withScopeId;
 const _hoisted_1 = { class: "ml-1" };
+const _hoisted_2 = ["accept"];
 const _sfc_main = /* @__PURE__ */ defineComponent({
   __name: "UploadButton",
   props: {
     icon: {},
     color: {},
     text: {},
-    url: {}
+    url: {},
+    accept: {}
   },
   setup(__props) {
     const props = __props;
     const filePickerRef = ref(null);
+    const uploading = ref(false);
     const displayText = computed(
       () => props.text && props.text.length > 0 ? props.text : "Click Me"
     );
     const buttonProps = computed(() => {
       let propsCopy = { ...props };
       delete propsCopy.text;
+      delete propsCopy.accept;
       if (propsCopy.icon == null) delete propsCopy.icon;
       return propsCopy;
     });
@@ -199,6 +203,7 @@ const _sfc_main = /* @__PURE__ */ defineComponent({
         return;
       const formData = new FormData();
       formData.append("file", target.files[0]);
+      uploading.value = true;
       (async () => {
         try {
           const response = await fetch(props.url, {
@@ -210,12 +215,17 @@ const _sfc_main = /* @__PURE__ */ defineComponent({
           window.location.href = respData.href;
         } catch (err) {
           console.error(err);
+          uploading.value = false;
         }
       })();
     };
     return (_ctx, _cache) => {
       const _component_q_btn = resolveComponent("q-btn");
-      return openBlock(), createBlock(_component_q_btn, mergeProps(buttonProps.value, { onClick: handleButtonClick }), {
+      return openBlock(), createBlock(_component_q_btn, mergeProps(buttonProps.value, {
+        loading: uploading.value,
+        disable: uploading.value,
+        onClick: handleButtonClick
+      }), {
         default: withCtx(() => [
           createElementVNode("span", _hoisted_1, toDisplayString(displayText.value), 1),
           createElementVNode("input", {
@@ -223,11 +233,12 @@ const _sfc_main = /* @__PURE__ */ defineComponent({
             ref_key: "filePickerRef",
             ref: filePickerRef,
             class: "hidden",
+            accept: __props.accept,
             onChange: handleFilePickerChange
-          }, null, 544)
+          }, null, 40, _hoisted_2)
         ]),
         _: 1
-      }, 16);
+      }, 16, ["loading", "disable"]);
     };
   }
 });

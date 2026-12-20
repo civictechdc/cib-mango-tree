@@ -74,8 +74,7 @@ async def test_fork_reviews_previous_tests(user: User, ui_app: App) -> None:
     user.find("Review a Previous Test").click()
 
     await user.should_see("No previous tests have been found.", retries=20)
-    user.find("Proceed").click()
-    await user.should_see("No analyses available")
+    await user.should_not_see("Proceed")
 
 
 async def test_manage_analyses_opens_from_the_previous_page(

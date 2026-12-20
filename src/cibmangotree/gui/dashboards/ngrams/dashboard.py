@@ -311,9 +311,10 @@ class NgramsDashboardPage(BaseDashboardPage):
         ):
             with ui.row().classes(ROW_SPACED):
                 ui.label(f"User Viewer - {user}").classes(TEXT_HEADING)
-                ui.button(icon="close", on_click=dialog.close).props(
+                with ui.button(icon="close", on_click=dialog.close).props(
                     gui_props.flat_round_dense
-                )
+                ):
+                    ui.tooltip("Close")
             with ui.row().classes(ROW_META_MUTED):
                 ui.label(f"Total Posts: {total_num_posts}")
                 ui.label(f"First Post: {oldest_post.strftime('%H:%M:%S %d/%m/%Y')}")
@@ -533,7 +534,7 @@ class NgramsDashboardPage(BaseDashboardPage):
                 ).classes(TEXT_BODY_MUTED)
                 with ui.row().classes(ROW_GAP_4_END):
                     ui.button("Cancel", on_click=dialog.close, color="cancel").props(
-                        gui_props.flat
+                        gui_props.outline
                     )
 
                     async def _confirm():

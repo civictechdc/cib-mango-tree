@@ -148,12 +148,24 @@ class BaseDashboardPage(GuiPage, abc.ABC):
         loading_container.style(STYLE_HIDDEN)
         content_container.style(STYLE_BLOCK)
 
+    def _show_message_area(
+        self,
+        loading_container: ui.column,
+        content_container: ui.column | None,
+    ) -> None:
+        """Make the loading container visible again after _show_content()."""
+        loading_container.style(remove=STYLE_HIDDEN)
+        if content_container is not None:
+            content_container.style(STYLE_HIDDEN)
+
     def _show_error(
         self,
         loading_container: ui.column,
         message: str,
+        content_container: ui.column | None = None,
     ) -> None:
         """Replace loading spinner with an error message in-place."""
+        self._show_message_area(loading_container, content_container)
         loading_container.clear()
         with loading_container:
             ui.icon("error_outline", size="3rem").classes(TEXT_NEGATIVE)
@@ -163,8 +175,10 @@ class BaseDashboardPage(GuiPage, abc.ABC):
         self,
         loading_container: ui.column,
         message: str,
+        content_container: ui.column | None = None,
     ) -> None:
         """Replace loading spinner with a neutral instruction message in-place."""
+        self._show_message_area(loading_container, content_container)
         loading_container.clear()
         with loading_container:
             ui.label(message).classes(TEXT_MUTED_MT_4)

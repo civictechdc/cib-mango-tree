@@ -7,6 +7,7 @@ from cibmangotree.gui.components.analysis_utils import present_timestamp
 from cibmangotree.gui.session import GuiSession
 from cibmangotree.gui.theme import (
     ROW_ACTIONS,
+    ROW_CENTER_GAP_4_FULL,
     ROW_END,
     SPACING_MB_4,
     STYLE_ACCENT_BUTTON,
@@ -79,22 +80,22 @@ class ManageAnalysisDialog(ui.dialog):
                     theme="quartz",
                 ).style(STYLE_ANALYSIS_LIST)
 
-            with ui.row().classes(ROW_END):
+            row_classes = ROW_END if self.analysis_contexts else ROW_CENTER_GAP_4_FULL
+            with ui.row().classes(row_classes):
                 ui.button(
                     "Close",
                     on_click=self._handle_close,
-                    color="dark",
-                ).props(
-                    gui_props.outline
-                ).style(STYLE_ACCENT_BUTTON)
+                    color="cancel",
+                ).props(gui_props.outline)
 
-                ui.button(
-                    "Delete Selected",
-                    on_click=self._handle_delete,
-                    color="negative",
-                ).style(STYLE_ACCENT_BUTTON)
+                if self.analysis_contexts:
+                    ui.button(
+                        "Delete Selected",
+                        on_click=self._on_delete_selected,
+                        color="negative",
+                    ).style(STYLE_ACCENT_BUTTON)
 
-    async def _handle_delete(self) -> None:
+    async def _on_delete_selected(self) -> None:
         """Handle delete button click — confirm then delete all selected analyses."""
         selected_rows = await self.grid.get_selected_rows()
 

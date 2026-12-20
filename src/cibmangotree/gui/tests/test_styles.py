@@ -20,7 +20,6 @@ from cibmangotree.gui.theme import (
     COL_STEP_BODY,
     ICON_INFO,
     STYLE_CENTERED,
-    gui_props,
 )
 
 

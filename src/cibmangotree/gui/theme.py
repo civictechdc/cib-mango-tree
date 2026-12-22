@@ -403,6 +403,9 @@ ROW_EXPLORE = f"{WIDTH_FULL} items-stretch {ROW_GAP_4} flex-wrap"  # time-coordi
 ROW_LEGEND = f"{ITEMS_CENTER} {ROW_GAP_4} mb-2 flex-wrap {JUSTIFY_CENTER}"
 ROW_LOADING = f"{WIDTH_FULL} {ITEMS_CENTER} {JUSTIFY_CENTER} gap-3 mt-4"  # compare_page
 ROW_META_MUTED = f"{TEXT_BODY2} {TEXT_MUTED} gap-7"  # ngrams meta row
+ROW_EXPLORE_TOOL_TOGGLE = (
+    f"{ROW_CENTERED_GAP} no-wrap"  # info icon + Magnify/Grab toggle
+)
 COL_CENTERED_FULL = f"{ITEMS_CENTER} {WIDTH_FULL}"
 COL_CONTENT_CENTER = (
     f"{ITEMS_CENTER} {JUSTIFY_CENTER} gap-8"  # GuiPage.centered_content

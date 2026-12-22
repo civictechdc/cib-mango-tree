@@ -39,9 +39,11 @@ from cibmangotree.gui.theme import (
     CSS_MAP_SELECT,
     CSS_TIME_LAYOUT,
     HEIGHT_EXPLORE_ZOOM_SLIDER,
+    ICON_INFO,
     MAP_SELECT,
     ROW_CENTERED_GAP,
     ROW_EXPLORE,
+    ROW_EXPLORE_TOOL_TOGGLE,
     ROW_LEGEND,
     STYLE_EXPLORE_CHART,
     STYLE_TIME_BODY,
@@ -82,11 +84,13 @@ from cibmangotree.gui.theme import (
     TEXT_H5,
     TEXT_MUTED,
     TEXT_NEGATIVE,
+    TEXT_TOOLTIP_BODY,
     TIME_CHART,
     TIME_PAIR_SELECT,
     TIME_PLOT,
     TIME_SIDEBAR,
     WIDTH_FULL,
+    WIDTH_TOOLTIP,
     gui_props,
     style_time_line,
 )
@@ -352,12 +356,21 @@ class TimeCoordinationDashboardPage(BaseDashboardPage):
                     .style(STYLE_EXPLORE_CHART)
                 )
                 with ui.column().classes(COL_EXPLORE_CHART_TOOLS):
-                    ui.toggle(
-                        TOOL_OPTIONS,
-                        value=self._tool,
-                        on_change=lambda e: self._on_tool_change(e.value),
-                    ).props(gui_props.dense)
+                    with ui.row().classes(ROW_EXPLORE_TOOL_TOGGLE):
+                        with ui.icon("info").classes(ICON_INFO):
+                            with ui.tooltip().classes(WIDTH_TOOLTIP):
+                                ui.label(
+                                    "Magnify: scroll to zoom in/out. "
+                                    "Grab: click and drag to traverse the network, "
+                                    "and scroll to zoom."
+                                ).classes(TEXT_TOOLTIP_BODY)
+                        ui.toggle(
+                            TOOL_OPTIONS,
+                            value=self._tool,
+                            on_change=lambda e: self._on_tool_change(e.value),
+                        ).props(gui_props.dense)
                     ui.icon("zoom_in")
+
                     self._zoom_slider = (
                         ui.slider(
                             min=ZOOM_SLIDER_MIN,

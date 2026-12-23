@@ -173,6 +173,9 @@ class GuiProps(BaseModel):
         default="flat round dense aria-label='Close'",
         description="Ngrams dialog close icon button",
     )
+    slider_vertical: str = Field(
+        default="vertical reverse", description="Time coordination zoom slider"
+    )
     carousel_prev: str = Field(
         default="flat round dense aria-label='Previous tests'",
         description="Select Test carousel previous arrow button",
@@ -258,6 +261,9 @@ WIDTH_FULL = "w-full"
 
 # Cards — analysis workflow, dialogs, progress UI
 CARD_FLAT = "shadow-none border border-gray-200"
+CARD_EXPLORE_CHART = (
+    f"{WIDTH_FULL} relative {CARD_FLAT}"  # time-coordination network outline
+)
 CARD_CONTENT = f"w-full p-4 {CARD_FLAT}"  # run_step summary
 CARD_PARAM = f"w-72 p-4 {CARD_FLAT}"  # analysis.py param cards
 CARD_MAPPING = f"p-4 {CARD_FLAT}"  # column_mapping_step cards
@@ -397,6 +403,9 @@ ROW_EXPLORE = f"{WIDTH_FULL} items-stretch {ROW_GAP_4} flex-wrap"  # time-coordi
 ROW_LEGEND = f"{ITEMS_CENTER} {ROW_GAP_4} mb-2 flex-wrap {JUSTIFY_CENTER}"
 ROW_LOADING = f"{WIDTH_FULL} {ITEMS_CENTER} {JUSTIFY_CENTER} gap-3 mt-4"  # compare_page
 ROW_META_MUTED = f"{TEXT_BODY2} {TEXT_MUTED} gap-7"  # ngrams meta row
+ROW_EXPLORE_TOOL_TOGGLE = (
+    f"{ROW_CENTERED_GAP} no-wrap"  # info icon + Magnify/Grab toggle
+)
 COL_CENTERED_FULL = f"{ITEMS_CENTER} {WIDTH_FULL}"
 COL_CONTENT_CENTER = (
     f"{ITEMS_CENTER} {JUSTIFY_CENTER} gap-8"  # GuiPage.centered_content
@@ -407,6 +416,10 @@ COL_GAP_3 = "gap-3"
 COL_LOADING = f"{WIDTH_FULL} {ITEMS_CENTER} {JUSTIFY_CENTER}"  # base_dashboard loading
 COL_PLACEHOLDER = f"{ITEMS_CENTER} {JUSTIFY_CENTER}"
 COL_DASHBOARD = f"w-3/4 p-4 {ROW_GAP_4}"  # hashtags/ngrams main column
+COL_EXPLORE_CHART_TOOLS = (
+    f"absolute top-2 right-2 z-10 {ITEMS_CENTER} gap-1"  # zoom/tool overlpay
+)
+HEIGHT_EXPLORE_ZOOM_SLIDER = "h-40"  # Time cord height
 BLOCK_PT_12 = f"pt-12 {WIDTH_FULL} {ITEMS_CENTER}"  # analysis_config_and_run
 BLOCK_PT_6 = f"pt-6 {WIDTH_FULL} {ITEMS_CENTER}"
 BLOCK_PT_12_CENTER = f"pt-12 flex {JUSTIFY_CENTER} {WIDTH_FULL}"  # analyzer_step
@@ -446,6 +459,7 @@ ICON_MUTED = "text-grey-5"  # placeholder dashboard
 STYLE_CENTERED = "max-width: 960px; margin: 0 auto;"  # workflow steps + start
 STYLE_LABEL_MIN_WIDTH = "min-width: 160px"  # import_options labels
 STYLE_CARD_FLEX_MIN = "flex: 1 1 0; min-width: 160px"  # column_mapping cards
+STYLE_EXPLORE_CHART = "display:block; width:100%; min-width:100%; height:520px;"
 STYLE_IMPORT_DIALOG = "min-width: 600px; max-width: 800px"
 STYLE_EXPORT_DIALOG = "min-width: 500px; max-width: 700px"
 STYLE_PROGRESS_DIALOG = "width: 600px; max-width: 90vw; padding: 2rem;"  # run_step

@@ -25,6 +25,7 @@ from cibmangotree.gui.theme import (
     TEXT_NEGATIVE_MB_6,
     gui_props,
 )
+from cibmangotree.gui.utils import with_spinner
 
 _COLUMNS = [
     {
@@ -98,7 +99,7 @@ class StartPage(GuiPage):
                 with ui.row().classes(ROW_WELCOME_ACTIONS):
                     self._delete_button = ui.button(
                         "Delete",
-                        on_click=self._handle_delete_project,
+                        on_click=with_spinner(self._handle_delete_project),
                         icon="delete",
                         color=None,
                     )

@@ -1,6 +1,47 @@
 import os
 import subprocess
 import sys
+from collections.abc import Callable
+from inspect import iscoroutinefunction
+
+from nicegui import events
+
+from cibmangotree.gui.theme import gui_props
+
+
+def with_spinner(handler: Callable, *, reset: bool = True) -> Callable:
+    """Show the clicked button's loading spinner while ``handler`` runs.
+
+    Pass ``reset=False`` for handlers that navigate away, so the spinner
+    stays visible until the next page replaces this one.
+    """
+    if iscoroutinefunction(handler):
+
+        async def async_wrapper(e: events.ClickEventArguments) -> None:
+            button = e.sender
+            button.props(gui_props.loading).disable()
+            succeeded = False
+            try:
+                await handler()
+                succeeded = True
+            finally:
+                if reset or not succeeded:
+                    button.props(remove=gui_props.loading).enable()
+
+        return async_wrapper
+
+    def sync_wrapper(e: events.ClickEventArguments) -> None:
+        button = e.sender
+        button.props(gui_props.loading).disable()
+        succeeded = False
+        try:
+            handler()
+            succeeded = True
+        finally:
+            if reset or not succeeded:
+                button.props(remove=gui_props.loading).enable()
+
+    return sync_wrapper
 
 
 def is_wsl() -> bool:

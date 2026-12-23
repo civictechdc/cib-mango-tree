@@ -18,6 +18,7 @@ from cibmangotree.gui.theme import (
     TEXT_NEGATIVE_MB_6,
     gui_props,
 )
+from cibmangotree.gui.utils import with_spinner
 
 
 class ManageAnalysisDialog(ui.dialog):
@@ -91,7 +92,7 @@ class ManageAnalysisDialog(ui.dialog):
                 if self.analysis_contexts:
                     ui.button(
                         "Delete Selected",
-                        on_click=self._on_delete_selected,
+                        on_click=with_spinner(self._on_delete_selected),
                         color="negative",
                     ).style(STYLE_ACCENT_BUTTON)
 

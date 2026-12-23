@@ -30,6 +30,7 @@ from cibmangotree.gui.theme import (
     WIDTH_TOOLTIP,
     gui_props,
 )
+from cibmangotree.gui.utils import with_spinner
 from cibmangotree.importing.csv import CsvImportSession
 from cibmangotree.importing.excel import ExcelImportSession
 
@@ -87,7 +88,7 @@ class ImportOptionsDialog(ui.dialog):
                 )
                 ui.button(
                     "Retry Import",
-                    on_click=self._handle_retry,
+                    on_click=with_spinner(self._handle_retry),
                     color="accent",
                 ).style(STYLE_ACCENT_BUTTON)
 

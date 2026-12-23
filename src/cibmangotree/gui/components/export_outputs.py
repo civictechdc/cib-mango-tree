@@ -26,7 +26,7 @@ from cibmangotree.gui.theme import (
     WIDTH_FULL_MB_4,
     gui_props,
 )
-from cibmangotree.gui.utils import open_directory_explorer
+from cibmangotree.gui.utils import open_directory_explorer, with_spinner
 from cibmangotree.storage import SupportedOutputExtension
 
 QUEUE_POLL_INTERVAL = 0.5
@@ -353,7 +353,7 @@ class ExportDialog(ui.dialog):
             with ui.row().classes(ROW_ACTIONS):
                 self.export_complete_open_folder = ui.button(
                     "Open exports folder",
-                    on_click=self._open_folder,
+                    on_click=with_spinner(self._open_folder),
                     color="primary",
                     icon="folder_open",
                 )

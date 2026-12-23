@@ -31,6 +31,7 @@ from cibmangotree.gui.theme import (
     TEXT_NEGATIVE,
     gui_props,
 )
+from cibmangotree.gui.utils import with_spinner
 
 from ..base_dashboard import BaseDashboardPage
 from .compare import format_post_body
@@ -55,7 +56,9 @@ class TimeCoordinationComparePage(BaseDashboardPage):
             ui.label("No user pair selected.").classes(TEXT_NEGATIVE)
             ui.button(
                 "Back to network",
-                on_click=lambda: self.navigate_to(gui_routes.dashboard),
+                on_click=with_spinner(
+                    lambda: self.navigate_to(gui_routes.dashboard), reset=False
+                ),
             ).props(gui_props.unelevated)
             return
 

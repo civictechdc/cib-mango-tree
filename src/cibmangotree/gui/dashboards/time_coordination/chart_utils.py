@@ -59,6 +59,7 @@ ECHART_GRAPH_DEFAULTS = {
     "force": {
         "repulsion": 140,
         "edgeLength": [60, 160],
+        "layoutAnimation": False,
     },
     "itemStyle": {"color": gui_colors.chart_color_2},
     "animationDurationUpdate": 0,
@@ -66,6 +67,7 @@ ECHART_GRAPH_DEFAULTS = {
     "emphasis": {
         "focus": "adjacency",
         "lineStyle": {"width": 14},
+        "label": {"show": True},
     },
 }
 
@@ -87,62 +89,6 @@ NETWORK_CLICK_JS = """
         emit({ dataType: 'node', name: evt.name || '' });
     }
 }
-"""
-
-
-def network_hover_show_labels_js(chart_id: int) -> str:
-    """Client-only hover handler: show labels on the edge's endpoint nodes."""
-    return f"""
-(evt) => {{
-    const c = getElement({chart_id}).chart;
-    if (!c || !evt || evt.componentType !== 'series') return;
-    const series = (c.getOption().series || [])[0];
-    if (!series || !series.data) return;
-    let names = [];
-    if (evt.dataType === 'edge') {{
-        const d = evt.data || {{}};
-        names = [d.source, d.target];
-    }} else if (evt.dataType === 'node') {{
-        names = [evt.name || (evt.data && evt.data.name)];
-    }} else {{
-        return;
-    }}
-    const nameSet = new Set(names.filter((n) => n != null).map(String));
-    const data = series.data.map((n) => {{
-        const id = String(n.id != null ? n.id : n.name);
-        const show = nameSet.has(id) || nameSet.has(String(n.name));
-        return Object.assign({{}}, n, {{
-            label: {{
-                show: show,
-                position: 'right',
-                formatter: '{{b}}',
-                fontSize: {NODE_LABEL_FONT_SIZE},
-            }},
-        }});
-    }});
-    c.setOption({{ series: [{{ data: data }}] }}, {{ lazyUpdate: true }});
-}}
-"""
-
-
-def network_hover_clear_labels_js(chart_id: int) -> str:
-    """Client-only handler: hide all node labels when the pointer leaves."""
-    return f"""
-() => {{
-    const c = getElement({chart_id}).chart;
-    if (!c) return;
-    const series = (c.getOption().series || [])[0];
-    if (!series || !series.data) return;
-    const data = series.data.map((n) => Object.assign({{}}, n, {{
-        label: {{
-            show: false,
-            position: 'right',
-            formatter: '{{b}}',
-            fontSize: {NODE_LABEL_FONT_SIZE},
-        }},
-    }}));
-    c.setOption({{ series: [{{ data: data }}] }}, {{ lazyUpdate: true }});
-}}
 """
 
 

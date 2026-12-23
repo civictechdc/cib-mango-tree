@@ -191,7 +191,7 @@ class GuiProps(BaseModel):
         default="disable", description="Start page Open/Delete until a row is selected"
     )
     loading: str = Field(
-        default="loading", description="Dataset preview Proceed while creating project"
+        default="loading", description="Show spinner on buttons while an action runs"
     )
     autofocus: str = Field(default="autofocus", description="New Project name input")
     persistent: str = Field(
@@ -991,6 +991,15 @@ CSS_ACCENT_BUTTON_LABEL = f"""
                 .q-notification.bg-warning .q-icon {{
                     color: {gui_colors.color_text_default} !important;
                 }}
+            }}
+        """
+CSS_BUTTON_SPINNER = f"""
+            .q-btn.q-btn--outline .q-spinner {{
+                color: {gui_colors.color_text_default};
+            }}
+            .q-btn .q-spinner-mat .path {{
+                stroke-dasharray: 89, 200;
+                animation-delay: -0.75s;
             }}
         """
 HEAD_HTML_STICKY_TABLE = f"""

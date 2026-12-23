@@ -21,6 +21,7 @@ from cibmangotree.gui.session import GuiSession
 from cibmangotree.gui.theme import (
     COL_CONTENT_CENTER,
     CSS_ACCENT_BUTTON_LABEL,
+    CSS_BUTTON_SPINNER,
     ROW_CENTERED,
     ROW_FOOTER_END,
     ROW_FOOTER_START,
@@ -133,6 +134,7 @@ class GuiPage(BaseModel, abc.ABC):
     def _apply_page_chrome(self) -> None:
         """Paint the page background from the Figma screen-fill color."""
         ui.add_css(CSS_ACCENT_BUTTON_LABEL)
+        ui.add_css(CSS_BUTTON_SPINNER)
         ui.query("body").style(STYLE_PAGE_CHROME)
         ui.query(".q-layout").style(STYLE_PAGE_CHROME)
         ui.query(".nicegui-content").style(STYLE_PAGE_CHROME)

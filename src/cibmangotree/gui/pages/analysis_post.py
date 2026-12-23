@@ -14,7 +14,7 @@ from cibmangotree.gui.theme import (
     STYLE_FORK_PROMPT,
     gui_props,
 )
-from cibmangotree.gui.utils import open_directory_explorer
+from cibmangotree.gui.utils import open_directory_explorer, with_spinner
 
 
 class PostAnalysisPage(GuiPage):
@@ -70,13 +70,15 @@ class PostAnalysisPage(GuiPage):
             with ui.row().classes(ROW_GAP_4):
                 ui.button(
                     "Open Results Dashboard",
-                    on_click=lambda: self.navigate_to(gui_routes.dashboard),
+                    on_click=with_spinner(
+                        lambda: self.navigate_to(gui_routes.dashboard), reset=False
+                    ),
                     color="secondary",
                 ).props(gui_props.outline).style(STYLE_ACCENT_BUTTON)
 
                 ui.button(
                     "Export Raw Output Files",
-                    on_click=_open_export,
+                    on_click=with_spinner(_open_export),
                     color="secondary",
                 ).props(gui_props.outline).style(STYLE_ACCENT_BUTTON).set_enabled(
                     has_outputs
@@ -84,6 +86,6 @@ class PostAnalysisPage(GuiPage):
 
                 ui.button(
                     "Open Results Folder",
-                    on_click=_open_results_folder,
+                    on_click=with_spinner(_open_results_folder),
                     color="secondary",
                 ).props(gui_props.outline).style(STYLE_ACCENT_BUTTON)

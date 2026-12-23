@@ -94,6 +94,7 @@ from cibmangotree.gui.theme import (
     gui_props,
     style_time_line,
 )
+from cibmangotree.gui.utils import with_spinner
 
 from ..base_dashboard import BaseDashboardPage
 from .chart_utils import (
@@ -257,7 +258,9 @@ class TimeCoordinationDashboardPage(BaseDashboardPage):
                     with ui.row().style(STYLE_TIME_PAIR_ACTIONS):
                         self._inspect_button = (
                             ui.button(
-                                "Next", color="primary", on_click=self._show_compare
+                                "Next",
+                                color="primary",
+                                on_click=with_spinner(self._show_compare, reset=False),
                             )
                             .props(gui_props.unelevated)
                             .props(gui_props.no_caps)

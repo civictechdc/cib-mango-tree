@@ -64,6 +64,7 @@ from cibmangotree.gui.theme import (
     gui_props,
     style_phrase_dot,
 )
+from cibmangotree.gui.utils import with_spinner
 
 from ..base_dashboard import BaseDashboardPage
 from .data import filter_ngrams_by_text, make_detail_columns, make_summary_columns
@@ -541,7 +542,9 @@ class NgramsDashboardPage(BaseDashboardPage):
                         dialog.close()
                         await self._load_full_dataset()
 
-                    ui.button("Load all", on_click=_confirm, color="primary")
+                    ui.button(
+                        "Load all", on_click=with_spinner(_confirm), color="primary"
+                    )
             dialog.open()
         else:
             await self._load_full_dataset()
@@ -699,7 +702,7 @@ class NgramsDashboardPage(BaseDashboardPage):
                     self._sampling_label = ui.label("").classes(TEXT_BODY_MUTED)
                     self._show_all_btn = ui.button(
                         "Show all data",
-                        on_click=self._handle_show_all_click,
+                        on_click=with_spinner(self._handle_show_all_click),
                         color="secondary",
                     ).props(gui_props.outline_dense)
                     self._show_all_btn.set_visibility(False)

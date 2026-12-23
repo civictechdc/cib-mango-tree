@@ -1,5 +1,7 @@
 """ECharts network plot defaults, click payload helpers, and series builders."""
 
+import math
+
 import networkx as nx
 
 from cibmangotree.gui.theme import gui_colors
@@ -24,11 +26,27 @@ EDGE_COLOR_LEGEND = (
 
 ALL_EDGE_GROUPS = frozenset(key for key, _color, _label in EDGE_COLOR_LEGEND)
 
+
+# Grab / Magnify Toggle
+TOOL_MAGNIFY = "magnify"
+TOOL_GRAB = "grab"
+TOOL_OPTIONS = {TOOL_MAGNIFY: "Magnify", TOOL_GRAB: "Grab"}
+ROAM_BY_TOOL = {TOOL_MAGNIFY: "scale", TOOL_GRAB: True}
+
+# Zoom Slider for Time Coordination Visual
+ZOOM_MIN = 0.25
+ZOOM_MAX = 8.0
+ZOOM_SLIDER_MIN = math.log2(ZOOM_MIN)
+ZOOM_SLIDER_MAX = math.log2(ZOOM_MAX)
+ZOOM_SLIDER_STEP = 0.25
+
 ECHART_GRAPH_DEFAULTS = {
     "type": "graph",
     "layout": "force",
     "symbolSize": 28,
     "roam": "scale",  # zoom only — pan/drag was swallowing edge clicks
+    "roamTrigger": "global",
+    "scaleLimit": {"min": ZOOM_MIN, "max": ZOOM_MAX},
     "label": {
         "show": False,
         "position": "right",
@@ -128,6 +146,20 @@ def network_hover_clear_labels_js(chart_id: int) -> str:
 """
 
 
+def network_roam_zoom_js(chart_id: int) -> str:
+    """Emit the chart's absolute zoom after a wheel/pinch zoom."""
+    return f"""
+(evt) => {{
+    if (!evt || evt.zoom == null) return;
+    const c = getElement({chart_id}).chart;
+    if (!c) return;
+    const series = (c.getOption().series || [])[0];
+    if (!series || series.zoom == null) return;
+    emit(series.zoom);
+}}
+"""
+
+
 def resolve_node_ref(ref, nodes: list | None = None) -> str | None:
     """Map an ECharts node id/index to a username string."""
     if ref is None:
@@ -210,7 +242,7 @@ def apply_edge_group_visibility(
     return out
 
 
-def plot_subgraph_echart(G: nx.Graph):
+def plot_subgraph_echart(G: nx.Graph, roam="scale"):
     nodes = list(G.nodes())
     data = [{"name": node, "id": node} for node in nodes]
     links = []
@@ -228,5 +260,20 @@ def plot_subgraph_echart(G: nx.Graph):
                 "lineStyle": {"color": edge_color_for_link(G, u, v)},
             }
         )
-    series = [dict(ECHART_GRAPH_DEFAULTS, data=data, links=links)]
+    series = [dict(ECHART_GRAPH_DEFAULTS, data=data, links=links, roam=roam)]
     return series
+
+
+def slider_to_zoom(value: float) -> float:
+    """Set slider position (log2) -> ECharts zoom factor set to scaleLimit"""
+    return min(max(2.0 ** float(value), ZOOM_MIN), ZOOM_MAX)
+
+
+def zoom_to_slider(zoom: float) -> float:
+    """Set ECharts zoom factor -> slider position (log2)"""
+    return round(math.log2(min(max(float(zoom), ZOOM_MIN), ZOOM_MAX)), 2)
+
+
+def with_roam(series: list, roam) -> list:
+    """Returns a series copy with the given ECharts roam mode."""
+    return [{**s, "roam": roam} for s in series or []]

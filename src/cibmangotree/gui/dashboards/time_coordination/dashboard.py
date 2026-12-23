@@ -107,8 +107,6 @@ from .chart_utils import (
     ZOOM_SLIDER_MIN,
     ZOOM_SLIDER_STEP,
     apply_edge_group_visibility,
-    network_hover_clear_labels_js,
-    network_hover_show_labels_js,
     network_roam_zoom_js,
     plot_subgraph_echart,
     slider_to_zoom,
@@ -346,7 +344,7 @@ class TimeCoordinationDashboardPage(BaseDashboardPage):
                 self._chart = (
                     ui.echart(
                         {
-                            "tooltip": {"show": False},
+                            "tooltip": {"show": True, "formatter": "{b}"},
                             "series": apply_edge_group_visibility(
                                 series, self._visible_edge_groups()
                             ),
@@ -393,14 +391,6 @@ class TimeCoordinationDashboardPage(BaseDashboardPage):
                 "chart:click",
                 self._on_chart_click,
                 js_handler=NETWORK_CLICK_JS,
-            )
-            self._chart.on(
-                "chart:mouseover",
-                js_handler=network_hover_show_labels_js(self._chart.id),
-            )
-            self._chart.on(
-                "chart:globalout",
-                js_handler=network_hover_clear_labels_js(self._chart.id),
             )
             self._chart.on(
                 "chart:graphroam",

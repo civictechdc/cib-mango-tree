@@ -4,6 +4,8 @@ The `/gui` module provides the application interface for CIB Mango Tree, built o
 
 Contributor guide (pages, routes, theme, dashboards): [GUI development](../../../docs/guides/contributing/gui-development.md).
 
+> **UI team involvement:** Any development effort that changes visual elements of the app (adding, removing, or modifying components, screens, or dashboards) must include the UI team at the end of the effort for review, refinement, and any needed UI updates.
+
 ## Tech Stack
 
 - NiceGUI — Python web UI framework that renders Quasar/Vue.js components server-side and serves them to a native window via pywebview

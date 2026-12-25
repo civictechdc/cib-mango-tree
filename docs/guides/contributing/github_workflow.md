@@ -56,5 +56,6 @@ If you use AI tools while contributing, follow the project [AI Use Policy](https
 ## Tips
 
 - Prefer **one concern per PR** (the PR template asks you to limit type and scope).
+- If your PR changes visual elements of the app (adding, removing, or modifying components, screens, or dashboards), involve the UI team at the end of the effort for review, refinement, and any needed UI updates. See [GUI development](./gui-development.md).
 - Docs-only and UX-handoff changes still use this same fork/PR flow; CI may skip some jobs for paths that do not affect the app.
 - For release cutovers, maintainers follow the [Release Checklist](https://github.com/civictechdc/cib-mango-tree/wiki/Release-Checklist) on the wiki — contributors normally do not need the Release PR template.

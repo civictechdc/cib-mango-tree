@@ -35,6 +35,11 @@ Issue Number: N/A
 
 <!-- If this does introduce a breaking change, please describe the impact and migration path for existing applications below. -->
 
+## UI team involvement
+
+- [ ] This PR changes visual elements of the app (components, screens, or dashboards), and the UI team has been involved for review and any needed UI updates.
+- [ ] This PR does not change visual elements of the app.
+
 ## Other information
 
 <!-- Any other information that is important to this PR, such as screenshots of how the component looks before and after the change. -->

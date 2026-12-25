@@ -78,6 +78,7 @@ Cursor skills for persona agents (roleplay / code review) live under `.cursor/sk
 2. Take GUI style from the Figma library via [`figma-map.md`](figma-map.md). The app does not load files under `ux/`.
 3. Promote finished images and similar assets into `docs/img/`, packaging, or GUI static paths when they ship. Put style values in `theme.py`.
 4. Match implementation to `theme.py`, then to existing GUI patterns in `src/cibmangotree/gui/` and `docs/guides/contributing/styling.md`.
+5. When your work changes visual elements of the app (adding, removing, or modifying components, screens, or dashboards), involve the UI team at the end of the effort for review, refinement, and any needed UI updates.
 
 ## For the UX team
 

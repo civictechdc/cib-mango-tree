@@ -9,6 +9,13 @@ or change them.
 For run/build commands and session-flow diagrams, see the
 [GUI module README](https://github.com/civictechdc/cib-mango-tree/blob/main/src/cibmangotree/gui/README.md).
 
+!!! note "UI team involvement"
+
+    Any development effort that changes visual elements of the app (adding,
+    removing, or modifying components, screens, or dashboards) must include the
+    UI team at the end of the effort for review, refinement, and any needed UI
+    updates.
+
 ## How we use NiceGUI
 
 NiceGUI renders Quasar/Vue widgets from Python. On a normal desktop install the
@@ -24,7 +31,7 @@ app opens as a native window; in GitHub Codespaces it serves in the browser
 - **Session:** a shared `GuiSession` (Pydantic) holds project, import, and
   analysis state for the running UI.
 - **Theme:** GUI style comes from the Figma library mapped in
-  [`ux/figma-map.md`](../../../ux/figma-map.md).
+  [`ux/figma-map.md`](https://github.com/civictechdc/cib-mango-tree/blob/main/ux/figma-map.md).
   `theme.py` holds the constants the app imports. Follow [Styling](./styling.md).
 
 !!! warning "Common footguns"
@@ -64,7 +71,7 @@ app opens as a native window; in GitHub Codespaces it serves in the browser
 **Where does this code go?** New screen → `pages/`. Reusable widget →
 `components/`. Analyzer results UI → `dashboards/` (see
 [NiceGUI dashboards](./analyzers.md#nicegui-dashboards)). Style values →
-the Figma library mapped in [`ux/figma-map.md`](../../../ux/figma-map.md),
+the Figma library mapped in [`ux/figma-map.md`](https://github.com/civictechdc/cib-mango-tree/blob/main/ux/figma-map.md),
 applied through `theme.py`. See [Styling](./styling.md).
 
 ```text
@@ -117,10 +124,12 @@ sample below is a minimal sketch only.
 3. Register `@ui.page(...)` in `register_pages()` (`main_workflow.py`) using the
    shared `gui_session`.
 4. Take colors, type, and spacing from the Figma library mapped in
-   [`ux/figma-map.md`](../../../ux/figma-map.md). Put the matching
+   [`ux/figma-map.md`](https://github.com/civictechdc/cib-mango-tree/blob/main/ux/figma-map.md). Put the matching
    classes, props, and colors in `theme.py` (see [Styling](./styling.md));
    respect the `gui-styles` pre-commit hook.
 5. Optional: add a test under `gui/tests/` (see [Testing](#testing)).
+6. Involve the UI team for review and any needed UI updates before the work is
+   done.
 
 ### Minimal example
 

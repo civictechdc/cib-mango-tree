@@ -17,7 +17,7 @@ These tasks copy the Figma library into the NiceGUI app. Three Cursor skills do 
 | `figma-screens` | The shared chrome (page background, header, footer) in `base.py`, and every screen in the **Screens** table of `ux/figma-map.md`. |
 | `figma-sync` | Picks the right skill for the request. When a request covers both, it runs `figma-colors` first, then `figma-screens`. |
 
-The map is [`ux/figma-map.md`](../../../ux/figma-map.md). The values the app imports are in `src/cibmangotree/gui/theme.py`. The app does not load `ux/figma-map.md`.
+The map is [`ux/figma-map.md`](https://github.com/civictechdc/cib-mango-tree/blob/main/ux/figma-map.md). The values the app imports are in `src/cibmangotree/gui/theme.py`. The app does not load `ux/figma-map.md`.
 
 The maintainer procedure that these skills follow is on the [Figma import](https://github.com/civictechdc/cib-mango-tree/wiki/Figma-import) wiki page.
 
@@ -125,3 +125,5 @@ After a screen pass, check that:
 - `GuiColors` hexes are unchanged unless a color pass ran first.
 - The `gui-styles` pre-commit hook passes.
 - The changed screens look like their Figma frames when you run the app.
+
+Then involve the UI team for review, refinement, and any needed UI updates.

@@ -174,7 +174,7 @@ This is possibly the most technically involved part of the entire process as it 
     4. Project [AI Use Policy](https://github.com/civictechdc/cib-mango-tree/blob/main/AI_POLICY.md) if you use AI tools
 
 
-**Hand-off**: The hand-off here is a pull request (PR) to our [main repository](https://github.com/civictechdc/cib-mango-tree) which introduces the code for the new analyzer.
+**Hand-off**: The hand-off here is a pull request (PR) to our [main repository](https://github.com/civictechdc/cib-mango-tree) which introduces the code for the new analyzer. If the work changes visual elements of the app (for example, a new dashboard), involve the UI team at the end of the effort for review, refinement, and any needed UI updates.
 
 
 ### Helping with general software engineering

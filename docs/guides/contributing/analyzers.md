@@ -259,6 +259,10 @@ _DASHBOARD_REGISTRY: dict[str, type[BaseDashboardPage]] = {
 
 If no dashboard is registered, the app shows a placeholder. See existing `ngrams` and `hashtags` dashboard packages for layout patterns. Set `_secondary_analyzer_id` on the page when reading secondary outputs via the base helpers.
 
+!!! note "UI team involvement"
+
+    Adding or changing a dashboard changes visual elements of the app. Include the UI team at the end of the effort for review, refinement, and any needed UI updates.
+
 ## Registering in the suite
 
 ```python
